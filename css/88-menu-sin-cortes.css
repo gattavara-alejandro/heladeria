@@ -1,0 +1,17 @@
+/* MENÚ SIN CORTES (20 dic)
+   En pantallas medianas el grupo abierto metía tres botones en un tercio
+   del menú y se leía "Análi…" y "Solu…", o el menú se montaba sobre
+   Deshacer / Día-Noche. Se mantiene la regla del 12 dic (tres bloques
+   iguales que no se mueven) mientras haya sitio; cuando no lo hay, el
+   bloque abierto crece lo justo para que se lea entero. */
+.topbar{gap:12px;}
+.topbar .right{flex:0 0 auto!important;}
+.topbar .brand{flex:0 1 auto;min-width:0;}
+nav.tabs{flex:1 1 auto!important;min-width:0;margin-left:0!important;margin-right:0!important;gap:8px!important;}
+nav.tabs .gslot,nav.tabs .gslot.abierto{flex:1 1 0!important;min-width:max-content!important;}
+nav.tabs .gslot .gbtn{white-space:nowrap;padding:0 14px!important;}
+nav.tabs .gslot .tgrp button{flex:1 0 auto!important;min-width:max-content!important;padding:0 10px!important;font-size:13px!important;letter-spacing:0!important;white-space:nowrap;overflow:visible!important;text-overflow:clip!important;}
+@media (max-width:1400px){
+  .topbar .brand small{display:none;}
+  .topbar .hist .lbl{display:none;}
+}
