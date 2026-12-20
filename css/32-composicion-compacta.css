@@ -1,0 +1,4 @@
+/* Composición compacta (11 dic): aros a la izquierda, Autoformular + lote a la derecha, en una sola fila */
+#app .std .body:has(>.cmp-set){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center;}
+#app .std .body:has(>.cmp-set)>.cmp-set{grid-column:2;grid-row:1;display:block!important;margin:0!important;}
+#app .std .body:has(>.cmp-set)>.rings{grid-column:1;grid-row:1;margin:0!important;}

@@ -1,0 +1,2813 @@
+  :root{
+    --blue:#8fa8ff; --blue-soft:#2b3354;
+    --pink:#ef7aa6; --pink-soft:#452a3a;
+    --red:#ff4a36; --red-soft:#432824;
+    --green:#18c964; --green-soft:#1f3a2c;
+    --amber:#ffad14; --amber-soft:#3b3119;
+    --ink:#e6e6ec; --muted:#b6b6c0; --muted2:#94949e;
+    --bg:#3b3b42; --panel:#45454d; --panel2:#4e4e58; --border:#5a5a65;
+    --card:#45454d; --card2:#4e4e58; --field:#34343b;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --onblue:#15151a;
+    --s0:#141416; --s1:#1b1b1e; --s2:#232327; --s3:#30303a; --s4:#3a3a42;
+    --st1:#e8e8ec; --st2:#d2d2da; --st3:#9a9aa2; --st4:#6e6e76;
+  }
+  /* ---- modo claro ---- */
+  body.light{
+    --ink:#23232a; --muted:#5e5e68; --muted2:#8a8a94;
+    --bg:#e7e7ea; --panel:#f2f2f5; --panel2:#e4e4e9; --border:#c9c9d0;
+    --card:#f6f6f8; --card2:#eaeaef; --field:#ffffff;
+    --blue:#2b47c8; --blue-soft:#e3e8fb; --pink:#c42a6d; --pink-soft:#fbe4ee;
+    --red:#c0392b; --red-soft:#fbe6e3; --green:#1f8a4c; --green-soft:#e2f4e9;
+    --amber:#a8750e; --amber-soft:#fdf2db;
+    --onblue:#ffffff;
+    --s0:#dcdce2; --s1:#eeeef2; --s2:#f6f6f8; --s3:#d4d4dc; --s4:#c4c4ce;
+    --st1:#23232a; --st2:#33333c; --st3:#63636d; --st4:#8a8a94;
+    color-scheme:light;
+  }
+  body.light.studio .topbar{background:var(--s1);border-bottom:1px solid var(--s3);}
+  body.light.studio .brand{color:var(--ink);}
+  body.light .std-left,body.light .std-right{background:var(--s1);}
+  body.light .std-canvas{background:var(--s0);}
+  body.light .std-grid{background:var(--s3);}
+  body.light .glass{background:linear-gradient(180deg,var(--s2),var(--s1));border-color:var(--s3);}
+  
+  body.light .gtag.on{background:#e2f4e9;color:#1f8a4c;border-color:#aedcc2;}
+  body.light .adv .a.bad{background:#fbe6e3;color:#7a2b20;} body.light .adv .a.bad b{color:#c0392b;}
+  body.light .adv .a.warn{background:#fdf2db;color:#6b4e12;} body.light .adv .a.warn b{color:#a8750e;}
+  body.light .adv .a.ok{background:#e2f4e9;color:#1d4a32;} body.light .adv .a.ok b{color:#1f8a4c;}
+  body.light .adv .a.info{background:#e3e8fb;color:#2b3a6b;} body.light .adv .a.info b{color:#2b47c8;}
+  body.light .toast{background:var(--ink);color:var(--st1);}
+  *{box-sizing:border-box;}
+  html{color-scheme:dark;}
+  html,body{margin:0;}
+  *::-webkit-scrollbar{width:10px;height:10px;}
+  *::-webkit-scrollbar-track{background:var(--s3);}
+  *::-webkit-scrollbar-thumb{background:var(--s4);border-radius:5px;}
+  *::-webkit-scrollbar-thumb:hover{background:var(--s4);}
+  nav.tabs{scrollbar-width:thin;scrollbar-color:var(--s4) var(--s3);}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.45;}
+  button,input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink);}
+  button{cursor:pointer;}
+  a{color:var(--blue);}
+  h1,h2,h3,h4{margin:0;}
+  .hidden{display:none !important;}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--s4);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 18px;height:56px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.01em;font-size:15px;white-space:nowrap;}
+  .brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--pink));display:grid;place-items:center;color:var(--onblue);font-size:16px;}
+  .brand small{display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+  nav.tabs{display:flex;gap:2px;margin-left:10px;overflow-x:auto;flex:1;}
+  nav.tabs button{border:none;background:none;padding:18px 12px;font-size:12.5px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;}
+  nav.tabs button:hover{color:var(--ink);}
+  nav.tabs button.active{color:var(--blue);border-color:var(--blue);}
+  .topbar .right{display:flex;gap:8px;align-items:center;}
+
+  /* ---------- layout ---------- */
+  .page{max-width:1380px;margin:0 auto;padding:22px 18px 80px;}
+  a{color:var(--blue);}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;}
+  .page-head h1{font-size:22px;}
+  .page-head p{margin:2px 0 0;color:var(--muted);font-size:12.5px;max-width:720px;}
+  .grid{display:grid;gap:14px;}
+  .g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:repeat(3,1fr);} .g4{grid-template-columns:repeat(4,1fr);}
+  @media (max-width:1000px){.g3,.g4{grid-template-columns:1fr 1fr;}}
+  @media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;}
+  .card h2{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .card h2 .h-actions{display:flex;gap:6px;}
+  .kpi{display:flex;flex-direction:column;gap:2px;}
+  .kpi b{font-size:24px;font-weight:800;letter-spacing:-.01em;}
+  .kpi span{font-size:11.5px;color:var(--muted);}
+  .muted{color:var(--muted);} .small{font-size:11.5px;} .mono{font-family:var(--mono);}
+  .right-al{text-align:right;}
+
+  /* ---------- buttons/forms ---------- */
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:7px;border:1px solid var(--blue);background:var(--blue);color:var(--onblue);font-weight:700;font-size:12.5px;white-space:nowrap;}
+  .btn:hover{opacity:.92;}
+  .btn.sec{background:var(--panel2);color:var(--ink);border-color:var(--border);}
+  .btn.sec:hover{background:var(--s4);}
+  .btn.pink{background:var(--pink);border-color:var(--pink);}
+  .btn.ghost{background:none;border-color:transparent;color:var(--blue);padding:6px 8px;}
+  .btn.danger{background:var(--panel2);color:var(--red);border-color:#5e3a35;}
+  /* "Hecho" descuenta el stock y no se deshace: va en verde y se ve. */
+  .btn.hecho{background:#1f7a4d;border-color:#1f7a4d;color:#fff;}
+  .btn.hecho:hover{background:#238c58;}
+  .prod-acc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+  /* La hoja de pesada es el papel que se lleva a la bascula. */
+  .pr-hoja{box-shadow:0 1px 0 rgba(0,0,0,.2);}
+  .btn.sm{padding:5px 9px;font-size:11.5px;border-radius:6px;}
+  .btn.xs{padding:3px 7px;font-size:11px;border-radius:5px;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .field{display:flex;flex-direction:column;gap:4px;}
+  .field label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+  .field input,.field select,.field textarea{padding:8px 9px;border:1px solid var(--border);border-radius:6px;background:var(--field);color:var(--ink);width:100%;}
+  .field textarea{min-height:60px;resize:vertical;}
+  .frow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
+  .frow .field{flex:1;min-width:140px;}
+  input[type=number]{font-family:var(--mono);}
+  .tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:20px;background:var(--panel2);border:1px solid var(--border);color:var(--ink);white-space:nowrap;}
+  .tag.blue{background:var(--blue-soft);border-color:#3d4a78;color:var(--blue);}
+  .tag.pink{background:var(--pink-soft);border-color:#6a4055;color:var(--pink);}
+  .tag.green{background:var(--green-soft);border-color:#2f5a42;color:var(--green);}
+  .tag.red{background:var(--red-soft);border-color:#5e3a35;color:var(--red);}
+  .tag.amber{background:var(--amber-soft);border-color:#5c4b26;color:var(--amber);}
+  .tag.ghost{background:var(--panel);}
+  table.t{width:100%;border-collapse:collapse;font-size:12.5px;}
+  table.t th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap;}
+  table.t td{padding:7px 8px;border-bottom:1px solid var(--s4);vertical-align:middle;}
+  table.t tr:last-child td{border-bottom:none;}
+  table.t td.num,table.t th.num{text-align:right;font-family:var(--mono);}
+  table.t tr:hover td{background:var(--s4);}
+  .empty{padding:26px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--border);border-radius:8px;background:var(--card);}
+  /* pointer-events:auto para poder pararlo con el raton y cerrarlo de un
+     clic; y mas cuerpo y mas interlinea, que los avisos largos son para
+     leer, no para entrever. */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--s1);color:var(--st1);padding:12px 18px;border-radius:8px;font-size:13.5px;line-height:1.5;z-index:200;opacity:0;transition:opacity .25s;pointer-events:auto;cursor:pointer;max-width:min(680px,80vw);box-shadow:0 8px 24px rgba(0,0,0,.45);}
+  .toast:not(.show){pointer-events:none;}
+  .toast.show{opacity:1;}
+
+  /* ---------- formulador ---------- */
+  .form-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.95fr);gap:14px;align-items:start;}
+  @media (max-width:1050px){.form-layout{grid-template-columns:1fr;}}
+  .sticky{position:sticky;top:70px;}
+  .recipe-head{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;}
+  .recipe-head .field.grow{flex:2;min-width:220px;}
+  .ly-modo{border-radius:999px;padding:2px 8px;font-weight:800;font-size:9px;letter-spacing:.05em;
+    border:1px solid currentColor;}
+  .ly-modo.auto{color:#8fb4ff;}
+  .ly-modo.man{color:#e0a93c;}
+  .mode-switch{display:inline-flex;border:1px solid var(--s3);border-radius:6px;overflow:hidden;}
+  .mode-switch button{border:none;background:var(--field);padding:4px 9px;font-weight:700;font-size:11px;color:var(--muted);}
+  .mode-switch button.active{background:var(--blue);color:var(--onblue);}
+  .ing-table td.name{font-weight:600;}
+  .ing-table td.name small{display:block;font-weight:400;color:var(--muted2);font-size:10.5px;}
+  .ing-table input.g{width:84px;padding:5px 7px;border:1px solid var(--border);border-radius:5px;text-align:right;background:var(--field);}
+  .ing-table input.g.changed{background:var(--blue-soft);border-color:#b9c4f5;}
+  .ing-table input.g:disabled{background:var(--panel);color:var(--muted);}
+  .pin{border:1px solid var(--border);background:var(--field);border-radius:5px;padding:3px 7px;font-size:11px;font-weight:700;color:var(--muted);}
+  .pin.on{background:var(--amber-soft);border-color:#f0d7a3;color:var(--amber);}
+  .pin.auto{background:var(--blue-soft);border-color:#c9d2f7;color:var(--blue);}
+  .del{border:none;background:none;color:var(--muted2);font-size:16px;line-height:1;padding:2px 6px;}
+  .del:hover{color:var(--red);}
+  .add-row{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap;}
+  .add-row select{flex:1;min-width:220px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--field);}
+  .batch-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+  .batch-row input[type=range]{flex:1;min-width:140px;}
+  .delta{font-size:10.5px;font-family:var(--mono);color:var(--muted);}
+  .delta.up{color:var(--green);} .delta.down{color:var(--red);}
+
+  /* knobs */
+  .knobs{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+  @media (max-width:560px){.knobs{grid-template-columns:1fr;}}
+  .knob{padding:10px 10px 8px;border:1px solid var(--border);border-radius:9px;background:var(--field);transition:box-shadow .3s,border-color .3s;}
+  .knob.flash{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft);}
+  .knob.locked{border-color:#c9d2f7;background:var(--st1);}
+  .knob.free{background:var(--field);}
+  .k-head{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+  .k-name{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);flex:1;}
+  .k-name small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted2);font-size:10px;}
+  .k-lock{border:1px solid var(--border);background:var(--field);border-radius:5px;font-size:10px;padding:2px 6px;font-weight:700;color:var(--muted);}
+  .k-lock.on{background:var(--blue);border-color:var(--blue);color:var(--onblue);}
+  .k-val{display:flex;align-items:baseline;gap:3px;}
+  .k-val input{width:62px;text-align:right;padding:3px 5px;border:1px solid var(--border);border-radius:5px;font-weight:700;font-size:13px;}
+  .k-val span{font-size:11px;color:var(--muted);}
+  .k-track{position:relative;height:26px;margin:2px 0 0;}
+  .k-band{position:absolute;top:10px;height:6px;border-radius:3px;background:var(--green-soft);border:1px solid #bfe3cd;}
+  .k-base{position:absolute;top:11px;left:0;right:0;height:4px;border-radius:2px;background:var(--panel2);}
+  .k-track input[type=range]{position:absolute;left:0;right:0;top:0;width:100%;margin:0;height:26px;background:transparent;-webkit-appearance:none;appearance:none;}
+  .k-track input[type=range]::-webkit-slider-runnable-track{height:26px;background:transparent;}
+  .k-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--blue);border:2px solid var(--st2);box-shadow:0 1px 3px rgba(0,0,0,.35);margin-top:5px;cursor:grab;}
+  .k-track input[type=range]::-moz-range-track{height:26px;background:transparent;}
+  .k-track input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--blue);border:2px solid var(--st2);box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:grab;}
+  .knob.free .k-track input[type=range]::-webkit-slider-thumb{background:var(--field);border:2px solid var(--blue);}
+  .knob.free .k-track input[type=range]::-moz-range-thumb{background:var(--field);border:2px solid var(--blue);}
+  .knob.out .k-track input[type=range]::-webkit-slider-thumb{background:var(--red);}
+  .knob.out .k-track input[type=range]::-moz-range-thumb{background:var(--red);}
+  .k-ach{position:absolute;top:7px;width:2px;height:12px;background:var(--pink);border-radius:1px;pointer-events:none;}
+  .k-foot{display:flex;justify-content:space-between;font-size:10px;color:var(--muted2);margin-top:-2px;}
+  .k-foot b{color:var(--muted);font-weight:600;}
+  .k-status{font-size:10.5px;margin-top:3px;min-height:14px;}
+  .k-status.ok{color:var(--green);} .k-status.warn{color:var(--amber);} .k-status.bad{color:var(--red);}
+
+  /* criterios */
+  .crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 14px;}
+  .crit .cg label{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px;}
+  .seg{display:flex;flex-wrap:wrap;gap:4px;}
+  .seg button{border:1px solid var(--border);background:var(--field);border-radius:7px;padding:6px 9px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.2;text-align:left;}
+  .seg button small{display:block;font-weight:500;font-size:10px;color:var(--muted2);}
+  .seg button:hover{border-color:var(--blue);color:var(--ink);}
+  .seg button.active{background:var(--blue);border-color:var(--blue);color:var(--onblue);}
+  .seg button.active small{color:#dfe5fb;}
+  .crit-sum{margin-top:10px;padding:9px 12px;border-radius:8px;background:var(--blue-soft);border:1px solid #c9d2f7;font-size:12px;line-height:1.5;}
+  .crit-sum b{font-family:var(--mono);font-weight:700;}
+  /* composition panel */
+  .comp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  @media (max-width:560px){.comp{grid-template-columns:1fr 1fr;}}
+  .comp .c{background:var(--panel);border-radius:8px;padding:8px 10px;position:relative;}
+  .comp .c span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:block;}
+  .comp .c b{font-size:16px;font-weight:800;display:block;transition:color .3s;}
+  .comp .c.ok b{color:var(--green);} .comp .c.warn b{color:var(--amber);} .comp .c.bad b{color:var(--red);}
+  .comp .c i{font-style:normal;font-size:10px;color:var(--muted2);display:block;}
+  .comp .c .d{position:absolute;top:6px;right:8px;font-size:10px;font-family:var(--mono);font-weight:700;}
+  .comp .c .d.up{color:var(--green);} .comp .c .d.down{color:var(--red);}
+  .bar-stack{display:flex;height:16px;border-radius:5px;overflow:hidden;border:1px solid var(--border);margin:8px 0 4px;}
+  .bar-stack div{height:100%;}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:10.5px;color:var(--muted);}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;}
+  .temp-chart{margin-top:8px;}
+  .temp-chart svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto;font-family:'Helvetica Neue',Arial,sans-serif;}
+  .chart-foot{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--muted);margin-top:6px;justify-content:center;}
+  .chart-foot b{font-family:var(--mono);color:var(--ink);}
+  .sugg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .sugg li{padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.4;border:1px solid var(--border);background:var(--field);display:flex;gap:10px;align-items:flex-start;justify-content:space-between;}
+  .sugg li.bad{background:var(--red-soft);border-color:#f1c4bf;} .sugg li.warn{background:var(--amber-soft);border-color:#f0d7a3;} .sugg li.ok{background:var(--green-soft);border-color:#bfe3cd;} .sugg li.info{background:var(--blue-soft);border-color:#c9d2f7;}
+  .sugg li b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:1px;}
+  .changes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .changes span{font-size:11px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:2px 9px;font-family:var(--mono);}
+  .changes span.up{color:var(--green);} .changes span.down{color:var(--red);}
+
+  /* templates gallery */
+  .tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;}
+  .tpl{border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--field);cursor:pointer;transition:border-color .15s,transform .1s;}
+  .tpl:hover{border-color:var(--blue);transform:translateY(-1px);}
+  .tpl .ic{font-size:22px;}
+  .tpl b{display:block;font-size:12.5px;margin-top:4px;}
+  .tpl span{font-size:10.5px;color:var(--muted);}
+
+  /* recipe cards */
+  .rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+  .rcard{border:1px solid var(--border);border-radius:10px;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:8px;}
+  .rcard h3{font-size:15px;text-transform:uppercase;letter-spacing:.01em;}
+  .rcard .macros{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;font-size:11px;color:var(--muted);}
+  .rcard .macros b{color:var(--ink);font-family:var(--mono);font-weight:600;}
+  .rcard .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:9px;}
+  .filters input,.filters select{padding:7px 9px;border:1px solid var(--border);border-radius:6px;background:var(--field);color:var(--ink);}
+
+  /* tabla única de recetas y costos */
+  table.t td.n{font-weight:700;}
+  table.t td.n small{display:block;font-weight:400;color:var(--muted);font-size:10.5px;}
+  table.t th.g{border-left:1px solid var(--border);} table.t td.g{border-left:1px solid var(--border);}
+  table.t .warnv{color:var(--red);font-weight:700;}
+  .vegan-dot{display:inline-block;font-size:12px;margin-left:5px;}
+  .tbl-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow-x:auto;}
+  .tbl-wrap table.t{min-width:860px;}
+  .tbl-wrap th{position:sticky;top:0;background:var(--card2);z-index:1;}
+  /* comparativa de autores: puede tener diez columnas, así que rueda en
+     horizontal y la columna del parámetro se queda pegada a la izquierda */
+  /* Esta tabla pide 1868 px y casi nunca los tiene: rodaba de lado sin
+     que nada lo dijera y la mitad de los autores quedaban escondidos.
+     Barra visible siempre y un rotulo encima que lo avisa. */
+  .cmp-wrap{overflow-x:auto;margin:0 -2px;scrollbar-width:thin;scrollbar-color:var(--s4) transparent;}
+  .cmp-wrap::-webkit-scrollbar{height:10px;}
+  .cmp-wrap::-webkit-scrollbar-thumb{background:var(--s4);border-radius:9px;}
+  .cmp-aviso{font-size:11px;color:var(--muted);margin:0 0 5px;display:flex;align-items:center;gap:6px;}
+  .cmp-aviso::after{content:'→';font-weight:800;opacity:.75;}
+  .cmp-wrap table.t th:first-child,.cmp-wrap table.t td:first-child{position:sticky;left:0;background:var(--card);z-index:2;}
+  .cmp-wrap table.t th{vertical-align:bottom;}
+  /* subcategorias del indice de recetas */
+  .rec-grupo{margin-top:14px;}
+  .rec-gtit{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px;}
+  .rec-gtit span{background:var(--s3);color:var(--muted);border-radius:9px;padding:1px 7px;font-size:10px;letter-spacing:0;}
+  .rc-sab,.rc-tmp{font-size:10.5px;color:var(--muted);white-space:nowrap;}
+  .rc-tmp{opacity:.85;}
+  .rec-tmp-set{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 0;padding-top:9px;border-top:1px solid var(--s3);}
+  .rec-tmp-set>span:first-child{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;}
+  /* alertas del panel: color a la izquierda, texto corto, boton para ir */
+  .alertas{display:flex;flex-direction:column;gap:6px;}
+  .al{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:9px 12px;}
+  .al .pt{width:7px;height:7px;border-radius:50%;flex:none;background:var(--muted);}
+  .al.bad{border-color:rgba(239,122,106,.45);background:rgba(239,122,106,.08);}
+  .al.bad .pt{background:#ef7a6a;}
+  .al.warn{border-color:rgba(215,155,58,.4);background:rgba(215,155,58,.07);}
+  .al.warn .pt{background:#d79b3a;}
+  .al.ok .pt{background:#18c964;}
+  .al>div{flex:1;min-width:0;font-size:12px;color:var(--muted);line-height:1.5;}
+  .al>div b{display:block;color:var(--text);font-size:12.5px;}
+  .al.mas{justify-content:space-between;font-size:12px;color:var(--muted);}
+  /* barras de margen: nombre, barra con la raya del objetivo, cifra */
+  .mg-wrap{display:flex;flex-direction:column;gap:5px;}
+  .mg{display:grid;grid-template-columns:minmax(90px,1.1fr) minmax(80px,3fr) auto;gap:10px;align-items:center;font-size:12px;}
+  .mg .nm{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .mg .br{position:relative;height:12px;background:var(--s3);border-radius:6px;overflow:visible;}
+  .mg .br i{display:block;height:100%;border-radius:6px;background:#18c964;}
+  .mg .br u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--muted);opacity:.8;}
+  .mg b{font-family:var(--mono);color:var(--text);white-space:nowrap;}
+  .mg.justo .br i{background:#d79b3a;} .mg.justo b{color:#d79b3a;}
+  .mg.malo .br i{background:#ef7a6a;} .mg.malo b{color:#ef7a6a;}
+  .mg-pie{margin-top:9px;font-size:11.5px;color:var(--muted);line-height:1.5;}
+  /* segundo nivel de pestañas dentro de Teoría */
+  .bib-subtabs{display:flex;gap:4px;flex-wrap:wrap;margin:-4px 0 14px;}
+  .bib-subtabs button{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-size:12px;padding:5px 9px;cursor:pointer;border-radius:0;}
+  .bib-subtabs button:hover{color:var(--text);}
+  .bib-subtabs button.on{color:var(--text);border-bottom-color:var(--pink);}
+  /* fichas de solución: síntoma, causa, corrección */
+  .sol-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;}
+  .sol{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:12px;line-height:1.55;color:var(--muted);}
+  .sol>b{display:block;color:var(--text);font-size:13px;margin-bottom:7px;}
+  .sol>b i{font-style:normal;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--s3);border-radius:7px;padding:1px 6px;margin-left:5px;vertical-align:middle;}
+  .sol>div{margin-top:5px;}
+  .sol>div span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);opacity:.8;}
+  .sol .fx{margin-top:7px;padding-top:7px;border-top:1px solid var(--s3);color:var(--text);}
+  .sol.proceso{opacity:.88;}
+  /* La temperatura de servicio vive ahora debajo de su propia aguja:
+     la aguja da el numero y estos botones dicen para que es cada franja. */
+  .ct-serv{margin:8px 0 2px;}
+  .ct-serv .bx{background:none;}
+  .ct-serv .bx>h4{padding:4px 0;}
+  .tri-foot{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--tx2);padding:6px 0 0;line-height:1.4;}
+  .tri-foot .tf-tit{flex:1;min-width:0;}
+  .tri-foot .tf-tit b{color:var(--st2);font-weight:700;}
+  .tri-foot.warn .tf-tit b{color:#e0a93c;} .tri-foot.bad .tf-tit b{color:#ff6a58;}
+  .tri-foot .tf-mas{background:none;border:none;color:var(--tx3);font-size:12px;padding:0 2px;cursor:pointer;flex:none;}
+  .tri-foot .tf-mas:hover{color:var(--st2);}
+  .tri-det{font-size:10.5px;line-height:1.5;color:var(--tx3);padding:4px 0 2px;}
+  .tri-det p{margin:0 0 3px;}
+  .tri-det b{color:var(--st2);font-weight:700;}
+  .tri-det .tf-pie{color:var(--tx3);opacity:.75;margin-top:5px;}
+  /* LA MESA: un bloque por categoria. El limite de la familia en violeta
+     para que no se confunda con la zona verde de la perilla: una dice lo
+     que la familia permite, la otra lo que tu has pedido. */
+  .cat{border:1px solid var(--s3);border-radius:10px;padding:9px 11px 4px;margin-bottom:10px;background:var(--s1);}
+  .cat.nogob{opacity:.62;}
+  .cat>.sl{margin-top:2px;}
+  .cat-subs{margin:2px 0 4px;display:flex;flex-direction:column;gap:3px;}
+  .limf{border-radius:7px;padding:4px 7px;background:rgba(185,160,245,.10);
+    box-shadow:inset 0 0 0 1px rgba(185,160,245,.28);cursor:help;}
+  .limf.es-total{margin-bottom:6px;}
+  .lf-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:10px;line-height:1.3;}
+  .lf-top b{font-weight:700;color:#cbb6ff;}
+  .lf-top span{font-family:var(--mono);font-size:10px;color:var(--tx2);}
+  .lf-bar{height:4px;border-radius:2px;background:var(--s4);margin-top:3px;position:relative;}
+  .lf-bar i{position:absolute;top:0;bottom:0;border-radius:2px;background:#b9a0f5;opacity:.55;}
+  .lf-bar u{position:absolute;top:-2px;width:2px;height:8px;border-radius:1px;background:var(--st1);text-decoration:none;}
+  .limf.warn{background:rgba(224,169,60,.12);box-shadow:inset 0 0 0 1px rgba(224,169,60,.4);}
+  .limf.warn .lf-top b,.limf.warn .lf-top span{color:#e0a93c;}
+  .limf.warn .lf-bar u{background:#e0a93c;width:3px;}
+  .limf.bad{background:rgba(239,77,61,.13);box-shadow:inset 0 0 0 1px rgba(239,77,61,.55);}
+  .limf.bad .lf-top b,.limf.bad .lf-top span{color:#ff6a58;}
+  .limf.bad .lf-bar i{opacity:.22;}
+  .limf.bad .lf-bar u{background:#ff4d3d;width:3px;height:10px;top:-3px;}
+  .lf-why{font-size:9.5px;color:var(--tx3);line-height:1.45;margin-top:5px;display:none;}
+  .limf.open .lf-why{display:block;}
+  .decide{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 0 10px;}
+  /* Empezar es una lista de atajos, no un titular: con la letra de panel
+     normal (12,5 px) pesaba mas que los graficos de encima. */
+  .decide .pnl>h3{font-size:10.5px;padding:9px 12px;letter-spacing:.05em;}
+  .decide .pnl>h3 em{font-size:9.5px;}
+  .decide .pnl>h3 .chev{font-size:10px;}
+  .decide::-webkit-scrollbar{width:9px;}
+  .decide::-webkit-scrollbar-thumb{background:var(--s4);border-radius:5px;}
+  .decide .col-sub{padding:0 12px;margin:11px 0 3px;font-size:9px;}
+  /* Las marcas del limite duro, dentro de la barra de la perilla. */
+  .tk .lmk{position:absolute;top:-3px;width:2px;height:16px;background:#cbb6ff;border-radius:1px;
+    box-shadow:0 0 0 1px rgba(0,0,0,.35);text-decoration:none;z-index:2;}
+  .cat.bad .tk .lmk{background:#ff6a58;} .cat.warn .tk .lmk{background:#ffad14;}
+  /* El pie de la mesa: anadir, lote y hoja de pesada. */
+  .mesa-pie{margin-top:12px;padding-top:10px;border-top:1px solid var(--s3);display:flex;flex-direction:column;gap:8px;}
+  .mp-new{font-size:10.5px;color:var(--blue);flex:0 0 auto;}
+  /* La unidad, pegada al nombre de cada perilla y de cada cifra. */
+  .sl .nm .um{font-style:normal;font-size:9px;font-weight:600;letter-spacing:.03em;color:var(--tx3);
+    background:var(--s3);border-radius:4px;padding:1px 5px;margin-left:6px;white-space:nowrap;}
+  .subk .sk-hd b em{font-style:normal;font-weight:500;font-size:8.5px;color:var(--tx3);margin-left:2px;}
+  .subk .sk-tk .ug{font-style:normal;font-size:9px;color:var(--tx3);flex:none;margin-left:-2px;}
+  /* Los tres criticos. La letra es tamano real: nada se escala. */
+  .tri{display:flex;flex-direction:column;gap:7px;}
+  /* La etiqueta arriba, a lo ancho, y debajo la barra con su cifra: asi
+     la barra se queda con casi toda la columna y se puede arrastrar con
+     precision, en vez de los 102 px que le dejaba el reparto en fila. */
+  .tri-row{display:flex;flex-direction:column;gap:3px;}
+  .tr-lab{display:flex;align-items:baseline;gap:7px;min-width:0;}
+  .tr-lab b{font-size:13.5px;font-weight:800;letter-spacing:.04em;color:var(--st2);line-height:1.1;flex:none;}
+  .tr-lab i{font-style:normal;font-size:9.5px;font-weight:600;color:var(--tx3);
+    letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tr-low{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;}
+  .tr-bar{position:relative;height:16px;border-radius:4px;background:var(--s1);cursor:ew-resize;
+    touch-action:none;overflow:hidden;}
+  .tr-bar .zn,.tr-bar .fill,.tr-bar .ag,.tr-bar .meta{position:absolute;top:0;bottom:0;}
+  .tr-bar .zn{border-radius:4px;opacity:.32;}
+  .tr-bar .fill{left:0;border-radius:4px;opacity:.5;}
+  .tr-bar .ag{width:2.5px;margin-left:-1.2px;background:var(--st2);border-radius:2px;}
+  .tr-bar .meta{width:2px;margin-left:-1px;background:#8fb4ff;}
+  .tri-row.ok .zn,.tri-row.ok .fill{background:#18c964;}
+  .tri-row.warn .zn,.tri-row.warn .fill{background:#ffad14;}
+  .tri-row.bad .zn,.tri-row.bad .fill{background:#ef7a6a;}
+  .tr-val{font-family:var(--mono);font-size:19px;font-weight:800;color:var(--st2);text-align:right;
+    min-width:52px;line-height:1;}
+  .tri-row.warn .tr-val{color:#ffad14;} .tri-row.bad .tr-val{color:#ef7a6a;}
+  /* La ficha flotante de Empezar. */
+  .decide .pnl:not(.closed)>.body{background:var(--s2);border:1px solid var(--s4);
+    border-radius:0 10px 10px 0;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:11px 13px;}
+  .decide .pnl:not(.closed)>h3{background:var(--s2);border-left-color:var(--pink);color:var(--tx);}
+  /* El cartel de escala de la mesa. */
+  .escala{background:var(--s2);border:1px solid var(--s4);border-radius:9px;padding:8px 11px;margin-bottom:12px;}
+  .es-hd{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--tx2);}
+  .es-hd b{font-family:var(--mono);font-size:19px;font-weight:800;color:var(--st1);line-height:1;}
+  .escala input[type=range]{width:100%;margin:7px 0 4px;}
+  .es-pie{font-size:10px;color:var(--tx3);line-height:1.45;}
+  /* =====================================================================
+     LA SEGUNDA SIMPLIFICACION DEL FORMULADOR
+     ---------------------------------------------------------------------
+     Todo lo de aqui abajo existe por la misma razon: que no haya que
+     aprenderse el programa para usarlo. Cada bloque dice de que se
+     ocupa y por que esta puesto asi.
+     ===================================================================== */
+  /* =====================================================================
+     LA CABECERA, DENTRO DE LA PRIMERA COLUMNA
+     ---------------------------------------------------------------------
+     Antes era una franja a lo ancho encima de las cuatro columnas: el
+     nombre, los tres presets y los botones en una sola linea. Ahora lo
+     primero que se lee arriba a la izquierda es la identidad de la receta
+     -su nombre y, debajo, de que tipo de helado se trata-, y los presets
+     son un rectangulo propio, al modo de los paneles de un revelador de
+     fotografia: titulo pequeno, caja, y nada mas.
+     ===================================================================== */
+  /* EL TERCIO DE ARRIBA. Todo el seteo de la receta entra aqui: el nombre,
+     de que tipo es, los SIETE desplegables del seteo y la barra de los
+     cuatro botones. Nada de cabeceras plegables, ni de parrafos
+     explicando lo que ya dice el control, ni de iconos delante de los
+     nombres: cuanto menos ocupe esto, mas le queda al perfil, que es el
+     grafico que manda en esta columna.
+     Todo va una talla por debajo de lo que iba antes. */
+  .cs-top{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:3px;
+    padding:5px 7px;background:var(--s1);border-bottom:1px solid var(--s3);}
+  .cs-top::-webkit-scrollbar{width:9px;}
+  .cs-top::-webkit-scrollbar-thumb{background:var(--s4);border-radius:5px;}
+  /* LO UNICO QUE SE VE DE LEJOS. Todo lo demas de esta columna baja de
+     tamano; el nombre de la receta sube, porque es el titulo de lo que
+     hay en pantalla. Va en la letra mas clara que tiene el estudio y con
+     el borde de acento. */
+  /* El nombre de la receta se queda con el sitio que dejan los dos
+     botones retirados: mas alto y mas cuerpo de letra. */
+  .cs-top input.title{width:100%;min-width:0;background:var(--s2);border:1px solid var(--pink);
+    color:var(--st1);border-radius:6px;padding:8px 11px;font-size:16px;font-weight:800;
+    letter-spacing:.01em;}
+  .cs-top input.title::placeholder{color:var(--tx3);font-weight:700;}
+  .cs-top input.title:focus{outline:none;border-color:var(--pink);
+    box-shadow:0 0 0 2px rgba(200,31,107,.25);}
+  /* De que tipo o clasificacion es este helado. Una linea, no dos. */
+  .cs-tipo{font-size:8.5px;line-height:1.2;color:var(--tx2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cs-tipo b{color:var(--st2);font-weight:800;}
+  /* El rectangulo del seteo: titulo de 7 px, caja, y nada mas. */
+  .cs-box{background:var(--s2);border:1px solid var(--s4);border-radius:6px;
+    padding:4px 6px;display:flex;flex-direction:column;gap:2px;}
+  .cs-ttl{font-size:7.5px;font-weight:800;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--tx3);}
+  /* =====================================================================
+     LOS SIETE SETEOS, SIN HUECOS Y CON LA LETRA GRANDE
+     ---------------------------------------------------------------------
+     Tres se leian ya con un desplegable -familia, plantilla y autor- y
+     los otros cuatro -temporada, dulzor por region, cuerpo y grasa, y
+     textura- eran plegables con una parrilla de botones dentro: para
+     cambiar uno habia que abrirlo, leer seis botones con su explicacion
+     debajo y volver a cerrarlo. Dos gestos distintos para la misma cosa.
+     Ahora los siete son LA MISMA FILA: nombre en su pista, lista al
+     lado, y nada mas. Una sola caja, un solo gesto, ni un icono.
+
+     EL HUECO. Siete filas a todo lo ancho dejaban la casilla de 263 px
+     con "Italiano" dentro: dos tercios de la casilla en blanco. Los
+     cuatro criterios tienen valores CORTOS -ninguno pasa de "Manual (a
+     mano)"- asi que van DE DOS EN DOS, media columna cada uno. Familia,
+     plantilla y autor se quedan a lo ancho porque sus valores si son
+     largos ("Curso de helados SG: Dulzor regional contenido").
+     Eso quita dos filas enteras y el blanco sobrante, y lo que se gana
+     se gasta en LETRA: el valor pasa de 9 a 11 px y el nombre de 7,5 a
+     9. La columna no se ensancha ni el bloque crece.
+     ===================================================================== */
+  /* Sin descendiente no valen: los cuatro criterios cuelgan de .crits,
+     que es hijo de la caja, asi que con ">" se quedaban fuera de la
+     rejilla y el nombre les salia en una linea aparte, enorme. */
+  .cs-box label{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px;align-items:center;}
+  .cs-box label>span{font-size:9px;font-weight:700;color:var(--tx3);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  /* OJO con la especificidad: mas abajo hay un ".std select" con relleno
+     de 6/8 px y letra de 11,5 que empata en peso y, por ir despues, GANA.
+     Por eso estos desplegables salian de 29 px de alto con la letra sin
+     encoger. Con ".cs-top .cs-box select" pesan mas y mandan.
+     Y la altura se deja al navegador: clavandola en pixeles recortaba por
+     abajo las letras con cola. */
+  .cs-top .cs-box select{width:100%;min-width:0;background:var(--s1);
+    border:1px solid var(--s4);color:var(--st2);border-radius:4px;padding:0 2px;
+    font-size:12px;font-weight:700;line-height:normal;}
+  .cs-top .cs-box select:focus{outline:none;border-color:var(--pink);}
+  /* FAMILIA, PLANTILLA Y AUTOR NO SE ESTIRAN. A lo ancho de la caja la
+     casilla media 274 px para decir "Helado de crema": 150 px en blanco.
+     Cada una se queda en lo que mide su opcion mas larga -127, 147 y
+     249 px- y se pega a la izquierda. El tope del 100 % esta para que la
+     del autor, que es la larga, no se salga de la columna. */
+  .cs-top .cs-box>label>select{width:auto;max-width:100%;justify-self:start;}
+  /* Los cuatro criterios cuelgan de la misma caja que los tres de arriba,
+     separados por un filete para que se vea que son otra cosa, y puestos
+     de dos en dos: media columna por criterio. */
+  .cs-box>.crits{display:grid;grid-template-columns:1fr 1fr;gap:2px 7px;
+    margin-top:2px;border-top:1px solid var(--s4);padding-top:3px;}
+  /* En media columna el nombre cabe justo, asi que ahi la pista se ajusta
+     a lo que mide el nombre mas largo de los cuatro, que es "Temporada"
+     con sus 48 px. */
+  .cs-box>.crits>.cs-cri{min-width:0;}
+  .cs-box>.crits label{grid-template-columns:49px minmax(0,1fr);gap:3px;}
+  /* La ficha de "Manual" se abre debajo de su fila, metida en la pista de
+     la lista para que no se coma el ancho del nombre. */
+  .cs-box .manbox{margin:2px 0 3px 52px;}
+  .cs-cri .manbox{margin:2px 0 3px 8px;padding-left:6px;border-left:2px solid var(--s4);}
+  .cs-box .manbox em{display:block;font-size:8px;line-height:1.3;color:var(--tx3);}
+  .cs-box .manbox label.mi{display:flex;align-items:center;gap:3px;}
+  .cs-box .manbox label.mi>span{font-size:8.5px;color:var(--tx2);}
+  .cs-box .manbox input[type=number]{width:52px;font-size:9px;padding:1px 3px;}
+  .cs-box .manbox .tempo-sc{font-size:8px;}
+  /* La barra de los cuatro botones: una sola fila, sin caja alrededor. */
+  /* =====================================================================
+     LA BARRA DE MANDOS DE LA RECETA
+     ---------------------------------------------------------------------
+     Estaba a 9 px: Guardar, Corregir, Nueva y el Auto/Manual, que son
+     los cuatro mandos que mas se usan, escritos mas pequeño que
+     cualquier rotulo de la pantalla. A 11,5 px y con aire, y GUARDAR
+     separado y marcado, que es el unico que no se puede deshacer si se
+     olvida.
+     ===================================================================== */
+  .cs-bar{display:flex;flex-direction:row;align-items:center;gap:6px;flex-wrap:nowrap;margin-top:6px;}
+  /* Al quedar solo dos, el flex pensado para cuatro dejaba "Nueva" sola
+     estirada a todo lo ancho y "Guardar" en otra linea. Una fila:
+     Nueva con su ancho y Guardar ocupando el resto. */
+  .cs-bar>[data-action="nueva"]{flex:0 0 auto!important;}
+  .cs-bar>[data-action="save"]{flex:1 1 auto!important;}
+  .cs-bar>button.btn{flex:1 1 auto;justify-content:center;font-size:11.5px;padding:6px 9px;font-weight:700;}
+  .cs-bar .mode-switch{flex:1 1 auto;}
+  .cs-bar .mode-switch button{font-size:11px;padding:5px 9px;}
+  /* Guardar: el mando principal. Se ve desde lejos y dice cuando hay
+     algo sin guardar. */
+  .cs-bar>button.btn.xs:not(.sec),.cs-bar>button.btn:not(.sec){flex:1 1 100%;font-size:13px;padding:8px 10px;
+    box-shadow:0 2px 0 rgba(0,0,0,.25);letter-spacing:.02em;}
+  /* El titulo del perfil, al tamano de los rectangulos de arriba. */
+  .col-a>.pnl>h3{font-size:9px;padding:5px 9px;letter-spacing:.05em;}
+  .col-a>.pnl>h3 em{font-size:8.5px;}
+  .col-a>.pnl>h3 .chev{font-size:9px;}
+  /* El ancla de la temperatura, pegada a su cifra y con el mismo gesto que
+     el chinche de cada ingrediente: un icono que se pulsa, no un boton de
+     ancho completo con una frase dentro. */
+  .tr-pin{background:none;border:none;padding:0;margin-left:5px;width:15px;flex:none;
+    font-size:12px;line-height:1;color:var(--tx3);cursor:pointer;text-align:center;}
+  .tr-pin.on{color:#e0a93c;}
+  .tr-pin.sp{visibility:hidden;cursor:default;}
+  .tr-val{display:flex;align-items:baseline;justify-content:flex-end;}
+  .ct-serv .bx>h4 .bn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  /* Los plegables de abajo, con nombre de persona y una linea que dice
+     para que sirven. Son los cuatro mandos que de verdad se usan. */
+  .decide .pnl>h3{font-size:12px;padding:10px 12px;letter-spacing:.01em;text-transform:none;flex-wrap:wrap;}
+  .decide .pnl>h3 em{flex:1 1 100%;order:3;font-style:normal;font-size:9.5px;font-weight:600;
+    color:var(--tx3);letter-spacing:0;line-height:1.35;margin-top:2px;text-transform:none;}
+  .col-a>.decide{flex:0 0 auto;overflow:visible;border-top:1px solid var(--s3);}
+  .col-v>[data-p=aspecto]{flex:1 1 auto;min-height:0;}
+  /* =====================================================================
+     ASPECTO Y DIAGNOSTICO, EN UN SOLO PANEL
+     ---------------------------------------------------------------------
+     Decian la misma cosa desde dos columnas: uno "esto es lo que te va a
+     salir" y el otro "esto es lo que le pasa". Dos cabeceras, dos marcos
+     y la bola centrada con los costados vacios.
+     Ahora: arriba los avisos, en medio la bola con sus etiquetas al lado
+     -que es donde cabian desde el principio- y debajo los defectos
+     tipicos de la familia.
+     ===================================================================== */
+  /* .asp-row encajonaba la bola en 92 px junto a sus etiquetas. Ahora la
+     bola tiene su propio panel y la columna entera: el encajonado sobra. */
+  .asp-pie{font-size:9px;color:var(--tx3);line-height:1.35;}
+  /* Los mandos del perfil: las seis sensaciones con su bajar y su subir.
+     Antes habia que acertar con el raton en un eje del radar para que
+     aparecieran; ahora estan las seis, siempre. */
+  .pm{padding:2px 0 3px;}
+  .pm+.pm{border-top:1px solid var(--s3);}
+  .pm-hd{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--st2);}
+  .pm-hd b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .pm-hd span{font-family:var(--mono);font-size:10px;font-weight:700;color:#18c964;flex:none;}
+  .pm-hd span.warn{color:#e0a93c;} .pm-hd span.bad{color:#ef7a6a;}
+  .pm-hd span em{font-style:normal;font-weight:500;color:var(--tx3);}
+  .pm-hd button{flex:none;width:18px;height:15px;background:var(--s3);border:1px solid var(--s4);
+    color:var(--st2);border-radius:5px;font-size:12px;font-weight:800;line-height:1;cursor:pointer;padding:0;}
+  .pm-hd button:hover{background:var(--s4);border-color:var(--pink);}
+  .pm-bar{position:relative;height:3px;border-radius:2px;background:var(--s3);margin:3px 0 0;}
+  .pm-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--pink);opacity:.8;}
+  .pm-bar s{position:absolute;top:-2px;width:2px;height:8px;background:var(--st1);text-decoration:none;}
+  /* Se abre hacia abajo, pegado al perfil, y si no cabe rueda por dentro
+     en vez de empujar a los de abajo fuera de la columna. */
+  .col-a>[data-p=perfilmandos]{flex:0 1 auto;min-height:0;}
+  /* Los avisos, como iconos. El titular entero va en el tooltip, para
+     leerlo sin abrir nada, y al pulsar se abre el detalle con su arreglo. */
+  .alertas{display:flex;flex-wrap:wrap;gap:4px;}
+  .alertas button{display:flex;align-items:center;gap:4px;border:1px solid var(--s4);background:var(--s2);
+    color:var(--st3);border-radius:999px;padding:3px 9px 3px 7px;font-size:10px;font-weight:700;
+    cursor:pointer;max-width:100%;min-width:0;}
+  .alertas button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .alertas button.bad{border-color:rgba(239,77,61,.55);background:rgba(239,77,61,.13);color:#ff4a36;}
+  .alertas button.warn{border-color:rgba(224,169,60,.5);background:rgba(224,169,60,.12);color:#e0a93c;}
+  .alertas button.info{color:#8fa4ef;}
+  .alertas button.ok{border-color:rgba(111,217,155,.45);background:rgba(111,217,155,.12);color:#18c964;}
+  .alertas button.on{box-shadow:0 0 0 1px currentColor;}
+  .alertas button[disabled]{cursor:default;opacity:.7;}
+  .av-det{margin-top:7px;}
+  /* El arranque de la hoja en blanco: lo que antes era una pared de
+     avisos en rojo sobre una receta que aun no existe. */
+  .arranque{border:1px dashed var(--s4);border-radius:10px;padding:11px 12px;background:var(--s2);}
+  .arranque>b{display:block;font-size:12.5px;color:var(--st2);margin-bottom:5px;}
+  .arranque>p{margin:0 0 8px;font-size:11.5px;line-height:1.55;color:var(--st3);}
+  .arranque>ol{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:7px;}
+  .arranque>ol>li{font-size:11.5px;line-height:1.55;color:var(--st3);}
+  .arranque b{color:var(--st2);}
+  body.light .arranque{background:#f4f6fb;border-color:#d7deea;}
+  /* La escala, arriba a la derecha de Composicion: un boton pequeno con
+     los kilos. El cartel con el deslizador sale al pulsarlo y se va. */
+  .mesa-top{display:flex;align-items:flex-start;gap:9px;margin-bottom:11px;}
+  .mesa-top .hint{flex:1 1 auto;margin:0;}
+  .esc-mini{flex:0 0 auto;position:relative;display:flex;align-items:center;gap:6px;}
+  /* =====================================================================
+     LOS GRAMOS LIBRES, AL LADO DE LOS DEL LOTE
+     ---------------------------------------------------------------------
+     Apagado mientras queda sitio y ROJO en cuanto el lote se llena o te
+     pasas: es lo unico que hay que ver sin leerlo.
+     ===================================================================== */
+  .esc-mini>button.esc-libre{font-weight:700;color:var(--st3);}
+  .esc-mini>button.esc-libre.lleno,.esc-mini>button.esc-libre.pasado{
+    border-color:rgba(239,77,61,.6);background:rgba(239,77,61,.14);color:#ff6a58;}
+  .esc-mini>button.esc-libre.pasado{box-shadow:0 0 0 1px rgba(239,77,61,.35);}
+  .esc-mini>button{background:var(--s2);border:1px solid var(--s4);color:var(--st2);border-radius:7px;
+    padding:5px 9px;font-size:11.5px;font-weight:800;font-family:var(--mono);cursor:pointer;white-space:nowrap;}
+  .esc-mini>button:hover{border-color:var(--pink);}
+  .esc-pop{position:absolute;right:0;top:calc(100% + 5px);z-index:40;width:255px;background:var(--s2);
+    border:1px solid var(--s4);border-radius:9px;padding:9px 11px;box-shadow:0 14px 40px rgba(0,0,0,.55);}
+  .esc-pop input[type=range]{width:100%;margin:6px 0 4px;}
+  /* LA MESA. Dos columnas de flujo, no una rejilla: en una rejilla cada
+     fila es tan alta como la casilla mas alta de las dos y la otra deja
+     un hueco debajo. En flujo cada casilla empieza donde acaba la
+     anterior.
+     Y las casillas no son fichas con marco: son apartados de una lista,
+     separados por una raya fina. Nueve recuadros con borde, fondo propio
+     y esquinas redondas, pegados unos a otros, eran una pared; la raya
+     dice lo mismo y no pinta nada. Entre las dos columnas, otra raya.
+     Por debajo de 980 px la columna del medio se queda sin sitio para dos
+     deslizadores y vuelven a una sola. */
+  .mesa-grid{display:block;columns:2;column-gap:18px;column-rule:1px solid var(--s3);}
+  /* Dos columnas solo donde de verdad caben. El corte estaba en el ancho
+     de la VENTANA (980 px) y lo que importa es el ancho de la COLUMNA de
+     componer: en un portatil de 1366 la columna mide 469 px, y partida en
+     dos deja 218 px por casilla, de los que 193 se los llevan los gramos,
+     el %, el chinche y el menos. El nombre del ingrediente se quedaba en
+     45 px: "Leche en polvo desnatada" salia como "Le...". Por debajo de
+     1460 px la mesa va en UNA columna, con el nombre entero. */
+  @media (max-width:1460px){ .mesa-grid{columns:1;column-rule:none;} }
+  .mesa-grid>.cat{break-inside:avoid;display:flow-root;background:none;border:none;
+    border-top:1px solid var(--s3);border-radius:0;margin:0;padding:8px 0 7px;}
+  .mesa-grid>.cat:first-child{border-top:none;}
+  .cat{margin-bottom:0;padding:6px 8px 3px;}
+  /* =====================================================================
+     LA BARRA DE UNA CASILLA ENTERA
+     ---------------------------------------------------------------------
+     Mueve todos sus ingredientes a la vez guardando el reparto. Va algo
+     mas marcada que las barras de un ingrediente suelto, porque manda
+     sobre todas ellas.
+     ===================================================================== */
+  .cat-bar{display:flex;align-items:center;gap:7px;margin:1px 0 5px;}
+  .cat-bar>input[type=range]{flex:1 1 auto;min-width:0;height:16px;accent-color:var(--pink);}
+  .cat-bar .cb-g{display:flex;align-items:center;gap:2px;text-decoration:none;flex:none;}
+  .cat-bar .cb-g input.num{width:58px;text-align:right;font-family:var(--mono);font-size:11px;
+    font-weight:700;padding:2px 5px;border:1px solid var(--s4);border-radius:5px;
+    background:var(--s1);color:var(--st1);}
+  .cat-bar .cb-g em{font-style:normal;font-size:9px;color:var(--st4);}
+  .cat-hd{display:flex;align-items:baseline;gap:6px;padding:0 0 3px;}
+  .cat-hd b{font-size:12px;font-weight:700;color:var(--st2);}
+  .cat-hd i{font-style:normal;font-size:8.5px;font-weight:600;letter-spacing:.03em;color:var(--tx3);
+    background:var(--s3);border-radius:4px;padding:1px 4px;}
+  .cat-hd u{text-decoration:none;margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:800;color:var(--st2);}
+  .cat.info{opacity:1;}
+  .cat.info>.sk-cap{font-size:9px;color:var(--tx3);line-height:1.35;}
+  /* Apretado: con dos columnas, cada pixel de alto que se quita son dos
+     casillas que suben a la pantalla. */
+  .mesa-grid .sl,.cat .sl{padding:2px 0 4px;}
+  .cat .sl .hd{margin-bottom:2px;}
+  /* La cabecera de la perilla, en UNA linea: nombre recortado, unidad,
+     candado, cifra y los dos botones. En tres lineas eran 53 px en cada
+     casilla. */
+  .cat .sl .hd{flex-wrap:nowrap;gap:5px;}
+  .cat .sl .nm{font-size:11.5px;min-width:0;flex:1 1 auto;gap:4px;}
+  .cat .sl .nm .nmt{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;
+    text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .cat .sl .nm .um{flex:none;}
+  .cat .sl .nm .lk{flex:none;}
+  .cat .sl input.num{width:56px;font-size:12px;padding:2px 5px;}
+  .cat .subk-wrap{margin:5px 0 1px;padding-left:7px;gap:5px;}
+  .cat .sk-cap{font-size:9px;line-height:1.3;}
+  .cat .subk .sk-hd{font-size:10px;margin-bottom:1px;}
+  .cat .subk .sk-tk{gap:4px;}
+  .cat .subk .sk-tk input.num{width:52px;font-size:11px;padding:2px 4px;}
+  .cat .subk .sk-tk input[type=range]{min-width:0;}
+  .cat-mas,.cat-ver{flex:none;background:var(--s3);border:1px solid var(--s4);color:var(--st3);
+    border-radius:5px;width:19px;height:18px;line-height:1;font-size:11px;font-weight:800;cursor:pointer;padding:0;}
+  /* Dos botones y nada mas: un + para sumar un ingrediente y un - para
+     restarlo. Claros para que se vean, del color de la letra y no de un
+     semaforo: aqui no hay nada bueno ni malo que señalar. */
+  .subk .sk-tk .mn{background:var(--s3);border:1px solid var(--s4);color:var(--st1);
+    border-radius:5px;line-height:1;font-weight:800;cursor:pointer;padding:0;}
+  /* Mas grandes y separados del chinche: con 19 px pegados uno al otro se
+     pulsaba el chinche creyendo pulsar el menos, y en vez de quitar el
+     ingrediente lo que hacias era clavarlo. */
+  .subk .sk-tk .mn{flex:none;width:23px;height:21px;font-size:15px;margin-left:3px;}
+  .subk .sk-tk .pin2{width:21px;height:21px;font-size:12px;text-align:center;margin-left:3px;}
+  /* Menos es mas: el chinche y el menos de cada fila se quedan apagados y
+     solo se encienden cuando el raton esta en esa fila. Siguen ahi, pero
+     dejan de ser dos manchas por ingrediente. */
+  /* Un ingrediente fijado se ve de lejos sin dejar el chinche encendido
+     estorbando: lo dice su nombre, en ambar. */
+  .cat .subk.fix .sk-nm{color:#e0a93c;}
+  /* "tambien", el renglon de los que aportan desde otra casilla. */
+  .cat .eco-hd{font-size:8px;letter-spacing:.1em;color:var(--tx3);opacity:.75;
+    margin:4px 0 1px;padding-top:3px;border-top:1px dashed var(--s3);}
+  .subk .sk-tk .mn:hover{background:var(--s4);border-color:var(--st4);color:#fff;}
+  /* Los nombres se pulsan: el de la casilla pliega su lista, el de un
+     ingrediente abre la lista para cambiarlo. Siguen pareciendo texto. */
+  .cat-t,.sk-nm{background:none;border:none;padding:0;text-align:left;
+    font:inherit;color:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  button.cat-t,.sk-nm{cursor:pointer;}
+  button.cat-t:hover,.sk-nm:hover,.cat .sl .nm .nmt:hover{text-decoration:underline dotted;color:var(--st1);}
+  .cat-hd .cat-t{font-size:12px;font-weight:700;color:var(--st2);}
+  .subk .sk-hd .sk-nm{flex:1 1 auto;}
+  /* Las filas apagadas: lo que un ingrediente le aporta a esta casilla
+     aunque se mueva en otra. En gris, sin mandos y diciendo donde se
+     toca, para que se vea sin pensarlo que desde aqui no se mueve. */
+  /* =====================================================================
+     DE QUE ESTA HECHA LA CIFRA, DEBAJO DE LA CIFRA
+     ---------------------------------------------------------------------
+     La tira que dice que el 10,2 % de azucares son 1,0 tuyos y 9,2 que
+     ha traido el chocolate. Se mueve sola al añadir un ingrediente, que
+     es justo lo que hay que ver.
+     ===================================================================== */
+  .desg{display:flex;flex-wrap:wrap;gap:3px 8px;margin:3px 0 1px;font-size:9.5px;color:var(--tx3);}
+  .desg span{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;cursor:help;}
+  .desg b{font-family:var(--mono);font-weight:700;color:var(--st2);}
+  /* Lo que aporta un ingrediente desde otra casilla NO es ruido: muchas
+     veces es de donde sale TODA la cifra -el azucar del chocolate, la
+     lactosa de la leche-. Estaba a 9,5 px y al 60 % de opacidad, o sea
+     escrito para no leerse. Se queda sin mandos, porque desde aqui no se
+     mueve, pero legible y diciendo cuanto pone. */
+  .eco-hd{font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--st4);margin:5px 0 2px;}
+  .subk.eco{display:flex;align-items:baseline;gap:6px;padding:2px 0;font-size:10.5px;
+    color:var(--st3);cursor:default;}
+  .subk.eco span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .subk.eco b{font-family:var(--mono);font-weight:700;color:var(--st2);flex:none;}
+  .subk.eco i{font-style:normal;flex:none;margin-left:auto;white-space:nowrap;opacity:.85;}
+  /* La fila mientras se cambia el ingrediente. */
+  .subk.swapping{background:rgba(143,164,239,.14);border-radius:6px;padding:3px 5px;
+    box-shadow:inset 0 0 0 1px rgba(143,164,239,.35);}
+  .subk .sw-sel{flex:1 1 auto;min-width:0;font-size:10.5px;padding:2px 4px;}
+  .cat .sl .hd .cat-mas,.cat .sl .hd .cat-ver{align-self:center;margin-left:4px;}
+  .cat-hd .cat-ver{margin-left:6px;}
+  .cat .st{font-size:9px;}
+  /* El lote, en una linea: era un grafico con deslizador para decir dos
+     cifras y ofrecer un boton. */
+  /* Los atajos con nombre, en fila, dentro de Composicion: estaban en un
+     plegable de la otra columna y lo que mueven esta aqui. */
+  /* =====================================================================
+     LA ESCALA DE LETRA DE LA MESA
+     ---------------------------------------------------------------------
+     Habia cifras mas grandes que los titulos de su propia casilla: el
+     valor de la casilla a 13 px y su nombre a 12, los gramos de un
+     ingrediente a 11 y el nombre de la categoria a 11,5. Si todo pesa
+     parecido, nada manda, y ademas se gasta alto de pantalla en letra que
+     no lo necesita.
+     Seis niveles, y nunca uno de abajo mas grande que uno de arriba:
+       1  titulo del panel          13    COMPOSICION
+       2  titulo de la casilla      12,5  Liquido, Grasa, Sabor...
+       3  cifra de la casilla       11,5  lo que esa casilla pone hoy
+       4  nombre del ingrediente    10,5
+       5  cifras del ingrediente    10    gramos y % que aporta
+       6  unidades, pies y notas     9
+     ===================================================================== */
+  /* 2 — el titulo de la casilla, lo mas grande que hay dentro de ella */
+  .cat-hd .cat-t,
+  .cat .sl .nm .nmt{font-size:12.5px;font-weight:700;color:var(--st2);}
+  /* 3 — la cifra de la casilla, por debajo de su titulo */
+  .cat-hd u{font-size:11.5px;font-weight:800;}
+  .cat .sl input.num{font-size:11.5px;font-weight:700;width:54px;padding:2px 5px;}
+  /* 4 — el nombre de cada ingrediente */
+  .cat .subk .sk-hd{font-size:10.5px;}
+  .subk .sk-hd .sk-nm{font-size:10.5px;font-weight:600;color:var(--st2);}
+  /* 5 — sus cifras */
+  .cat .subk .sk-hd b{font-size:10px;font-weight:600;}
+  .cat .subk .sk-tk input.num{font-size:10px;width:50px;padding:2px 4px;}
+  .subk .sk-tk .mn{font-size:12px;}
+  /* =====================================================================
+     LOS GRAFICOS MAS PEQUENOS, LAS CIFRAS MAS VISIBLES
+     ---------------------------------------------------------------------
+     En la columna de componer lo que se lee son los gramos y los
+     porcentajes; los deslizadores solo hay que poder agarrarlos. Asi que
+     las barras adelgazan y las cifras ganan tamano y contraste, sin
+     pasarse del titulo de su casilla, que manda.
+     ===================================================================== */
+  /* La pista es un hilo de 2 px y el tirador una pletina estrecha, no un
+     boton redondo: se agarra igual de bien -es mas alta que ancha- y la
+     linea queda esbelta. Entre la perilla y las filas se ahorran 4 px por
+     ingrediente. */
+  .cat .sl .tk{height:11px;}
+  .cat .sl .tk .ln,.cat .sl .tk .zn{top:4px;height:2px;}
+  /* LA MARCA DE LO QUE LA RECETA DA. Es la que dice si la perilla y la
+     receta van juntas, asi que no puede ser un hilo de 2 px: 3 px, a toda
+     la altura de la pista y con su halo para que se despegue del verde. */
+  .cat .sl .tk .ach{top:-1px;height:13px;width:3px;}
+  .cat .sl .tk .lmk{top:0;height:11px;}
+  .cat .sl .tk input[type=range]{height:11px;}
+  .cat .sl .tk input[type=range]::-webkit-slider-runnable-track{height:11px;}
+  .cat .sl .tk input[type=range]::-webkit-slider-thumb{width:11px;height:11px;border-radius:50%;margin-top:0;box-shadow:0 1px 3px rgba(0,0,0,.5);}
+  .cat .sl .tk input[type=range]::-moz-range-track{height:11px;}
+  .cat .sl .tk input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.5);}
+  /* Los limites de familia, al mismo regimen: la barra un hilo y la
+     ficha sin relleno de sobra. */
+  .cat .lf-bar{height:2px;margin-top:2px;}
+  .cat .limf{padding:3px 6px;}
+  .cat .lf-top{font-size:9.5px;line-height:1.25;}
+  .cat .lf-bar u{top:-2px;height:6px;}
+  .cat .cat-subs{gap:2px;margin:1px 0 3px;}
+  .cat .sl{padding:1px 0 3px;}
+  .cat .sl .st{line-height:1.3;}
+  /* El deslizador del ingrediente. Hay que dibujarlo entero -pista y
+     tirador- porque el del navegador trae una barra gorda de serie y sin
+     esto no se puede adelgazar. El tirador es AZUL, que es el color que
+     tenia; lo unico que cambia es el grosor. */
+  .cat .subk .sk-tk input[type=range]{height:10px;-webkit-appearance:none;appearance:none;background:transparent;margin:0;}
+  .cat .subk .sk-tk input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--s3);border-radius:1px;}
+  .cat .subk .sk-tk input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;
+    border-radius:50%;background:var(--blue);border:none;margin-top:-4.5px;box-shadow:0 1px 3px rgba(0,0,0,.5);cursor:ew-resize;}
+  .cat .subk .sk-tk input[type=range]::-moz-range-track{height:2px;background:var(--s3);border-radius:1px;}
+  .cat .subk .sk-tk input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;
+    background:var(--blue);border:none;box-shadow:0 1px 3px rgba(0,0,0,.5);cursor:ew-resize;}
+  /* =====================================================================
+     LAS DOS CIFRAS, EN COLUMNA
+     ---------------------------------------------------------------------
+     Los gramos y el % son la informacion que se lee, asi que van en dos
+     columnas de ancho fijo y caen una debajo de otra en toda la lista.
+     La barra se queda sola en su linea, fina, que es para agarrarla y no
+     para leerla.
+       nombre …………………   [ 120 ] g    12,3 %   📌  −
+       [——————————————————————————————————————]
+     ===================================================================== */
+  /* =====================================================================
+     LA FILA DE UN INGREDIENTE, COMO EN UN REVELADOR DE FOTOGRAFIA
+     ---------------------------------------------------------------------
+         Leche entera                      58,6 %   [ 666 ] g
+         ────────────────○─────────────────────────
+     El nombre a la izquierda con TODO el ancho que sobre, y las dos cifras
+     a la derecha del todo. Antes la casilla de los gramos iba en medio, en
+     una pista fija de 72 px metida entre el nombre y el resto: el nombre
+     se quedaba con lo que le dejaban y la fila tenia cuatro bloques.
+     Debajo, la barra sola y a lo ancho, como el deslizador de Exposicion.
+     ===================================================================== */
+  .cat .subk{position:relative;}
+  .cat .subk .sk-hd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    gap:8px;align-items:center;line-height:1.15;margin-bottom:0;}
+  .cat .subk .sk-hd>.sk-nm{justify-self:start;}
+  /* El chinche y el menos NO ocupan sitio: viven fuera del flujo, pegados
+     al borde derecho de la fila, y solo aparecen cuando el raton entra en
+     ella. Mientras tanto la fila son dos lineas limpias. */
+  .cat .subk .sk-acts{position:absolute;right:0;bottom:-1px;display:flex;gap:1px;
+    align-items:center;background:var(--s1);padding-left:7px;border-radius:4px;
+    opacity:0;pointer-events:none;transition:opacity .12s;}
+  .cat .subk:hover .sk-acts,.cat .subk:focus-within .sk-acts{opacity:1;pointer-events:auto;}
+  /* El chinche es un emoji y ocupa mas de lo que dice su font-size: su
+     columna tiene que darle sitio o se recorta. */
+  .cat .subk .sk-acts .pin2{width:19px;height:17px;font-size:10px;line-height:1;text-align:center;
+    background:var(--s2);border:1px solid var(--s3);border-radius:4px;color:var(--st2);cursor:pointer;padding:0;}
+  .cat .subk .sk-acts .mn{width:19px;height:17px;font-size:13px;line-height:1;text-align:center;
+    background:var(--s2);border:1px solid var(--s3);border-radius:4px;color:var(--st3);padding:0;cursor:pointer;}
+  .cat .subk .sk-acts .mn:hover{color:#ff6a58;border-color:#7a3a33;}
+  .cat .subk .sk-acts .pin2:hover{border-color:var(--st4);}
+  .cat .subk .sk-hd .sk-g{display:flex;align-items:center;gap:2px;text-decoration:none;}
+  /* Los gramos: a la derecha del todo y con su marco, que es lo que la
+     hace encontrable. No hace falta que sea grande. */
+  .cat .subk .sk-hd .sk-g{width:62px;justify-content:flex-end;}
+  .cat .subk .sk-hd .sk-g input.num{font-size:11.5px;font-weight:700;color:var(--st1);
+    width:100%;min-width:0;padding:1px 4px;line-height:1.2;text-align:right;
+    background:var(--s2);border:1px solid var(--s4);border-radius:4px;font-family:var(--mono);}
+  .cat .subk .sk-hd .sk-g input.num:hover{border-color:var(--st4);}
+  .cat .subk .sk-hd .sk-g input.num:focus{outline:none;border-color:var(--blue);
+    background:var(--s2);box-shadow:0 0 0 2px rgba(143,168,255,.22);}
+  .cat .subk .sk-hd .ug{font-size:9px;color:var(--st4);flex:none;font-style:normal;}
+  .cat .subk .sk-hd b{font-size:11.5px;font-weight:800;color:var(--st1);
+    font-family:var(--mono);text-align:right;justify-self:stretch;}
+  .cat .subk .sk-hd b em{font-size:8.5px;font-weight:600;color:var(--tx3);}
+  .cat .subk .sk-tk{display:block;height:10px;margin-top:1px;}
+  .cat .subk .sk-tk input[type=range]{width:100%;}
+  .cat .subk-wrap{gap:4px;}
+  /* La fila apagada usa la misma rejilla: su % cae en la misma columna. */
+  /* El relleno de la derecha vale lo que ocupan el chinche y el menos en
+     las filas de arriba (24+23+10), para que el % caiga en la misma
+     columna exacta que el de las demas. */
+  .cat .subk.eco{display:grid;grid-template-columns:minmax(0,1fr) 0 auto;gap:0 8px;
+    align-items:center;padding-right:0;}
+  .cat .subk.eco span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .cat .subk.eco i{font-style:normal;opacity:.8;}
+  .cat .subk.eco b{font-size:10.5px;font-weight:700;color:var(--st4);font-family:var(--mono);text-align:right;}
+  .cat .subk.eco b em{font-size:8.5px;font-weight:600;}
+  /* La fila de cambiar el ingrediente. */
+  .sk-cambio{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--st3);}
+  .sk-cambio b{font-family:var(--mono);font-weight:700;color:var(--st2);flex:none;}
+  .sk-tk.fila{display:flex;gap:5px;align-items:center;height:auto;}
+  /* La cifra de la casilla y la de su perilla, un punto por encima. */
+  .cat-hd u{font-size:12px;color:var(--st1);}
+  .cat .sl input.num{font-size:12px;color:var(--st1);}
+  /* 6 — unidades, pies y notas: lo mas pequeno, siempre */
+  .cat-hd i,.cat .sl .nm .um,.cat .subk .sk-hd b em,.cat .subk .sk-tk .ug{font-size:9px;}
+  .cat .sk-cap,.cat .sl .st,.cat.info>.sk-cap,.cat .subk-wrap .sk-cap{font-size:9px;line-height:1.35;}
+  .cat .sl .nm .lk{font-size:9px;opacity:.3;transition:opacity .12s;}
+  .cat .sl:hover .nm .lk,.cat .sl .nm .lk.on,.cat .sl .nm .lk:focus{opacity:1;}
+  /* =====================================================================
+     LA ESCALA DE LETRA DE LA MESA — LA DE VERDAD
+     ---------------------------------------------------------------------
+     Arriba hay media docena de sitios que tocan estos mismos tamanos, uno
+     por cada vez que se reordeno la mesa, y gana el ultimo. Para no ir
+     persiguiendolos de uno en uno, el reparto bueno se escribe AQUI, que
+     es el final: lo que diga este bloque es lo que se ve.
+     Toda la escala baja punto y medio. Con la de antes, nueve casillas con
+     su titulo a 12,5 y sus cifras a 12 llenaban la columna de letra gorda
+     y no se distinguia lo que manda de lo que acompana.
+       1  titulo de la casilla    11      Liquido, Grasa, Sabor...
+       2  cifra de la casilla     11,5    lo que esa casilla pone hoy
+       3  nombre del ingrediente  10      en gris: es una etiqueta
+       4  cifras del ingrediente  10,5    los gramos; el % en gris a 10
+       5  unidades y notas         8,5
+     ===================================================================== */
+  .cat-hd .cat-t,.cat .sl .nm .nmt{font-size:11px;font-weight:700;color:var(--st2);}
+  .cat-hd u,.cat .sl input.num{font-size:11.5px;color:var(--st1);}
+  .cat .sl input.num{font-weight:700;width:52px;padding:1px 4px;}
+  .cat .subk .sk-hd{font-size:10px;}
+  .cat .subk .sk-hd .sk-nm{font-size:10px;font-weight:500;color:var(--st3);}
+  .cat .subk.fix .sk-nm{color:#e0a93c;font-weight:600;}
+  .cat .subk .sk-hd b{font-size:10px;font-weight:600;color:var(--st3);
+    font-family:var(--mono);text-align:right;justify-self:end;min-width:38px;}
+  .cat .subk .sk-hd b em{font-size:8.5px;font-weight:500;color:var(--tx3);}
+  .cat .subk .sk-hd .sk-g{width:58px;flex:none;justify-content:flex-end;}
+  .cat .subk .sk-hd .sk-g input.num{font-size:10.5px;font-weight:700;}
+  .cat .subk .sk-hd .ug{font-size:8.5px;}
+  .cat-hd i,.cat .sl .nm .um{font-size:8.5px;}
+  .cat .sl .st{font-size:9px;}
+  /* Cuando la receta no puede dar lo que le pides, el renglon no se
+     disimula: fondo rojo tenue a lo ancho de la perilla. */
+  .cat .sl.out .st.bad{background:rgba(239,77,61,.13);border-radius:4px;padding:1px 5px;}
+  .cat .sl .st.warn{background:rgba(224,169,60,.10);border-radius:4px;padding:1px 5px;}
+  .cat .sl .st.ok{color:#18c964;opacity:.85;}
+  .cat .lf-top{font-size:9px;}
+  .cat .subk.eco{font-size:9px;}
+  .cat .subk.eco b{font-size:9.5px;}
+  /* =====================================================================
+     LOS CUATRO ATAJOS, COMO CAMPOS Y NO COMO BOTONES
+     ---------------------------------------------------------------------
+     Eran una etiqueta en versales y una pastilla con el valor dentro, dos
+     pesos peleandose en 158 px. Ahora cada uno es un campo limpio: el
+     nombre arriba, lo que tiene puesto debajo y la flecha a la derecha,
+     los cuatro de la misma altura.
+     ===================================================================== */
+  /* =====================================================================
+     LOS CUATRO ATAJOS, EN LISTA
+     ---------------------------------------------------------------------
+     Eran cuatro fichas sueltas en fila, cada una con su marco, su nombre
+     arriba y su valor debajo: cuatro cajas flotando delante de la receta,
+     sin orden a la vista y estorbando para llegar a los ingredientes.
+     Ahora son UNA lista dentro de un solo marco. El nombre siempre en la
+     misma columna y el valor en la misma columna, asi que los cuatro se
+     leen de un vistazo de arriba abajo; al pulsar uno se abren sus
+     opciones debajo de SU renglon y los otros tres no se mueven.
+     ===================================================================== */
+  .mesa-crits{display:block;background:var(--s1);border:1px solid var(--s3);
+    border-radius:9px;overflow:hidden;margin:0 0 11px;}
+  .mesa-crits .bx{background:none;border:none;border-radius:0;}
+  .mesa-crits .bx+.bx{border-top:1px solid var(--s3);}
+  .mesa-crits .bx>h4{display:grid;grid-template-columns:112px minmax(0,1fr) 12px;
+    grid-template-areas:"n v c";align-items:center;gap:0 8px;padding:2px 9px;}
+  .mesa-crits .bx>h4:hover{background:var(--s2);}
+  .mesa-crits .bx .bn{grid-area:n;font-size:9.5px;font-weight:600;letter-spacing:0;
+    text-transform:none;color:var(--tx3);line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mesa-crits .bx .cur{grid-area:v;justify-self:start;background:none;border-radius:0;padding:0;
+    max-width:100%;font-size:10px;font-weight:700;color:var(--st2);line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mesa-crits .bx .cur.man{background:none;color:#8fb4ff;}
+  .mesa-crits .chev{grid-area:c;justify-self:end;font-size:8px;opacity:.6;}
+  .mesa-crits .bx:not(.closed){background:var(--s2);}
+  .mesa-crits .bx .bbody{padding:1px 11px 8px;}
+  /* La base liquida, dentro de la casilla del liquido: el mismo campo. */
+  .cr-base{margin:6px 0 2px;}
+  .cr-base .bx{background:var(--s1);border:1px solid var(--s3);border-radius:8px;}
+  .cr-base .bx>h4{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"n c" "v c";align-items:center;gap:0 6px;padding:5px 8px 6px;}
+  .cr-base .bx .bn{grid-area:n;font-size:10.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--st3);line-height:1.25;}
+  .cr-base .bx .cur{grid-area:v;justify-self:start;background:none;padding:0;max-width:100%;
+    font-size:9.5px;font-weight:600;color:var(--tx3);line-height:1.3;}
+  .cr-base .bx .cur.man{background:none;color:#8fb4ff;}
+  .cr-base .chev{grid-area:c;font-size:10px;}
+  .cr-base .bx .bbody{padding:0 8px 8px;}
+  .mesa-crits .chips button,.cr-base .chips button{font-size:10.5px;padding:5px 8px;}
+  .mesa-crits .chips button small,.cr-base .chips button small{font-size:9px;}
+  .lote-min{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:10.5px;color:var(--tx3);}
+  .lote-min b{font-family:var(--mono);font-size:12px;color:var(--st2);}
+  /* La columna de comprobar lleva dos graficos que tienen que verse a la
+     vez: se le quita todo el marco que se pueda para dejarselo a ellos. */
+  /* El plegable de texto bajo un grafico. Misma idea que la linea de
+     Ajustes de Criticos: una linea que se abre, sin achicar letra. */
+  .txtfold{margin-top:7px;}
+  .txtfold.closed>.tf-body{display:none;}
+  .tf-sum{width:100%;display:flex;align-items:center;gap:7px;cursor:pointer;
+    background:none;border:1px solid transparent;border-radius:5px;
+    padding:3px 5px;text-align:left;font:inherit;color:inherit;}
+  .tf-sum:hover{border-color:var(--s4);background:var(--s2);}
+  .tf-sum>i{flex:1 1 auto;min-width:0;font-style:normal;font-size:10.5px;font-weight:700;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--tx3);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .tf-sum>.chev{flex:0 0 auto;font-size:9px;color:var(--tx3);}
+  /* INGREDIENTES, AL ANCHO DE COMPOSICION.
+     Composicion cuelga directa de la columna y ocupa sus 665 px.
+     Ingredientes iba metido en tres cajas con relleno -.b-scroll 16+16,
+     .pnl 16+16 y .body 14+14- y se quedaba en 563: 102 px perdidos
+     contra el panel de arriba. Se adelgazan los tres y recupera ~60. */
+  .col-b>.b-scroll{padding-left:7px!important;padding-right:7px!important;}
+  .col-b>.b-scroll>.pnl{padding:9px!important;max-width:none!important;}
+  .col-b>.b-scroll>.pnl>.body{padding-left:5px!important;padding-right:5px!important;}
+  /* El asa de mover un recuadro: discreta, se enciende al acercarse. */
+  .pnl>h3>.asa{margin-left:auto;margin-right:6px;cursor:grab;opacity:.28;touch-action:none;
+    font-size:12px;line-height:1;letter-spacing:-1px;user-select:none;}
+  .pnl>h3:hover>.asa{opacity:.75;}
+  .pnl>h3>.asa:active{cursor:grabbing;}
+  .pnl.moviendo{opacity:.45;outline:2px dashed var(--blue,#6f8fe8);outline-offset:-2px;}
+  /* LA CASILLA DE LA TEMPERATURA. Cifra grande, legible de lejos, con
+     dos botones de medio grado a los lados. */
+  .temp-box{display:flex;flex-direction:column;gap:3px;margin:0 0 9px;padding:8px 9px;
+    border:1px solid var(--s4);border-radius:8px;background:var(--s2);}
+  .tb-lab{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--tx3);}
+  .tb-ctl{display:flex;align-items:center;gap:6px;}
+  .tb-ctl>input{flex:1 1 auto;min-width:0;width:100%;background:var(--s1);color:var(--st1);
+    border:1px solid var(--s4);border-radius:6px;padding:4px 6px;text-align:center;
+    font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;}
+  .tb-ctl>input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 2px rgba(200,31,107,.25);}
+  .tb-u{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--tx2);}
+  .tb-paso{flex:0 0 auto;width:28px;height:30px;border:1px solid var(--s4);border-radius:6px;
+    background:var(--s3);color:var(--st1);font-size:17px;font-weight:800;cursor:pointer;line-height:1;}
+  .tb-paso:hover{border-color:var(--blue,#6f8fe8);}
+  .tb-ref{font-style:normal;font-size:9px;color:var(--tx3);}
+  .cost-hero .lote-ctl{display:flex;align-items:center;gap:5px;justify-content:center;margin:5px 0 3px;}
+  .cost-hero .lote-ctl>input{width:62px;background:var(--s1);color:var(--st1);border:1px solid var(--s4);
+    border-radius:6px;padding:3px 5px;text-align:center;font-size:15px;font-weight:800;
+    font-variant-numeric:tabular-nums;}
+  .cost-hero .lote-ctl>input:focus{outline:none;border-color:var(--pink);}
+  .cost-hero .lote-ctl .tb-paso{height:26px;width:22px;font-size:14px;}
+  .cost-hero .lote-ctl .tb-u{font-size:12px;color:var(--tx2);}
+
+  /* =====================================================================
+     DIAGRAMADO: cinco arreglos pedidos el 7 dic 2026
+     ===================================================================== */
+  /* 1. LOS RECUADROS NO SE ESTIRAN. Las columnas son flex y los paneles
+        crecian para llenarlas: al cerrar uno, los demas se repartian su
+        hueco y nunca se veian todos. Ahora cada uno ocupa lo que mide,
+        se apilan arriba y al plegar uno el hueco queda libre de verdad. */
+  /* PILA SIMPLE, NO REJILLA DE FILAS FIJAS.
+     .col-a era una rejilla con filas de alto fijo hechas a mano
+     -minmax(150px,1fr) por panel, mas reglas :has() para cada
+     combinacion de plegados-: cada panel llenaba su fila y su contenido
+     rodaba por dentro, asi que plegar uno no liberaba sitio de verdad y
+     nunca se veian todos. Ahora los tres son una pila normal: cada
+     recuadro mide lo que mide, al plegarlo se queda en su cabecera y lo
+     de abajo sube. Si entre todos no caben, rueda la columna entera. */
+  .col-a,.col-v,.col-c{display:block!important;overflow-y:auto!important;}
+  .col-a>.pnl,.col-v>.pnl,.col-c>.pnl{display:block;}
+  .col-a>.pnl>.body,.col-v>.pnl>.body,.col-c>.pnl>.body{max-height:none!important;}
+
+  /* 2. TODOS LOS TITULOS IGUALES Y MAS GRANDES. Estaban entre 9 y 14,5 px
+        segun la columna y costaba distinguirlos de un vistazo. */
+  .std .pnl>h3,#facil .pnl>h3{font-size:15px!important;letter-spacing:.03em!important;padding:9px 12px!important;}
+  .std .pnl>h3>em,.std .pnl>h3 em,#facil .pnl>h3 em{font-size:9.5px!important;font-weight:600!important;}
+  .std .pnl>h3 .chev{font-size:12px!important;}
+  .std .pnl>h3>.asa{font-size:13px!important;}
+
+  /* 4. LA CASILLA DE TEMPERATURA: mas estrecha y con la cifra mas grande.
+        Era un rectangulo largo y bajo; ahora el numero manda. En azul,
+        que es una temperatura bajo cero y se distingue del resto. */
+  /* El tope de 188 px se puso cuando la cifra era de 26 px. A 38 px el
+     texto "-12.0" mide 114 y el campo se quedaba en 108: se cortaba.
+     El cuerpo del panel da 222, asi que la caja usa el ancho entero y el
+     campo se lleva lo que sobra despues de la unidad y las flechas. */
+  .temp-box{max-width:none;}
+  .tb-ctl>input{font-size:34px!important;padding:2px 4px!important;color:#5b9bff!important;}
+  .tb-u{font-size:13px;color:#5b9bff;}
+  .tb-paso{width:24px;height:34px;font-size:16px;}
+  body.light .tb-ctl>input,body.light .tb-u{color:#1f5fc4!important;}
+
+  /* 5a. FAMILIA Y PLANTILLA. El panel vive sobre fondo crema, pero en
+         tema oscuro el texto del desplegable heredaba el gris claro de la
+         pagina: letra casi blanca sobre crema, ilegible. Se fijan aqui
+         los dos colores para que no dependan del tema. */
+  .cmp-campos select{background:#fffdf6!important;color:#23232a!important;
+    border:1px solid rgba(0,0,0,.28)!important;font-size:12.5px!important;font-weight:600;}
+  .cmp-campos>label>span{color:#4a4a52!important;font-size:11px!important;font-weight:700;}
+
+  /* 5b. LOS AROS. Rotulos y cifras a 9-9,5 px: no se leian. */
+  .col-b .ring .rg-leg,.ring .rg-leg{font-size:12px!important;line-height:1.5!important;}
+  .col-b .ring .rg-hd,.ring .rg-hd{font-size:11px!important;}
+  .col-b .ring .rg-leg i,.ring .rg-leg i{width:9px!important;height:9px!important;}
+  .col-b .ring .donut,.ring .donut{width:84px!important;height:84px!important;}
+
+
+  /* =====================================================================
+     DIAGRAMADO · segunda tanda
+     ===================================================================== */
+  /* 1. TODAS LAS CABECERAS IGUALES. Median 40, 46 y 61 px segun lo que
+        llevaran dentro: el subtitulo largo partia en dos lineas y crecia
+        el recuadro. Alto fijo, subtitulo en una linea con puntos
+        suspensivos, y el panel a todo el ancho de su columna. */
+  .std .pnl{width:auto!important;margin-left:0!important;margin-right:0!important;
+    box-sizing:border-box;}
+  .std .pnl>h3{height:44px!important;min-height:44px!important;box-sizing:border-box;
+    align-items:center!important;flex-wrap:nowrap!important;overflow:hidden;}
+  .std .pnl>h3>em,.std .pnl>h3 em{flex:1 1 auto;min-width:0;order:2;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;
+    margin-right:4px;}
+  .std .pnl>h3>.pt{flex:0 0 auto;order:1;}
+  .std .pnl>h3>.asa{order:3;margin-left:0!important;}
+  .std .pnl>h3>.chev{order:4;}
+
+  /* 2. AJUSTES SIN ESPACIO MUERTO. */
+  .pnl[data-p="ajustes"]>.body{padding-top:4px!important;padding-bottom:8px!important;}
+  .col-v .ct-pre{margin-top:0!important;}
+  .col-v .ct-pre>.ctp-body{margin-top:0!important;gap:6px 8px!important;}
+
+  /* 3. LAS FLECHAS DE LA TEMPERATURA. */
+  .tb-ctl>input::-webkit-outer-spin-button,
+  .tb-ctl>input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .tb-ctl>input[type=number]{-moz-appearance:textfield;}
+  .tb-flechas{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;}
+  .tb-flecha{width:30px;height:23px;border:1px solid var(--s4);border-radius:5px;
+    background:var(--s3);color:var(--st1);font-size:13px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;}
+  .tb-flecha:hover{border-color:var(--blue,#6f8fe8);background:var(--s4);}
+  .tb-flecha:active{transform:translateY(1px);}
+
+  /* 4. NADA POR DEBAJO DE 11,5 px. Habia texto desde 8,5: subtitulos,
+        unidades, rotulos de las perillas, porcentajes y pies de aviso. */
+  .std em,.std i,.std small,.std u,.std .hint,
+  .std .pct,.std .pf,.std .cuo,.std .lb,.std .pgt,.std .tiralab,
+  .std .rg-hd,.std .tb-lab,.std .tb-ref,
+  .std .tr-lab b,.std .tr-lab i,.std .tr-val,
+  .std .cmp-campos>label>span,.std .fcab i,.std .fcab em,
+  .std .adv .a b,.std .defx .hd span,.std .defx .hd b,.std .defx .d b,
+  .std .ftot,.std .lote-min,.std .escala,.std .leyenda,
+  .std label>span,.std .mi>span,.std .mi em{font-size:11.5px!important;}
+  .std .stag{font-size:11.5px!important;}
+  /* Los que se escaparon de la primera pasada: la linea de proceso iba a
+     9 px, las cabeceras de tabla a 9,5 y las etiquetas de alergenos a
+     10,5. Los galones y las flechas se quedan como estan: son iconos. */
+  .std .pobr,.std .f7n,.std th,.std td.num,.std .gtag,
+  .std .scoop-tags,.std .scoop-tags span{font-size:11.5px!important;}
+  .std .cs-tipo,.std .cs-tipo b,.std .cs-tipo span,
+  .std .tq,.std .pver,.std .f7n,.std .defx-mas,.std .tf-mas,
+  .std a,.std s,.std b{font-size:11.5px!important;}
+  /* las cifras gordas no las toca la regla de arriba */
+  .std .tr-val,.std .cost-hero .big,.std .tb-ctl>input,.std .ov-ctl>input,
+  .std .pnl>h3,.std .pnl>h3 b,.std .big b{font-size:unset;}
+  .std .tr-val{font-size:14px!important;}
+  .std .pnl>h3>em,.std .pnl>h3 em{font-size:11px!important;}
+  .std .gin,.std input[type=number],.std select{font-size:12.5px!important;}
+  .std .tri-foot,.std .tf-tit{font-size:12px!important;}
+  .std .adv .a{font-size:12.5px!important;}
+  .std .defx .d,.std .defx summary{font-size:12.5px!important;}
+  /* la cifra de la temperatura manda, no la rebaja la regla de arriba */
+  .std .tb-ctl>input{font-size:34px!important;}
+  .std .cost-hero .big{font-size:30px!important;}
+  /* 5. EL AIRE DE LA RECETA, EN EL PANEL DE COSTO. */
+  .ov-box{margin-top:10px;padding:9px 10px;border:1px solid var(--s4);border-radius:8px;background:var(--s2);}
+  .ov-ln{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;}
+  .ov-ln.sec{margin-top:5px;font-size:11px;color:var(--tx3);}
+  .ov-ctl{display:flex;align-items:center;gap:5px;}
+  .ov-ctl>input{width:64px;background:var(--s1);color:var(--st1);border:1px solid var(--s4);
+    border-radius:6px;padding:3px 5px;text-align:center;font-size:19px!important;font-weight:800;
+    font-variant-numeric:tabular-nums;}
+  .ov-ctl>input::-webkit-outer-spin-button,.ov-ctl>input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .ov-ctl>input[type=number]{-moz-appearance:textfield;}
+  .ov-ctl>b{font-size:13px;color:var(--tx2);}
+  .ov-ctl .tb-flecha{width:26px;height:17px;font-size:10px;}
+  .ov-ayuda{margin-top:7px;}
+  .ov-ayuda>summary{cursor:pointer;font-size:11.5px;font-weight:700;color:var(--st3);}
+  .ov-ayuda ol{margin:6px 0 4px 16px;padding:0;font-size:11.5px;line-height:1.5;color:var(--tx2);}
+  .ov-ayuda li{margin-bottom:3px;}
+  .ov-ayuda p{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:var(--tx3);}
+
+  .col-c .pnl>h3{padding:8px 13px;}
+  .col-c .pnl>.body{padding:0 12px 9px;}
+  /* Lo mismo en la de ver: con cuatro paneles, el marco de cada titulo
+     son 180 px de la columna. Quitandole 8 a cada uno caben los cuatro
+     enteros con el perfil desplegado. */
+  .col-v .pnl>h3{padding:9px 13px;}
+  .col-v .pnl>.body{padding:0 13px 10px;}
+  /* =====================================================================
+     LA COLUMNA DE VER: PRIMERO EL TITULO, DESPUES TODO LO DEMAS
+     ---------------------------------------------------------------------
+     Los dos graficos de esta columna decian su nombre con la misma letra
+     que usaba su contenido, y el rotulito de al lado -"TODO EN ORDEN",
+     "16 AVISOS"- iba en mayusculas de 12,5 px y del mismo grosor que el
+     titulo: de lejos eran dos titulos peleandose, y por dejarle sitio
+     "ASPECTO Y DIAGNOSTICO" partia en dos renglones.
+     Ahora manda el titulo -una talla mas, en la letra mas clara del
+     estudio y en una sola linea- y el rotulo se va al extremo derecho
+     hecho una etiqueta pequena. Todo lo que cuelga del titulo baja una
+     talla: con el titulo mandando, el contenido no necesita gritar.
+     Va todo colgado de .col-v para no tocar las otras tres columnas.
+     ===================================================================== */
+  /* El titulo tiene que caber ENTERO en una linea, que partido en dos deja
+     de leerse de un golpe. En la columna mas estrecha que se da -276 px a
+     1130 de ventana- "ASPECTO Y DIAGNOSTICO" pide 175 px, asi que el
+     marco baja de 13 a 10, el hueco de 7 a 5, el espaciado de letra de
+     ,05 a ,02 em y el rotulo se queda en 66 px con puntos suspensivos.
+     Con eso sobran siete pixeles. */
+  .col-v .pnl>h3{font-size:13px;color:var(--st1);letter-spacing:.02em;gap:5px;padding:9px 10px;}
+  .col-v .pnl>.body{padding:0 10px 10px;}
+  /* El titulo va en su propia caja y NO se encoge: si no hay sitio para
+     los dos, el que cede es el rotulo, que para eso lleva puntos
+     suspensivos. Sin la caja el titulo era un trozo de texto suelto del
+     flex, y el navegador lo partia en dos renglones antes de tocarle un
+     pixel al rotulo. */
+  .col-v .pnl>h3>.pt,.col-v .tri-title>.pt{flex:0 0 auto;white-space:nowrap;}
+  .col-v .pnl>h3>em{font-style:normal;font-size:8px;font-weight:700;letter-spacing:.04em;
+    color:var(--tx3);margin-left:auto;flex:0 1 auto;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  /* El titulo de los criticos no es un panel, pero tiene que pesar igual:
+     es el nombre del grafico que hay debajo. */
+  .col-v .tri-title{font-size:13px;color:var(--st1);letter-spacing:.02em;
+    margin:0 0 8px;flex-wrap:nowrap;gap:6px;}
+  .col-v .tri-title em{font-size:8.5px;font-weight:700;letter-spacing:.04em;color:var(--tx3);
+    margin-left:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  /* Los tres criticos: las cifras siguen siendo lo mas gordo que hay bajo
+     el titulo, pero ya no compiten con el. */
+  .col-v .tri{gap:6px;}
+  .col-v .tr-lab b{font-size:11.5px;}
+  .col-v .tr-lab i{font-size:8.5px;}
+  .col-v .tr-bar{height:14px;}
+  .col-v .tr-val{font-size:16px;min-width:46px;}
+  .col-v .tr-pin{font-size:11px;}
+  .col-v .tri-foot{font-size:10px;}
+  .col-v .tri-det{font-size:9.5px;}
+  .col-v .ct-serv .bx .bn{font-size:10px;}
+  .col-v .ct-serv .bx .cur{font-size:10px;}
+  /* EL DIAGNOSTICO YA NO SE ACHICA.
+     Este bloque bajaba los avisos y los defectos "una talla menos" en
+     esta columna: el cuerpo del aviso quedaba en 9,5 px y su titulo en
+     8,5, que no se leen. El Diagnostico es texto para LEER, no un rotulo
+     de apoyo, asi que se queda en el tamano de la base -que ademas se
+     subio- y aqui solo se ajusta el relleno para que siga cabiendo. */
+  .col-v .alertas button{font-size:10.5px;padding:2px 8px 2px 6px;}
+  /* EL AVISO, EN DOS PISOS Y NO EN DOS COLUMNAS.
+     .adv .a es un flex con el boton de arreglo a flex:none al lado del
+     texto. En una columna estrecha el boton se quedaba con 160 de los
+     232 px y al texto le sobraban 69: el aviso salia como una cinta
+     vertical de 343 px de alto, una palabra por linea. Aqui el boton
+     baja debajo del texto y el texto ocupa el ancho entero. */
+  .col-v .adv .a{padding:7px 9px;flex-direction:column;align-items:stretch;gap:5px;}
+  .col-v .adv .a>button{align-self:flex-start;}
+  .col-a .stag{font-size:8.5px;padding:2px 7px;}
+  .lote-min>span{flex:1 1 auto;min-width:0;}
+  /* =====================================================================
+     LOS AROS DE COMPOSICION, A LO LARGO
+     ---------------------------------------------------------------------
+     Estan fijos arriba de la columna de componer y no ruedan con ella, asi
+     que lo que no pueden ser es altos. En una columna ancha los dos aros
+     caben uno al LADO del otro, cada uno con su leyenda a la derecha: el
+     rectangulo se queda en unos 120 px de alto en vez de 240.
+     ===================================================================== */
+  .col-b .rings{margin-top:0;border-top:none;padding-top:0;align-content:start;
+    grid-template-columns:repeat(auto-fit,minmax(198px,1fr));gap:8px 16px;}
+  /* A 1366 px la columna de componer mide 478 y con el minimo en 230 px no
+     entraban dos aros: se apilaban y el rectangulo pasaba de 109 a 185 px,
+     justo lo contrario de lo que se buscaba. */
+  .col-b .ring{gap:10px;}
+  .col-b .ring .donut{width:68px;height:68px;}
+  .col-b .ring .rg-leg{font-size:9.5px;gap:2px;}
+  .col-b .ring .rg-leg i{width:7px;height:7px;}
+  .col-b .ring .rg-hd{font-size:9px;margin-bottom:3px;}
+  .acts-mini{display:flex;gap:4px;}
+  /* pilares del panel */
+  .pill-list{display:grid;gap:8px;}
+  .pill-row{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;padding:8px 10px;background:var(--card2);border-radius:8px;}
+  .pill-row b{font-size:13px;font-weight:800;letter-spacing:.03em;color:var(--blue);}
+  .pill-row span{font-size:12px;color:var(--muted);line-height:1.4;}
+  /* biblioteca */
+  .bib-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+  .bib-tabs button{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;}
+  .bib-tabs button.on{background:var(--blue);border-color:var(--blue);color:var(--onblue);}
+  .fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;}
+  .ficha-c{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .ficha-c > summary{padding:12px 14px;cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:3px;}
+  .ficha-c > summary::-webkit-details-marker{display:none;}
+  .ficha-c > summary b{font-size:14px;color:var(--ink);}
+  .ficha-c > summary span{font-size:11px;color:var(--muted);}
+  .ficha-c[open] > summary{background:var(--card2);}
+  /* Al desplegar, la ficha ocupa toda la fila: si no, el perfil y los
+     números se aplastan dentro de una columna de 300 px. */
+  .fichas .ficha-c[open]{grid-column:1/-1;}
+  .ficha-c .cuerpo{padding:0 14px 14px;font-size:12.5px;line-height:1.6;color:var(--muted);}
+  /* la cita de la ficha: siempre visible, al pie del cuerpo */
+  .ficha-c .cita{margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);
+    font-size:11px;color:var(--muted);opacity:.85;}
+  .ficha-c .cita a{color:var(--blue);text-decoration:none;}
+  .ficha-c .cita a:hover{text-decoration:underline;}
+  .ficha-c .cuerpo p{margin:0 0 8px;}
+  .ficha-c .cuerpo p.b{color:var(--ink);}
+  .tema-tag{display:inline-block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:20px;background:var(--blue-soft);color:var(--blue);align-self:flex-start;}
+  .brix-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .calc-out{margin-top:10px;padding:11px 13px;border-radius:9px;background:var(--card2);font-size:13px;line-height:1.6;}
+  .calc-out b{font-family:var(--mono);font-size:16px;color:var(--ink);}
+  .pac-tab td,.pac-tab th{padding:4px 10px;}
+
+  /* vitrina / labels */
+  .labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;}
+  .label{border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:var(--card);color:var(--ink);font-size:12px;line-height:1.4;break-inside:avoid;}
+  .label h3{font-size:18px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:2px;}
+  .label .alg{margin-top:6px;font-weight:700;}
+  .label .vegan{display:inline-block;margin-top:6px;border:1.5px solid var(--green);color:var(--green);border-radius:20px;padding:1px 8px;font-size:10px;font-weight:800;text-transform:uppercase;}
+  .label .ings{color:var(--muted);}
+  .cartel{border:1px solid var(--border);border-radius:10px;padding:18px 22px;background:var(--card);}
+  .cartel table{width:100%;border-collapse:collapse;font-size:13px;}
+  .cartel th,.cartel td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left;}
+  .cartel th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+  .dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ink);}
+
+  /* =====================================================================
+     ESTUDIO — mesa de revelado tipo Lightroom (solo en el Formulador)
+     ===================================================================== */
+  body.studio{background:var(--s0);}
+  body.studio #app{max-width:none;padding:0;}
+  body.studio .topbar{background:var(--s1);border-bottom:1px solid var(--s3);}
+  body.studio .brand{color:var(--st1);}
+  body.studio .brand small{color:var(--st3);}
+  body.studio nav.tabs button{color:var(--st3);}
+  body.studio nav.tabs button:hover{color:var(--st1);}
+  body.studio nav.tabs button.active{color:var(--st2);border-color:var(--pink);}
+  body.studio .topbar .btn.sec{background:var(--s2);color:var(--st2);border-color:var(--s4);}
+  .std{--p:var(--s2);--p2:var(--s3);--br:var(--s4);--tx:var(--st1);--tx2:var(--st3);--tx3:var(--st4);}
+  .std{max-width:none;margin:0;padding:0;color:var(--tx);}
+  /* Ya no hay franja de cabecera a lo ancho: el nombre de la receta, su
+     tipo, el boton de nueva y los presets viven dentro de la primera
+     columna, asi que la rejilla empieza justo debajo de las pestanas. */
+
+  /* =====================================================================
+     EL FORMULADOR EN CUATRO COLUMNAS, TRES DE ELLAS QUIETAS
+     ---------------------------------------------------------------------
+     1  SETEO      el nombre de la receta, de que tipo de helado es, el
+                   boton de empezar de cero, los tipos de seteo, el perfil
+                   y los ajustes. Rectangulos pequenos, uno debajo de otro,
+                   como los paneles de un revelador de fotografia.
+     2  CRITICOS   los tres criticos arriba y, debajo, aspecto y
+                   diagnostico.
+     3  COMPONER   los aros de composicion fijos arriba y, debajo, los
+                   ingredientes y el resto: inclusiones, etiqueta, costo.
+                   Es la UNICA columna que rueda.
+     4  COMPROBAR  analisis y congelacion.
+     Las tres columnas quietas se leen enteras en la misma pantalla: nada
+     de lo que llevan dentro depende de bajar con el raton.
+     ===================================================================== */
+  /* Ojo: de 1500 px para arriba este reparto NO manda. Lo pisa la regla
+     con !important del bloque "FORMULADOR 2", al final de la hoja, que
+     es donde hay que tocar los anchos de las cuatro columnas. */
+  .std-grid{display:grid;grid-template-columns:356px 316px minmax(0,1fr) 300px;gap:1px;background:var(--s4);
+    height:calc(calc(100vh / var(--zv,1)) - 57px);position:relative;}
+  /* El tirador para cambiar el ancho de las columnas: invisible hasta
+     que te acercas, 9 px de ancho para que se pueda agarrar sobre una
+     linea de 1 px. */
+  .col-tira{position:absolute;top:0;bottom:0;width:9px;z-index:6;cursor:col-resize;
+    background:transparent;transition:background .15s;}
+  .col-tira:hover,.col-tira:active{background:var(--pink,#e86fa0);opacity:.55;}
+  /* Red de seguridad: lo que rueda de verdad es el .body de cada panel
+     -y enseña su barra-, asi que la columna no deberia desbordar nunca.
+     Pero render() guarda y restaura el scrollTop de estas tres columnas,
+     señal de que se contaba con que rodaran; con overflow:hidden a secas,
+     el dia que una no quepa su contenido se pierde sin aviso. */
+  .col-a,.col-v,.col-c{background:var(--s1);min-height:0;display:flex;flex-direction:column;
+    overflow:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--s4) transparent;}
+  .col-a::-webkit-scrollbar,.col-v::-webkit-scrollbar,.col-c::-webkit-scrollbar{width:9px;}
+  .col-a::-webkit-scrollbar-thumb,.col-v::-webkit-scrollbar-thumb,.col-c::-webkit-scrollbar-thumb{
+    background:var(--s4);border-radius:9px;}
+  /* La columna de componer: arriba los aros, que no se mueven, y debajo el
+     unico tramo de toda la pantalla que rueda. */
+  .col-b{background:var(--s0);min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0;}
+  .col-b>.b-top{flex:0 0 auto;background:var(--s1);border-bottom:1px solid var(--s3);
+    box-shadow:0 6px 14px rgba(0,0,0,.45);z-index:3;}
+  .col-b>.b-top>.pnl{border-bottom:none;}
+  .col-b>.b-top .pnl>h3{padding:6px 14px;font-size:10.5px;}
+  .col-b>.b-top .pnl>h3 em{font-size:9px;}
+  .col-b>.b-top .pnl>h3 .chev{font-size:10px;}
+  .col-b>.b-top .pnl>.body{padding:0 14px 8px;}
+  .col-b>.b-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 16px 24px;}
+  /* Garantias de lectura. En la 1 el seteo y los ajustes ocupan lo suyo y
+     es el perfil el que se queda con el hueco libre. En la 2, Criticos se
+     ve SIEMPRE entero y es el diagnostico el que cede y rueda por dentro.
+     En la 4 los dos paneles reparten la altura y cada cuerpo rueda si hace
+     falta, asi que los dos titulos y sus graficos estan siempre en la
+     misma pantalla sin tocar el raton. */
+  .col-v>.std-head{flex:0 0 auto;}
+  .col-c>.pnl{flex:1 1 auto;min-height:0;}
+  .col-a>.pnl,.col-v>.pnl,.col-c>.pnl{display:flex;flex-direction:column;}
+  .col-a>.pnl>.body,.col-v>.pnl>.body,.col-c>.pnl>.body{overflow-y:auto;min-height:0;}
+  .col-a>.pnl.closed>.body,.col-v>.pnl.closed>.body,.col-c>.pnl.closed>.body{overflow:hidden;}
+  .col-a>.pnl.closed,.col-v>.pnl.closed,.col-c>.pnl.closed{flex:0 0 auto;}
+  .col-a::-webkit-scrollbar,.col-v::-webkit-scrollbar,.col-b .b-scroll::-webkit-scrollbar,.col-c::-webkit-scrollbar{width:9px;}
+  .col-a::-webkit-scrollbar-thumb,.col-v::-webkit-scrollbar-thumb,.col-b .b-scroll::-webkit-scrollbar-thumb,.col-c::-webkit-scrollbar-thumb{background:var(--s4);border-radius:5px;}
+  /* La columna 1, partida en tres: el seteo entero en el tercio de arriba y
+     los dos tercios restantes para el perfil, que es el grafico que manda
+     en esta columna y tiene que verse de lejos.
+     El tercio de arriba NO se fija en un 33 % exacto: se queda con lo que
+     ocupa su contenido -unos 275 px, que en una pantalla normal es ese
+     tercio largo- y todo lo demas es del perfil. Con el 33 % clavado, en
+     un portatil de 768 px de alto el tercio son 237 px y la barra de
+     Corregir y Guardar quedaba fuera. El perfil tiene 220 px garantizados:
+     por debajo de eso es el seteo el que cede y rueda por dentro. */
+  /* Con el panel de Proceso, la columna 1 reparte en tres filas: el seteo
+     ocupa lo suyo, el perfil se queda con el hueco y Proceso -plegado por
+     defecto, porque se toca una vez y no en cada gramo- pide solo su
+     titulo. */
+  /* Cuatro filas. Los dos graficos -la bola y el radar- se reparten todo
+     el hueco libre a partes iguales: la bola es lo mas expresivo que
+     tiene el sistema y hasta ahora iba apretada en una esquina de 92 px.
+     Proceso pide solo su titulo porque nace plegado. */
+  .col-a{display:grid;grid-template-rows:minmax(0,auto) minmax(150px,1fr) minmax(150px,1fr) auto;}
+  .col-a>[data-p=aspecto]{min-height:0;}
+  .col-a>[data-p=aspecto]>.body{flex:1 1 auto;display:flex;flex-direction:column;
+    justify-content:center;gap:6px;padding:0 9px 9px;overflow:hidden;}
+  /* Sin tope de ancho: que ocupe la columna entera. */
+  .col-a #scoop{flex:1 1 auto;min-height:0;}
+  .col-a #scoop svg{max-width:none;width:auto;height:100%;max-height:260px;margin:0 auto;}
+  .col-a>[data-p=aspecto]>h3 em{font-family:var(--mono);font-size:9px;text-transform:none;letter-spacing:0;}
+  .col-a .scoop-tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;}
+  .col-a>[data-p=proceso]{min-height:0;}
+  .col-a>[data-p=proceso]>.body{overflow-y:auto;max-height:calc(46vh / var(--zv,1));}
+  .col-a>[data-p=perfil]{min-height:0;}
+  /* Plegado el perfil, el reparto en tercios no pinta nada. */
+  .col-a:has(>[data-p=perfil].closed){grid-template-rows:auto minmax(150px,1fr) auto auto;}
+  .col-a:has(>[data-p=aspecto].closed){grid-template-rows:auto auto minmax(150px,1fr) auto;}
+  .col-a:has(>[data-p=aspecto].closed):has(>[data-p=perfil].closed){grid-template-rows:auto auto auto auto;}
+  /* El radar, a todo el ancho de la columna y centrado en su hueco. */
+  .col-a>[data-p=perfil]>.body{flex:1 1 auto;display:flex;align-items:center;padding:0 9px 9px;}
+  .col-a .radar-wrap{width:100%;}
+  .col-a .radar-wrap svg{max-width:none;}
+  .col-v>[data-p=diagnostico]{flex:1 1 auto;min-height:72px;}
+  .col-v>[data-p=diagnostico]>.body{overflow-y:auto;}
+
+  /* La columna de trabajo: arriba los aros, debajo la mesa y al pie lo que
+     solo se consulta. */
+  .col-b>.b-scroll>*{max-width:1000px;margin-left:auto;margin-right:auto;}
+  /* Los cuatro plegables de montaje, en una sola fila siempre que quepan:
+     plegados son cuatro titulos y no deben robar mas de una linea. */
+  .setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px;}
+  /* Sin esto el titulo mas largo decide el ancho de las cuatro pistas y
+     la fila se parte en dos. */
+  .setup>.pnl{min-width:0;}
+  .setup .pnl>h3{padding:9px 10px;font-size:10.5px;gap:5px;min-width:0;}
+  .setup .pnl>h3 .chev{flex:none;}
+  .setup .pnl>h3 em{font-size:9.5px;}
+  .setup .pnl{border-bottom:none;}
+  .par{display:grid;grid-template-columns:minmax(250px,1fr) minmax(250px,1fr);gap:14px;align-items:start;}
+  /* Con la mesa, la columna de trabajo ya no va en pareja: el grafico
+     ocupa el ancho y la lista para pesar va debajo. */
+  .col-b .b-scroll>[data-p=mesa]{margin-bottom:12px;}
+  /* La lista de ingredientes se queda clavada arriba mientras bajas por
+     las perillas: es la unica forma de ver que gramo mueve cada perilla
+     sin perder de vista ninguna de las dos. */
+  .par-ing{position:sticky;top:0;align-self:start;z-index:2;}
+  .par-kn{display:flex;flex-direction:column;gap:14px;}
+  .pie{display:flex;flex-direction:column;gap:12px;margin-top:16px;}
+  .pie .pnl,.par .pnl{border-bottom:none;}
+
+  /* Las tres columnas aguantan mientras quepan: lo primero que se estrecha
+     son las laterales, no la de trabajo. Solo por debajo de 1120 px la
+     tercera baja y se pone en fila a lo ancho. */
+  @media (max-width:1420px){
+    .std-grid{grid-template-columns:326px 288px minmax(0,1fr) 272px;}
+  }
+  @media (max-width:1340px){
+    /* Con la pareja mas estrecha, las columnas de cifras ceden unos
+       pixeles para que el nombre del ingrediente se corte lo menos
+       posible. El nombre entero sigue saliendo al pasar el raton. */
+    .par .ing-std .r{grid-template-columns:minmax(0,1fr) 54px 36px 20px 16px;gap:4px;padding:5px 4px;}
+    .par .ing-std .r .n{font-size:11.5px;}
+  }
+  @media (max-width:1280px){
+    /* Comprobar baja a lo ancho y deja tres columnas arriba. Con la altura
+       en automatico nada rueda por dentro: rueda la pagina. */
+    .std-grid{grid-template-columns:306px 276px minmax(0,1fr);height:auto;}
+    .col-c{grid-column:1/-1;display:flex;flex-direction:row;gap:1px;background:var(--s4);overflow:visible;}
+    .col-c>.pnl{flex:1 1 0;min-width:0;background:var(--s1);border-bottom:none;}
+    .col-a,.col-v,.col-b{overflow:visible;}
+    .col-b>.b-scroll{overflow:visible;}
+    .col-b>.b-top{box-shadow:none;}
+  }
+  @media (max-width:1020px){
+    /* Criticos baja tambien, con sus dos bloques en fila. Al seteo y a la
+       de componer hay que decirles DONDE van: si se dejan a la suerte del
+       auto-reparto, la que baja a lo ancho parte la fila y la de componer
+       acaba en una pista de 252 px debajo de todo. */
+    .std-grid{grid-template-columns:306px minmax(0,1fr);}
+    .col-a{grid-row:1;grid-column:1;}
+    .col-b{grid-row:1;grid-column:2;}
+    .col-v{grid-column:1/-1;flex-direction:row;gap:1px;background:var(--s4);overflow:visible;}
+    .col-v>.std-head{flex:1 1 0;min-width:0;box-shadow:none;border-bottom:none;}
+    .col-v>.pnl{flex:1 1 0;min-width:0;background:var(--s1);}
+  }
+  @media (max-width:1060px){
+    .par{grid-template-columns:1fr;}
+    .par-ing{position:static;}
+  }
+  @media (max-width:860px){
+    /* Una sola columna: hay que SOLTAR el sitio fijo que se les dio arriba,
+       o la de componer se queda en una segunda pista implicita al lado de
+       la del seteo. */
+    .std-grid{grid-template-columns:1fr;height:auto;}
+    .col-a,.col-b{grid-row:auto;grid-column:auto;}
+    .col-a,.col-v,.col-b,.col-c{overflow:visible;}
+    .col-b>.b-scroll{overflow:visible;}
+    .col-c,.col-v{flex-direction:column;}
+  }
+  /* =====================================================================
+     LA BARRA DE PESTANAS EN PANTALLA ESTRECHA
+     ---------------------------------------------------------------------
+     nav.tabs es flex:1 con overflow-x:auto: por debajo de ~1230 px el
+     logotipo y los dos botones de la derecha se comen todo el sitio y la
+     barra se queda en 0 px de ancho. En un portatil pequeno o en el movil
+     la navegacion DESAPARECIA entera -no habia forma de ir a Produccion o
+     a Ajustes-. Aqui la barra baja a una segunda fila completa, donde
+     cabe y, si no cabe, rueda de lado.
+     Al crecer la barra superior, el formulador deja de poder medirse con
+     calc(100vh / var(--zv,1)) - 57px: pasa a fluir como una pagina normal, igual que ya hacia
+     por debajo de 860 px.
+     ===================================================================== */
+  @media (max-width:1000px){
+    .topbar{flex-wrap:wrap;height:auto;padding:0 14px;gap:10px;}
+    .topbar .brand{flex:1 1 auto;min-width:0;}
+    .topbar .right{flex:0 0 auto;}
+    nav.tabs{order:3;flex:1 0 100%;margin-left:0;border-top:1px solid var(--border);}
+    nav.tabs button{padding:12px 11px;}
+    .std-grid{height:auto;}
+    .col-a,.col-v,.col-b,.col-c{overflow:visible;}
+    .col-b>.b-scroll{overflow:visible;}
+  }
+  .pnl{border-bottom:1px solid var(--s2);}
+  .pnl>h3{margin:0;padding:13px 14px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--st2);display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;user-select:none;border-left:3px solid transparent;}
+  .pnl>h3:hover{background:var(--s2);border-left-color:var(--pink);}
+  .pnl>h3:hover{color:var(--tx);}
+  .pnl>h3 .chev{font-size:12px;color:var(--st4);transition:transform .2s;flex:none;}
+  .pnl.closed>h3 .chev{transform:rotate(-90deg);}
+  .pnl .body{padding:0 14px 14px;}
+  .pnl.closed .body{display:none;}
+  .pnl .hint{font-size:10.5px;color:var(--tx3);line-height:1.45;}
+
+  /* familias */
+  .fam-list{display:flex;flex-direction:column;gap:3px;}
+  .fam{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:6px;border:1px solid transparent;background:none;width:100%;text-align:left;color:var(--tx2);font-size:11px;font-weight:600;}
+  .fam .ic{font-size:16px;width:20px;text-align:center;}
+  .fam:hover{background:var(--s2);color:var(--tx);}
+  .fam.on{background:var(--s2);border-color:var(--s4);color:var(--st2);}
+  .fam.on .ic{filter:drop-shadow(0 0 6px rgba(255,255,255,.35));}
+  .fam-key{margin-top:9px;padding:7px 9px;border-radius:7px;background:var(--s2);border-left:3px solid var(--pink);font-size:10.5px;line-height:1.5;color:var(--st2);}
+
+  /* límites de familia */
+  /* Los limites, en barras pequenas. La banda clara es el rango que pide
+     la familia y la aguja es tu valor. Si se sale, la aguja y la cifra se
+     ponen rojas: es lo unico de color fuerte en toda la columna, asi que
+     un parametro fuera de sitio se ve sin leer nada. */
+  .lim{display:flex;flex-direction:column;gap:3px;}
+  .lim .row{background:var(--s2);border-radius:6px;padding:4px 7px;cursor:help;}
+  .lim .top{display:flex;justify-content:space-between;align-items:baseline;gap:5px;font-size:10px;}
+  .lim .top b{font-weight:700;color:var(--tx2);}
+  .lim .top span{font-family:var(--mono);font-size:9.5px;color:var(--tx3);}
+  .lim .bar{height:4px;border-radius:2px;background:var(--s4);margin-top:3px;position:relative;}
+  .lim .bar i{position:absolute;top:0;bottom:0;border-radius:2px;background:#8fe0b4;opacity:.5;}
+  .lim .bar u{position:absolute;top:-2px;width:2px;height:8px;border-radius:1px;background:var(--st1);text-decoration:none;}
+  .lim .row.warn{background:rgba(224,169,60,.11);}
+  .lim .row.warn .top span,.lim .row.warn .top b{color:#e0a93c;}
+  .lim .row.warn .bar u{background:#e0a93c;width:3px;}
+  .lim .row.bad{background:rgba(239,77,61,.13);box-shadow:inset 0 0 0 1px rgba(239,77,61,.55);}
+  .lim .row.bad .top span,.lim .row.bad .top b{color:#ff6a58;}
+  .lim .row.bad .bar i{opacity:.25;}
+  .lim .row.bad .bar u{background:#ff4d3d;width:3px;height:10px;top:-3px;}
+  .lim .why{font-size:9.5px;color:var(--tx3);line-height:1.45;margin-top:5px;display:none;}
+  .lim .row.open .why{display:block;}
+  /* subtitulos dentro del panel unico de la columna derecha */
+  .col-sub{margin:13px 0 6px;font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3);}
+  .fam-sel{width:100%;font-size:12px;padding:6px 7px;}
+
+  /* defectos típicos */
+  .iss{display:flex;flex-direction:column;gap:5px;}
+  .iss details{background:var(--s2);border-radius:7px;overflow:hidden;}
+  .iss summary{padding:7px 9px;font-size:11.5px;font-weight:700;color:var(--st2);cursor:pointer;list-style:none;display:flex;gap:7px;align-items:center;}
+  .iss summary::-webkit-details-marker{display:none;}
+  .iss summary:before{content:'▸';color:var(--tx3);font-size:9px;}
+  .iss details[open] summary:before{content:'▾';}
+  .iss details[open] summary{color:var(--st2);background:var(--s3);}
+  .iss .d{padding:8px 10px 10px;font-size:10.5px;line-height:1.55;color:var(--st3);}
+  .iss .d b{color:var(--st2);display:block;margin-top:5px;font-size:10px;text-transform:uppercase;letter-spacing:.05em;}
+  .iss .d b:first-child{margin-top:0;}
+
+  /* lienzo */
+  /* La cabecera del lienzo: el nombre a la izquierda; arriba a la derecha
+     el boton de empezar de cero, que es lo que cambia DE receta; y debajo,
+     pegados al mismo borde, los botones que actuan SOBRE la receta. */
+  .canvas-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+  .canvas-head .ch-id{flex:1 1 240px;min-width:0;}
+  .canvas-head .ch-right{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto;}
+  .canvas-head .ch-acts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+  .canvas-head .ch-new{white-space:nowrap;}
+  .canvas-head h1{font-size:23px;color:var(--st2);font-weight:700;letter-spacing:-.01em;}
+  .canvas-head .sub{font-size:12.5px;color:var(--tx2);margin-top:4px;}
+  .canvas-head input.title{background:var(--s2);border:1px solid var(--s4);color:var(--st2);border-radius:8px;padding:9px 13px;font-size:18px;font-weight:700;width:100%;max-width:420px;min-width:0;}
+  .canvas-head input.title:focus{outline:none;border-color:var(--pink);}
+  /* Las dos filas del lienzo van a dos columnas, pero no iguales: la rueda
+     y la bola son dibujos pequenos y la lista de ingredientes necesita
+     ancho para que el nombre no salga cortado. */
+  .stage{display:grid;grid-template-columns:minmax(190px,.82fr) minmax(250px,1.18fr);gap:14px;align-items:start;max-width:880px;}
+  /* Los defectos tipicos de la familia, encima de la bola. El que la receta
+     de hoy puede estar cocinando se enciende; los que dependen del proceso
+     y no de los numeros se marcan aparte, porque el programa no puede
+     saber si pasteurizaste de mas. */
+  .defx{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;}
+  .defx .hd{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:1px;}
+  .defx-mas{background:none;border:1px dashed var(--s4);color:var(--tx3);font-size:10.5px;border-radius:6px;
+    padding:3px 7px;cursor:pointer;flex:0 0 auto;}
+  .defx-mas:hover{color:var(--st2);border-color:var(--st4);}
+  .defx .hd span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--tx3);}
+  .defx .hd b{font-size:11px;color:var(--tx3);font-weight:700;}
+  .defx .hd b.hay{color:var(--amber,#d79b3a);}
+  .defx details{background:var(--s2);border-radius:6px;overflow:hidden;flex:0 1 auto;}
+  .defx details[open]{flex:1 1 100%;}
+  .defx summary{padding:4px 8px;font-size:11.5px;font-weight:700;color:var(--st3);cursor:pointer;list-style:none;white-space:nowrap;}
+  .defx summary::-webkit-details-marker{display:none;}
+  .defx details.riesgo{background:rgba(215,155,58,.17);box-shadow:inset 0 0 0 1px rgba(215,155,58,.45);}
+  .defx details.riesgo summary{color:#e8b765;}
+  .defx details.riesgo summary:before{content:'▲ ';font-size:8px;}
+  .defx details.proceso summary{opacity:.62;}
+  .defx details[open] summary{background:var(--s3);color:var(--st2);white-space:normal;}
+  .defx .d{padding:7px 9px 9px;font-size:11.5px;line-height:1.55;color:var(--st3);}
+  .defx .d b{color:var(--st2);display:block;margin-top:5px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;}
+  .defx .d b:first-child{margin-top:0;}
+  @media (max-width:760px){.stage{grid-template-columns:1fr;}}
+  .glass{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--s3);border-radius:14px;padding:16px;}
+  .pnl.glass{border-bottom:1px solid var(--s3);}
+  .pnl.glass>h3{font-size:13px;padding:0 0 11px;border-left:none;color:var(--st2);}
+  .pnl.glass>h3:hover{background:none;color:var(--st2);}
+  .pnl.glass>h3 em{font-style:normal;font-family:var(--mono);color:var(--tx3);font-size:10.5px;text-transform:none;font-weight:500;letter-spacing:0;margin-left:auto;margin-right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%;}
+  .pnl.glass.closed{padding-bottom:8px;}
+  .pnl.glass.closed>h3{padding-bottom:0;}
+  .glass h4{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--st2);margin-bottom:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .glass h4 em{font-style:normal;font-family:var(--mono);color:var(--tx3);letter-spacing:0;font-size:10.5px;text-transform:none;font-weight:500;}
+  .scoop-wrap{display:flex;align-items:center;justify-content:center;padding:2px 0;}
+  .scoop-wrap svg{width:100%;max-width:104px;height:auto;}
+  /* =====================================================================
+     LA BOLA SE MUEVE: DE DERRETIDA A PERFECTA
+     ---------------------------------------------------------------------
+     Era un dibujo quieto: cambiaba de color y, como unica senal de que
+     algo iba mal, le salia una gota pegada al costado que no se veia.
+     Ahora tiene DOS EXTREMOS y se mueve entre ellos:
+       derretida  se aplasta, pierde el filo, chorrea y hace charco en la
+                  tarrina. Se enciende cuando la receta cumple las
+                  condiciones de derretirse: PAC por encima de su banda,
+                  poco hielo a la temperatura de servicio o vitrina
+                  templada.
+       perfecta   se levanta, saca el copete, le corre un destello por
+                  encima y echa chispas. Solo cuando no hay ningun limite
+                  de la familia roto, los tres criticos estan en su sitio
+                  y el cristal es fino.
+     En medio se queda quieta: ni brillo ni goteo, que es justo lo que
+     quiere decir "ni bien ni mal".
+     Los fotogramas viven AQUI y no dentro del SVG a proposito: el dibujo
+     se vuelve a pintar con cada cambio de la receta, y unas animaciones
+     declaradas dentro del propio SVG arrancarian de cero cada vez. Por lo
+     mismo, refreshCanvas no reescribe la bola si el dibujo sale igual.
+     ===================================================================== */
+  .scoop-wrap svg .sc-cuerpo{transform-box:fill-box;transform-origin:50% 92%;}
+  .scoop-wrap svg.st-perfect .sc-cuerpo{animation:scRespira 3.8s ease-in-out infinite;}
+  .scoop-wrap svg.st-melt .sc-cuerpo{animation:scHunde 2.9s ease-in-out infinite;}
+  @keyframes scRespira{0%,100%{transform:translateY(0) scale(1,1);}
+                        50%{transform:translateY(-2.2px) scale(.994,1.022);}}
+  @keyframes scHunde{0%,100%{transform:translateY(0) scale(1,1);}
+                      50%{transform:translateY(1.8px) scale(1.025,.974);}}
+  /* El destello: una luz alargada que cruza la bola de izquierda a
+     derecha. Fuera del modo perfecto ni se dibuja. */
+  .scoop-wrap svg .sc-brillo{opacity:0;}
+  .scoop-wrap svg.st-perfect .sc-brillo{animation:scBrillo 3.8s ease-in-out infinite;}
+  @keyframes scBrillo{0%,100%{opacity:0;transform:translate(-13px,4px);}
+                       42%{opacity:.9;transform:translate(10px,-4px);}
+                       70%{opacity:0;transform:translate(20px,-8px);}}
+  .scoop-wrap svg .sc-chispa{opacity:0;transform-box:fill-box;transform-origin:50% 50%;}
+  .scoop-wrap svg.st-perfect .sc-chispa{animation:scChispa 2.6s ease-in-out infinite;}
+  .scoop-wrap svg.st-perfect .sc-chispa.c2{animation-delay:.85s;}
+  .scoop-wrap svg.st-perfect .sc-chispa.c3{animation-delay:1.7s;}
+  @keyframes scChispa{0%,100%{opacity:0;transform:scale(.3) rotate(0deg);}
+                       18%{opacity:1;transform:scale(1) rotate(35deg);}
+                       45%{opacity:0;transform:scale(.45) rotate(70deg);}}
+  /* Las gotas: cuelgan del borde, se estiran y se sueltan. Cada una con
+     su retraso, que si caen a la vez parece un grifo. */
+  .scoop-wrap svg .sc-gota{transform-box:fill-box;transform-origin:50% 0;opacity:0;}
+  .scoop-wrap svg.st-melt .sc-gota{animation:scGota 2.9s cubic-bezier(.45,0,.75,1) infinite;}
+  .scoop-wrap svg.st-melt .sc-gota.g2{animation-delay:.95s;}
+  .scoop-wrap svg.st-melt .sc-gota.g3{animation-delay:1.9s;}
+  @keyframes scGota{0%{opacity:0;transform:translateY(0) scaleY(.3);}
+                     16%{opacity:1;transform:translateY(1px) scaleY(.75);}
+                     52%{opacity:1;transform:translateY(12px) scaleY(1.2);}
+                     86%{opacity:.3;transform:translateY(27px) scaleY(.7);}
+                     100%{opacity:0;transform:translateY(31px) scaleY(.45);}}
+  .scoop-wrap svg .sc-charco{transform-box:fill-box;transform-origin:50% 50%;}
+  .scoop-wrap svg.st-melt .sc-charco{animation:scCharco 2.9s ease-in-out infinite;}
+  @keyframes scCharco{0%,100%{transform:scaleX(.93);}50%{transform:scaleX(1.07);}}
+  /* Si el equipo pide menos movimiento, se para todo y se deja el
+     destello y las chispas puestos: el estado se sigue leyendo. */
+  @media (prefers-reduced-motion:reduce){
+    .scoop-wrap svg *{animation:none!important;}
+    .scoop-wrap svg.st-perfect .sc-brillo{opacity:.7;}
+    .scoop-wrap svg.st-perfect .sc-chispa{opacity:.9;}
+    .scoop-wrap svg.st-melt .sc-gota{opacity:1;}
+  }
+  .scoop-tags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:6px;}
+  .stag{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:20px;background:var(--s3);color:var(--st3);}
+  .stag.good{background:#1b3a28;color:#18c964;} .stag.warn{background:#3d3118;color:#ffad14;} .stag.bad{background:#3d1f1c;color:#ff4a36;}
+  .radar-wrap svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;}
+  /* El nombre, la cifra y los dos mandos de cada punta. */
+  .rd-n{font-size:9.5px;font-weight:800;letter-spacing:.03em;fill:var(--st3);}
+  .rd-v{font-size:12.5px;font-weight:800;fill:var(--st1);font-family:var(--mono);}
+  .rd-v.warn{fill:#e0a93c;} .rd-v.bad{fill:#ef7a6a;}
+  .rd-b{cursor:pointer;}
+  .rd-b rect{fill:var(--s3);stroke:var(--s4);stroke-width:1;}
+  .rd-b text{font-size:13px;font-weight:800;fill:var(--st1);pointer-events:none;}
+  .rd-b:hover rect{fill:var(--s4);stroke:var(--pink);}
+  .rd-b:active rect{fill:var(--pink);}
+  .rd-pie{margin:4px 0 0;}
+  .sense-box{margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--s2);border-left:3px solid var(--pink);}
+  .sense-box .sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
+  .sense-box .sh b{font-size:12.5px;color:var(--st1);}
+  .sense-box .sh span{font-family:var(--mono);font-size:11.5px;color:var(--tx2);}
+  .sense-box p{margin:0 0 8px;font-size:11px;line-height:1.5;color:var(--st3);}
+  .sense-box .sb{display:flex;gap:6px;flex-wrap:wrap;}
+  .sense-box .sb button{background:var(--s3);border:1px solid var(--s4);color:var(--st2);border-radius:6px;padding:5px 10px;font-size:11.5px;font-weight:700;}
+  .sense-box .sb button:hover{background:var(--s4);border-color:var(--pink);}
+  .sense-box .sb button.x{margin-left:auto;border:none;background:none;color:var(--st4);}
+  .match{display:flex;align-items:center;gap:10px;margin-top:8px;}
+  .match .barm{flex:1;height:6px;border-radius:3px;background:var(--s3);overflow:hidden;}
+  .match .barm i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#18c964);}
+  .match b{font-family:var(--mono);font-size:12px;color:var(--st2);}
+  .curve-card{margin-top:16px;}
+  .curve-card svg{width:100%;height:auto;display:block;}
+
+  /* histograma */
+  .histo{position:relative;}
+  .histo svg{width:100%;height:auto;display:block;}
+  .histo-read{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11.5px;color:var(--st3);}
+  .histo-read b{font-family:var(--mono);font-size:14px;color:var(--st2);}
+  .histo-read .pill{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:20px;background:var(--s3);color:var(--st3);}
+  .histo-read .pill.good{background:#1b3a28;color:#18c964;} .histo-read .pill.warn{background:#3d3118;color:#ffad14;} .histo-read .pill.bad{background:#3d1f1c;color:#ff4a36;}
+  .why-box{margin-top:9px;padding:9px 11px;border-radius:8px;background:var(--s2);border-left:3px solid #8fb4ff;font-size:11px;line-height:1.5;color:var(--st3);}
+  .why-box b{color:var(--st2);}
+  .clip{position:absolute;top:8px;width:19px;height:19px;border-radius:5px;display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--st4);background:var(--s3);cursor:help;}
+  .clip.l{left:6px;} .clip.r{right:6px;}
+  .clip.on{background:#d2452f;color:var(--st2);box-shadow:0 0 10px rgba(210,69,47,.6);}
+  .histo-legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10px;color:var(--tx2);margin-top:7px;}
+  .histo-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px;}
+  .histo-bar{display:flex;height:9px;border-radius:4px;overflow:hidden;margin-top:9px;}
+  .histo-bar div{height:100%;}
+
+  /* cabezal fijo: PAC, POD y composición siempre a la vista */
+  /* Los graficos de la izquierda —las tres agujas, la temperatura y los
+     dos anillos— se quedan FIJOS. No son sticky: son el primer tramo de
+     una columna que no rueda, asi que ni se van ni se les mete nada por
+     debajo. Lo unico que rueda en esa columna es la lista de Empezar. */
+  .std-head{flex:0 0 auto;background:var(--s1);border-bottom:1px solid var(--s3);
+    padding:10px 12px 9px;box-shadow:0 6px 14px rgba(0,0,0,.45);}
+  .std-head .mixbar{margin-top:9px;}
+  .std-head .histo-bar{margin-top:0;}
+  /* controles manuales de los básicos */
+  .chips button.man{background:var(--s3);border-style:dashed;color:var(--st3);}
+  .chips button.man.on{background:#8fb4ff;border-color:#8fb4ff;border-style:solid;color:var(--s0);}
+  .manbox{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px;padding:9px 10px;border-radius:8px;background:var(--s2);border:1px solid #38414f;}
+  .manbox .mi{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+  .manbox .mi.wide{width:100%;}
+  .manbox input,.manbox select{background:var(--s2);border:1px solid var(--s3);color:var(--st2);border-radius:6px;padding:5px 7px;font-family:var(--mono);font-size:13.5px;font-weight:700;width:78px;}
+  .manbox select{width:100%;font-family:inherit;font-weight:600;font-size:12px;}
+  .manbox input:focus,.manbox select:focus{outline:none;border-color:#8fb4ff;}
+  .manbox .mi span{font-size:11px;color:#8fb4ff;font-weight:700;}
+  .manbox .mi em{font-style:normal;font-size:10.5px;color:var(--tx3);width:100%;}
+  /* lectura bajo la curva */
+  .curve-read{margin-top:7px;padding-top:7px;border-top:1px solid var(--s3);}
+  /* El color del estado va en la cifra, como en el analisis. */
+  .anr b.good,.anr b.ok{color:#18c964;} .anr b.warn{color:#e0a93c;} .anr b.bad{color:#ff4a36;}
+  .curve-read b.ok{color:#18c964;} .curve-read b.warn{color:#e0a93c;} .curve-read b.bad{color:#ff4a36;}
+  .curve-read .pill{font-style:normal;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:20px;background:var(--s3);color:var(--st3);}
+  .curve-read .pill.good{background:#1b3a28;color:#18c964;} .curve-read .pill.warn{background:#3d3118;color:#ffad14;} .curve-read .pill.bad{background:#3d1f1c;color:#ff4a36;}
+
+  /* mando único compacto: temperatura, PAC y POD */
+  /* Mezcla de azúcares: el PAC y el POD no cambian cuántos azúcares hay,
+     cambian cuáles. Sin esta barra ese trabajo era invisible. */
+  /* Dos anillos finos: la composición y el reparto del azúcar. */
+  /* Los dos anillos van uno debajo del otro: la columna de decidir tiene
+     268 px y en dos columnas las leyendas ("Glucosa DE 38") se cortaban. */
+  .rings{display:grid;grid-template-columns:1fr;gap:9px;margin-top:9px;border-top:1px solid var(--s3);padding-top:9px;}
+  .ring{display:flex;align-items:center;gap:8px;min-width:0;}
+  .ring .donut{width:54px;height:54px;flex:none;}
+  .ring .donut circle{transition:stroke-dasharray .3s,stroke-dashoffset .3s;}
+  .ring .rg-txt{min-width:0;}
+  .ring .rg-hd{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--st3);margin-bottom:3px;}
+  .ring .rg-leg{display:flex;flex-direction:column;gap:1px;font-size:9px;color:var(--tx2);line-height:1.35;}
+  .ring .rg-leg span{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ring .rg-leg i{width:6px;height:6px;border-radius:50%;flex:none;}
+  .ring .rg-leg b{font-family:var(--mono);font-weight:600;color:var(--st3);margin-left:auto;padding-left:5px;}
+  .manbox.tempo{display:block;}
+  .manbox.tempo input[type=range]{width:100%;margin:2px 0 1px;accent-color:var(--blue);}
+  .manbox.tempo .tempo-sc{display:flex;justify-content:space-between;align-items:baseline;font-size:9.5px;color:var(--tx3);}
+  .manbox.tempo .tempo-sc b{font-family:var(--mono);font-size:12px;color:var(--st2);}
+  .manbox.tempo em{display:block;font-style:normal;font-size:9.5px;color:var(--tx3);line-height:1.4;margin-top:4px;}
+  .tri-title{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--st2);margin:0 0 7px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
+  .tri-title em{font-style:normal;font-weight:500;font-size:9.5px;letter-spacing:0;text-transform:none;color:var(--tx3);}
+  .gauges{display:block;}
+  .tri-wrap{position:relative;touch-action:none;cursor:ew-resize;user-select:none;}
+  .tri-wrap svg{width:100%;height:auto;display:block;}
+  .tri-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px;font-size:11px;color:var(--tx2);}
+  .tri-chg{font-size:10px;color:var(--tx2);margin-top:5px;line-height:1.4;}
+  .tri-chg b{color:var(--st3);font-weight:700;margin-right:5px;}
+  .tri-foot .dot{width:8px;height:8px;border-radius:50%;background:var(--st4);flex:none;}
+  .tri-foot .dot.ok{background:#18c964;} .tri-foot .dot.warn{background:#ffad14;} .tri-foot .dot.bad{background:#ef7a6a;}
+  .tri-foot em{font-style:normal;font-size:9.5px;color:var(--tx3);width:100%;}
+
+  /* medidores PAC / POD */
+  /* .gauges se define arriba con los carriles */
+  .gauge.big{padding:14px 10px 11px;}
+  .gauge{background:var(--s2);border:1px solid var(--s3);border-radius:11px;padding:11px 10px 9px;text-align:center;position:relative;transition:border-color .25s,box-shadow .25s;}
+  .gauge.ok{border-color:#2d6b48;} .gauge.warn{border-color:#8a6a1c;} .gauge.bad{border-color:#a33;box-shadow:0 0 14px rgba(170,51,51,.25);}
+  .gauge .lbl{font-size:17px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--st1);}
+  .gauge .lbl em{font-style:normal;display:block;font-size:10.5px;letter-spacing:.04em;color:var(--tx2);margin-top:2px;font-weight:600;}
+  .gauge svg{width:100%;max-width:165px;height:auto;margin:4px auto -6px;display:block;}
+  .gauge .val{font-size:40px;font-weight:800;font-family:var(--mono);color:var(--st2);line-height:1;margin-top:-34px;letter-spacing:-.02em;}
+  .gauge .rg{font-size:11px;color:var(--st3);font-family:var(--mono);margin-top:16px;}
+  .gauge .dl{position:absolute;top:10px;right:11px;font-size:12px;font-family:var(--mono);font-weight:800;}
+  .gauge .dl.up{color:#18c964;} .gauge .dl.down{color:#ff4a36;}
+
+  /* casillas base */
+  .boxes{display:flex;flex-direction:column;gap:7px;}
+  .bx{border:1px solid var(--s2);border-radius:8px;background:var(--s1);overflow:hidden;}
+  .bx>h4{margin:0;padding:8px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;}
+  .bx>h4:hover{background:var(--s2);}
+  .bx .bn{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--st3);flex:1;min-width:0;}
+  .bx .cur{font-size:11.5px;font-weight:700;color:var(--st2);background:var(--s3);border-radius:12px;padding:2px 9px;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis;}
+  .bx .cur.man{background:#8fb4ff;color:var(--s0);}
+  .bx>h4 .chev{font-size:11px;color:var(--st4);transition:transform .2s;flex:none;}
+  .bx.closed>h4 .chev{transform:rotate(-90deg);}
+  .bx .bbody{padding:0 10px 10px;}
+  .bx.closed .bbody{display:none;}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;}
+  .chips button{background:var(--s2);border:1px solid var(--s3);color:var(--st3);border-radius:6px;padding:6px 9px;font-size:11.5px;font-weight:700;line-height:1.25;text-align:left;}
+  .chips button small{display:block;font-weight:500;font-size:9.5px;color:var(--tx3);}
+  .chips button:hover{border-color:var(--s4);color:var(--tx);}
+  .chips button.on{background:var(--pink);border-color:var(--pink);color:var(--st2);}
+  .chips button.on small{color:#f6cfdf;}
+
+  /* perillas estilo revelado */
+  .sl{padding:5px 0 7px;}
+  .sl .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:3px;}
+  .sl .nm{font-size:12.5px;font-weight:700;color:var(--st2);display:flex;align-items:center;gap:6px;}
+  .sl .nm .lk{font-size:9px;color:var(--tx3);background:var(--s3);border:1px solid var(--s4);border-radius:4px;padding:1px 4px;}
+  .sl .nm .lk.on{background:var(--blue);border-color:var(--blue);color:var(--st2);}
+  .sl input.num{width:66px;background:var(--s2);border:1px solid var(--s3);color:var(--st2);border-radius:5px;padding:3px 6px;text-align:right;font-family:var(--mono);font-size:13.5px;font-weight:700;}
+  .sl input.num:focus{outline:none;border-color:var(--pink);}
+  .sl .tk{position:relative;height:18px;}
+  .sl .tk .ln{position:absolute;left:0;right:0;top:8px;height:3px;border-radius:2px;background:var(--s3);}
+  .sl .tk .zn{position:absolute;top:8px;height:3px;background:#2d6b48;border-radius:2px;}
+  .sl .tk .ach{position:absolute;top:2px;width:3px;height:15px;margin-left:-1.5px;background:#8fb4ff;opacity:.9;border-radius:2px;pointer-events:none;box-shadow:0 0 0 1px var(--s1);transition:left .25s;}
+  .sl .tk input[type=range]{position:absolute;left:0;right:0;top:0;width:100%;height:18px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;}
+  .sl .tk input[type=range]::-webkit-slider-runnable-track{height:18px;background:transparent;}
+  .sl .tk input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--st1);border:none;box-shadow:0 1px 4px rgba(0,0,0,.6);margin-top:2.5px;cursor:ew-resize;}
+  .sl .tk input[type=range]::-moz-range-track{height:18px;background:transparent;}
+  .sl .tk input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--st1);border:none;box-shadow:0 1px 4px rgba(0,0,0,.6);cursor:ew-resize;}
+  .sl.off .tk input[type=range]::-webkit-slider-thumb{background:var(--st4);}
+  .sl.off .tk input[type=range]::-moz-range-thumb{background:var(--st4);}
+  .sl.out .tk input[type=range]::-webkit-slider-thumb{background:#ef7a6a;}
+  .sl.out .tk input[type=range]::-moz-range-thumb{background:#ef7a6a;}
+  /* Sub-perillas: cada parámetro se abre y enseña qué ingredientes lo forman */
+  .sl .nm .sub-t{font-size:9px;color:var(--tx3);background:var(--s3);border:1px solid var(--s4);border-radius:4px;padding:1px 5px;line-height:1.4;}
+  .sl .nm .sub-t.on{background:var(--blue);border-color:var(--blue);color:var(--st2);}
+  .subk-wrap{margin:7px 0 2px;border-left:2px solid var(--s3);padding:0 0 0 9px;display:grid;gap:8px;}
+  .subk-wrap .sk-cap{font-size:9.5px;color:var(--tx3);line-height:1.35;}
+  .subk .sk-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;color:var(--tx2);margin-bottom:2px;}
+  .subk .sk-hd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .subk .sk-hd b{font-family:var(--mono);font-weight:600;color:var(--st3);flex:none;}
+  .subk .sk-tk{display:flex;align-items:center;gap:5px;}
+  .subk .sk-tk .pin2,.subk .sk-tk .x{background:none;border:none;padding:0;flex:none;cursor:pointer;}
+  .subk .sk-tk .pin2{color:var(--tx3);font-size:11px;} .subk .sk-tk .pin2.on{color:#e0a93c;}
+  .subk .sk-tk .x{color:var(--st4);font-size:13px;} .subk .sk-tk .x:hover{color:#ef7a6a;}
+  .subk .sk-tk input[type=range]{flex:1;min-width:0;height:14px;margin:0;accent-color:#8fb4ff;}
+  .subk .sk-tk input.num{width:58px;background:var(--s2);border:1px solid var(--s3);color:var(--st2);border-radius:5px;padding:2px 5px;text-align:right;font-family:var(--mono);font-size:11.5px;}
+  .subk .sk-tk input.num:focus{outline:none;border-color:var(--pink);}
+  .subk.fix .sk-hd span::after{content:' 📌';font-size:9px;}
+  /* Siempre escrito y siempre reservando su linea: si apareciera y
+     desapareciera, la mesa entera daria un salto a cada gramo. */
+  .sl .st{font-size:10.5px;color:var(--tx3);min-height:13px;margin-top:2px;
+    font-family:var(--mono);letter-spacing:-.01em;}
+  .sl .st.ok{color:#18c964;} .sl .st.warn{color:#e0a93c;} .sl .st.bad{color:#ff4a36;}
+  .sl.flash .nm{color:var(--pink);}
+
+  /* CAPA 3 · las lecturas del registro de tanda. */
+  .tandres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px;}
+  .tr3{background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:8px 11px;}
+  .tr3 span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted2);margin-bottom:2px;}
+  .tr3 b{display:block;font-family:var(--mono);font-size:21px;font-weight:800;
+    letter-spacing:-.03em;color:var(--ink);line-height:1.1;}
+  .tr3 em{font-style:normal;font-size:10.5px;color:var(--muted2);}
+  .tr3.ojo b{color:var(--amber);} .tr3.mal b{color:var(--red);}
+
+  /* CAPA 5 · el veredicto de la ventana compartida. */
+  .vcar{border-radius:9px;padding:10px 13px;margin-top:10px;border-left:3px solid var(--border);
+    background:var(--card2);font-size:12.5px;color:var(--muted);}
+  .vcar b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px;}
+  .vcar.ok{border-left-color:var(--green);} .vcar.warn{border-left-color:var(--amber);}
+  .vcar.bad{border-left-color:var(--red);}
+
+  /* CAPA 4 · las cinco leyes al frente del curso de la biblioteca. */
+  .leyes{margin:0 0 18px;}
+  .leyes-hd h2{font-size:17px;font-weight:800;color:var(--ink);margin:0 0 3px;}
+  .leyes-hd p{margin:0 0 10px;font-size:12.5px;color:var(--muted2);}
+  .ley{border:1px solid var(--border);border-radius:10px;background:var(--card);margin-bottom:6px;overflow:hidden;}
+  .ley.on{border-color:var(--pink);}
+  .ley.flash{animation:leyflash 1.6s ease;}
+  @keyframes leyflash{0%,60%{box-shadow:0 0 0 3px var(--pink);}100%{box-shadow:none;}}
+  .ley>button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 14px;border:none;
+    background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--ink);}
+  .ley>button:hover{background:var(--card2);}
+  .ley>button u{text-decoration:none;font-family:var(--mono);font-size:15px;font-weight:800;
+    color:var(--pink);flex:none;width:16px;}
+  .ley>button b{flex:1 1 auto;font-size:14px;font-weight:800;}
+  .ley>button s{text-decoration:none;color:var(--muted2);font-size:16px;flex:none;}
+  .ley p{margin:0;padding:0 14px 13px 41px;font-size:13px;line-height:1.55;color:var(--muted);}
+  .leyes-pie{margin:9px 0 0;font-size:12px;color:var(--muted2);}
+
+  /* El Brix del lote, junto a los gramos de cada fruta. */
+  .sk-bx{display:inline-flex;align-items:baseline;gap:2px;margin-left:5px;}
+  .sk-bx input{width:46px;padding:2px 4px;border-radius:5px;border:1px dashed var(--s4);
+    background:var(--s1);color:var(--st3);font-family:var(--mono);font-size:11px;text-align:right;}
+  .sk-bx.on input{border-style:solid;border-color:var(--pink);color:var(--st1);font-weight:800;}
+  .sk-bx em{font-size:8.5px;color:var(--st4);}
+
+  /* CORRECCION AUTOMATICA, al pie de la lista de azucares.
+     Lo que antes fue un panel de diez controles: los tres objetivos ya
+     estaban en las perillas y clavar un azucar ya era el 📌 de su fila.
+     Va al final porque se usa al final: primero elegis los azucares,
+     despues anclas los que quieras dejar quietos, y entonces pulsas. */
+  .col-b .cat .slv{display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+    width:100%;margin-top:7px;padding:6px 10px;border-radius:8px;
+    border:1px dashed var(--s4);background:var(--s2);color:var(--st2);
+    font:inherit;font-size:11px;font-weight:700;text-align:left;cursor:pointer;}
+  .col-b .cat .slv:hover{border-style:solid;border-color:var(--pink);
+    color:var(--st1);background:var(--s3);}
+  .col-b .cat .slv em{font-style:normal;font-size:9px;font-weight:500;color:var(--st4);}
+  .col-b .cat .slv:hover em{color:var(--st3);}
+
+  /* CAPA 3 · el panel de Proceso de la columna 1. */
+  .col-a>[data-p=proceso]>h3 em.mal{color:#ff4a36;}
+  .proc{display:flex;flex-direction:column;gap:9px;}
+  .pgrp{background:var(--s2);border-radius:8px;padding:7px 9px 8px;}
+  .pgt{font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--st4);margin-bottom:5px;}
+  .pf{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:10.5px;color:var(--st3);}
+  .pf span{flex:1 1 auto;}
+  .pf input,.pf select{width:66px;flex:none;padding:3px 5px;border-radius:5px;
+    border:1px solid var(--s3);background:var(--s1);color:var(--st1);
+    font-family:var(--mono);font-size:11px;text-align:right;}
+  .pf select{width:auto;max-width:112px;text-align:left;font-family:inherit;}
+  .pf em{font-style:normal;font-size:9px;color:var(--st4);width:22px;flex:none;}
+  /* El chequeo unico: una linea por ingrediente que depende de la temperatura. */
+  .tqs{display:flex;flex-direction:column;gap:2px;margin:5px 0 4px;}
+  .tq{display:flex;align-items:center;gap:6px;padding:2px 6px;border-radius:5px;
+    font-size:9.5px;background:var(--s1);}
+  .tq.yes{background:var(--green-soft);} .tq.no{background:var(--red-soft);}
+  .tq.over{background:var(--amber-soft);}
+  .tq s{text-decoration:none;color:var(--st2);flex:1 1 auto;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tq u{text-decoration:none;font-family:var(--mono);font-size:9px;color:var(--st4);flex:none;}
+  .tq em{font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.04em;
+    text-transform:uppercase;flex:none;width:40px;text-align:right;}
+  .tq.yes em{color:#18c964;} .tq.no em{color:#ff4a36;} .tq.over em{color:#ffad14;}
+  .pver{font-size:9.5px;line-height:1.4;color:var(--st3);border-radius:6px;padding:4px 7px;
+    background:var(--s1);border-left:2px solid var(--st4);margin-top:4px;}
+  .pver.ok{border-left-color:#18c964;} .pver.warn{border-left-color:#ffad14;}
+  .pver.bad{border-left-color:#ff4a36;color:var(--st2);}
+  .pver b{color:var(--st1);}
+  .pver a,.pobr a{color:var(--pink);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;}
+  .pnada{margin:4px 0 0;font-size:9.5px;color:var(--st4);}
+  .pobr{margin:0;font-size:9px;line-height:1.5;color:var(--st4);}
+
+  /* PAC por origen: una barra apilada de 7 px que dice QUIEN puso el PAC. */
+  .pacorg{background:var(--s2);border-radius:8px;padding:5px 9px 6px;margin-top:5px;}
+  .pacorg.ojo{background:var(--red-soft);}
+  .po-hd{display:flex;align-items:baseline;gap:6px;}
+  .po-hd span{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--st3);}
+  .po-hd b{font-family:var(--mono);font-size:14px;font-weight:800;color:var(--st1);margin-left:auto;line-height:1.1;}
+  .po-hd em{font-style:normal;font-size:8.5px;color:var(--tx3,var(--st4));}
+  .po-bar{height:7px;border-radius:4px;overflow:hidden;display:flex;margin:4px 0;background:#3d4a63;}
+  .po-bar i{display:block;height:100%;}
+  .po-key{display:flex;flex-flow:row wrap;gap:3px 11px;}
+  .po-key em{font-style:normal;font-size:9.5px;color:var(--st4);display:flex;align-items:center;gap:4px;}
+  .po-key s{width:8px;height:8px;border-radius:2px;flex:none;text-decoration:none;}
+  .po-key b{font-family:var(--mono);color:var(--st2);font-weight:700;}
+  .pacorg p{margin:5px 0 0;font-size:9.5px;line-height:1.4;color:var(--st2);}
+  .pacorg a{color:var(--pink);font-weight:700;cursor:pointer;text-decoration:none;}
+  .perc{display:flex;align-items:baseline;gap:6px;background:var(--s2);border-radius:8px;
+    padding:5px 9px;margin-top:5px;font-size:9.5px;color:var(--st4);}
+  .perc span{text-transform:uppercase;letter-spacing:.05em;color:var(--st3);}
+  .perc b{font-family:var(--mono);font-size:14px;font-weight:800;color:var(--st1);}
+  .perc em{font-style:normal;}
+  .perc a{margin-left:auto;color:var(--pink);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;}
+  .asp-pie b{font-family:var(--mono);color:var(--st2);} .asp-pie b.r{color:#ffad14;}
+
+  /* =====================================================================
+     CAPA 2 · LA VENTANA Y EL DIAGNOSTICO
+     Dos bloques nuevos en la columna 4, en el alto que libero fusionar
+     los dos graficos que eran el mismo grafico dos veces.
+     ===================================================================== */
+  .vent{background:var(--s2);border-radius:8px;padding:7px 9px 8px;margin:6px auto 0;max-width:440px;
+    border-left:3px solid var(--st4);}
+  .vent.ok{border-left-color:#18c964;} .vent.warn{border-left-color:#ffad14;}
+  .vent.bad{border-left-color:#ff4a36;}
+  .vent .vt{display:flex;align-items:baseline;gap:7px;}
+  .vent .vt b{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--st1);}
+  .vent.ok .vt b{color:#18c964;} .vent.warn .vt b{color:#ffad14;} .vent.bad .vt b{color:#ff4a36;}
+  .vent .vt em{font-style:normal;font-size:9.5px;color:var(--st4);margin-left:auto;}
+  .vent p{margin:4px 0 0;font-size:10px;line-height:1.4;color:var(--st3);}
+  .vent p b{color:var(--st2);}
+  .vent a,.diag a{color:var(--pink);font-size:9.5px;font-weight:700;cursor:pointer;
+    text-decoration:none;white-space:nowrap;}
+  .vent a:hover,.diag a:hover{text-decoration:underline;}
+  /* La temperatura de la vitrina: una sola para toda la carta. */
+  .vv{display:flex;align-items:center;gap:6px;margin-top:5px;padding:3px 7px;border-radius:6px;
+    font-size:10px;cursor:pointer;background:var(--s3);}
+  .vv.ok{background:var(--green-soft);} .vv.no{background:var(--red-soft);}
+  .vv s{text-decoration:none;font-weight:800;}
+  .vv.ok s{color:#18c964;} .vv.no s{color:#ff4a36;}
+  .vv span{color:var(--st2);font-weight:700;}
+  .vv u{text-decoration:none;margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--st3);}
+  .diag{max-width:440px;margin:7px auto 0;display:flex;flex-direction:column;gap:5px;}
+  .dq{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;background:var(--s2);border-radius:8px;
+    padding:6px 9px;border-left:3px solid var(--st4);}
+  .dq.ok{border-left-color:#18c964;background:var(--green-soft);}
+  .dq.bad{border-left-color:#ff4a36;background:var(--red-soft);}
+  .dq b{font-size:12px;font-weight:800;color:var(--st1);}
+  .dq em{font-style:normal;font-size:9.5px;color:var(--st3);}
+  .dq i{font-style:normal;font-size:10px;font-weight:700;color:var(--st2);width:100%;}
+  .dq a{margin-left:auto;}
+  /* Cristal potencial frente a real: la diferencia ES el diagnostico de
+     proceso, y es lo que separa "la receta esta mal" de "la hicimos mal". */
+  .dcris{display:flex;align-items:baseline;gap:6px;background:var(--s2);border-radius:8px;padding:5px 9px;}
+  .dcris span{font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--st4);}
+  .dcris b{font-family:var(--mono);font-size:15px;font-weight:800;color:var(--st2);letter-spacing:-.02em;}
+  .dcris b.r{color:var(--st1);} .dcris.warn b.r{color:#ffad14;} .dcris.bad b.r{color:#ff4a36;}
+  .dcris.ok b.r{color:#18c964;}
+  .dcris em{font-style:normal;font-size:9px;color:var(--st4);}
+  .dcris s{text-decoration:none;color:var(--st4);}
+  .dcris u{text-decoration:none;margin-left:auto;font-size:9.5px;color:var(--st4);}
+  .dcau{margin:0;font-size:9.5px;line-height:1.4;color:var(--st3);}
+
+  /* =====================================================================
+     TRES TONOS PARA GUIAR LA MIRADA
+     ---------------------------------------------------------------------
+     Las tres zonas en las que se trabaja de verdad comparten color y se
+     diferencian solo por el tono, de mas oscuro a mas claro siguiendo el
+     orden en que se usan:
+
+       1 IDENTIDAD    el nombre y la barra de acciones   -> el mas oscuro
+       2 CRITICOS     lo que hay que mirar               -> un tono menos
+       3 COMPONER     donde se tocan los gramos          -> dos tonos menos
+
+     No es decoracion: el ojo encuentra solo donde esta cada cosa sin leer
+     los titulos, y el gradiente marca el sentido de la lectura.
+     ===================================================================== */
+  /* Los tres tonos son variables propias y no los grises del sistema: hay
+     que poder subirlos o separarlos sin tocar nada mas. El salto entre
+     uno y otro es grande a proposito -con 7 puntos de diferencia no se
+     distinguian- y el conjunto va bastante mas claro que el fondo. */
+  :root{ --z1:#1b1b21; --z2:#25252d; --z3:#30303a;
+         --zc1:#22222a; --zc2:#2d2d36; --zc3:#3a3a45; }
+  body.light{ --z1:#dcdce4; --z2:#e9e9ef; --z3:#f5f5f8;
+              --zc1:#e5e5ec; --zc2:#f1f1f5; --zc3:#fcfcfe; }
+  .cs-top{background:var(--z1);}
+  .col-v{background:var(--z2);}
+  .col-b,.col-b>.b-top,.col-b>.b-scroll{background:var(--z3);}
+  /* La columna 4 es, como Criticos, una columna de LECTURA: se mira, no
+     se toca. Va al mismo tono. Dejandola en el gris viejo quedaba mas
+     oscura que la zona 1 y rompia la escala. */
+  .col-c{background:var(--z2);}
+  .col-c .t3,.col-c .agua,.col-c .par2>div,.col-c .pacorg,
+  .col-c .perc,.col-c .vent,.col-c .dq,.col-c .dcris{background:var(--zc2);}
+  /* Dentro de cada zona, las tarjetas suben un escalon sobre su fondo. */
+  .cs-top .cs-bar,.cs-top .cs-box{background:var(--zc1);}
+  .col-v .pnl>.body,.col-v .std-head{background:transparent;}
+  .col-v .t3,.col-v .tr-bar,.col-v .adv .a,.col-v .defx details{background:var(--zc2);}
+  .col-b .pnl{background:transparent;}
+  .col-b .cat,.col-b .subk,.col-b .glass{background:var(--zc3);border-color:rgba(128,128,150,.22);}
+  .col-b .sl,.col-b .lim,.col-b .t3{background:transparent;}
+
+  /* =====================================================================
+     LA LEYENDA DE LA MESA
+     Solo la clave de color, a un tamaño que se lea. Las instrucciones
+     -que eran tres parrafos a 8,5 px, permanentes- pasan a un boton: se
+     leen una vez y no vuelven a ocupar sitio.
+     ===================================================================== */
+  /* El rotulo de columna de una casilla con cuota. Usa la MISMA rejilla
+     que las filas de abajo para que cada palabra caiga sobre su cifra:
+     si no se alinea, no explica nada. */
+  .col-b .cat .subk-cab{display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    gap:8px;align-items:baseline;padding:0 0 3px;margin:0 0 4px;
+    border-bottom:1px solid var(--s3);
+    font-size:8.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--st4);}
+  .col-b .cat .subk-cab s{text-decoration:none;justify-self:start;}
+  .col-b .cat .subk-cab b{font-weight:800;color:var(--st3);text-align:right;
+    cursor:help;border-bottom:1px dotted var(--st4);}
+  .col-b .cat .subk-cab u{text-decoration:none;width:58px;text-align:right;
+    cursor:help;border-bottom:1px dotted var(--st4);}
+
+  .mesa-ley{font-size:10.5px !important;gap:5px 14px !important;padding:7px 10px !important;}
+  .mesa-ley i{width:14px !important;height:4px !important;}
+  .mesa-ley .ly-ach,.mesa-ley .ly-lmk{width:4px !important;height:11px !important;}
+  .mesa-ley span{color:var(--st3);}
+  .ly-mas{margin-left:auto;border:1px solid var(--s3);background:var(--s2);color:var(--st3);
+    border-radius:20px;padding:2px 10px;font:inherit;font-size:10px;font-weight:700;
+    cursor:pointer;white-space:nowrap;}
+  .ly-mas:hover{border-color:var(--pink);color:var(--st1);}
+  .ly-txt{flex:1 1 100%;margin-top:6px;padding-top:7px;border-top:1px solid var(--s3);}
+  .ly-txt p{margin:0 0 6px;font-size:11px;line-height:1.5;color:var(--st3);}
+  .ly-txt p:last-child{margin-bottom:0;}
+  .ly-txt b{color:var(--st1);}
+  .ly-txt u{text-decoration:none;color:var(--pink);font-weight:700;}
+
+  /* El estado en la leyenda del aro: el rango de la familia al lado y la
+     cifra pintada segun donde caiga. Es lo que convierte el aro de una
+     foto en un semaforo. */
+  .col-b .ring .rg-it u{text-decoration:none;font-family:var(--mono);font-size:8.5px;
+    color:var(--st4);padding-right:4px;white-space:nowrap;opacity:.85;}
+  .col-b .ring .rg-it.bien b{color:#18c964;}
+  .col-b .ring .rg-it.ojo  b{color:#ffad14;}
+  .col-b .ring .rg-it.mal  b{color:#ff4a36;}
+  .col-b .ring .rg-it.mal  u{color:#ff4a36;}
+  .col-b .ring .rg-it.ojo  u{color:#ffad14;}
+
+  /* Familia y Plantilla, dentro de Composicion: un preset que fija los
+     rangos tiene que estar donde se ven los rangos. */
+  .cmp-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:6px 12px;margin:0 0 9px;}
+  .cmp-set label{display:grid;grid-template-columns:58px minmax(0,1fr);gap:5px;align-items:center;}
+  .cmp-set label>span{font-size:9.5px;font-weight:800;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--st4);}
+  .cmp-set select{min-width:0;padding:4px 6px;border-radius:6px;border:1px solid var(--s3);
+    background:var(--s1);color:var(--st1);font-size:11.5px;}
+  .cmp-set select:hover{border-color:var(--pink);}
+  /* =====================================================================
+     LOS GRAMOS QUE FALTAN PARA EL LOTE, EN COMPOSICION
+     ---------------------------------------------------------------------
+     Apagado mientras queda sitio y ROJO en cuanto el lote se llena o te
+     pasas: es lo unico que hay que ver sin leerlo. Al lado, para que
+     lote se cuenta, porque "30 g libres" no significa nada sin saber
+     de cuantos kilos.
+     ===================================================================== */
+  .cmp-libre{display:flex;align-items:center;gap:7px;margin:0 0 9px;}
+  .cmp-libre>button.esc-libre{background:var(--s2);border:1px solid var(--s4);color:var(--st2);
+    border-radius:7px;padding:5px 11px;font-size:13px;font-weight:800;font-family:var(--mono);
+    cursor:pointer;white-space:nowrap;}
+  .cmp-libre>button.esc-libre:hover{border-color:var(--pink);}
+  /* Lote completo: verde. No es un error, es que ya no cabe nada. */
+  .cmp-libre>button.esc-libre.lleno{
+    border-color:rgba(111,217,155,.55);background:rgba(111,217,155,.15);color:#18c964;}
+  /* Pasado del lote: rojo macizo y con letra blanca. Esto SI es un error
+     y tiene que verse desde la otra punta de la pantalla. */
+  .cmp-libre>button.esc-libre.pasado{
+    border-color:#ef4d3d;background:#d2402f;color:#fff;
+    box-shadow:0 0 0 3px rgba(239,77,61,.28);}
+  .cmp-libre>em{font-style:normal;font-size:10px;color:var(--st4);}
+
+  /* Los cuatro criterios, ahora en Criticos. Mas apretados que en la
+     columna 1: aqui comparten sitio con los tres indicadores. */
+  /* El contenedor ya no es la rejilla: ahora lleva dentro la linea de
+     resumen y, solo si se abre, la rejilla de dos. */
+  .col-v .ct-pre{margin-top:6px;}
+  .col-v .ct-pre>.ctp-body{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;}
+  .col-v .ct-pre .cs-cri{min-width:0;}
+  /* La linea de resumen: nombre a la izquierda, en que esta puesto en el
+     medio y el galon a la derecha. Mismo cuerpo de letra que el resto de
+     la columna; lo que se gana es alto, no tamano de letra. */
+  /* La ventanilla de Ajustes: era una linea casi invisible de 10 px sin
+     fondo. Ahora tiene caja propia, mas alto y mas contraste, que es
+     donde se leen los cuatro atajos y el ajuste de servicio. */
+  .ctp-sum{width:100%;display:flex;align-items:center;gap:9px;cursor:pointer;
+    background:var(--s2);border:1px solid var(--s4);border-radius:6px;
+    padding:7px 10px;text-align:left;font:inherit;color:inherit;}
+  .ctp-sum:hover{border-color:var(--blue,#6f8fe8);background:var(--s3);}
+  .ctp-sum>i{flex:0 0 auto;font-style:normal;font-size:11px;font-weight:800;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--tx2);}
+  .ctp-sum>b{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--st1);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ctp-sum>.chev{flex:0 0 auto;font-size:11px;color:var(--tx2);}
+  .ctp-sum.open{border-color:var(--blue,#6f8fe8);}
+
+  /* análisis y conformidad */
+  /* Las ocho lecturas del analisis, en lineas alineadas: nombre a la
+     izquierda, cifra y unidad a la derecha. En tarjetas no cabian. */
+  #chart svg,#hardChart svg{display:block;max-width:440px;margin:0 auto;}
+  /* ANALISIS: el agua en una barra, viscosidad y dureza en pareja, y los
+     tres limites de composicion en tres recuadros. */
+  .an2{display:flex;flex-direction:column;gap:5px;margin-top:6px;max-width:440px;margin-left:auto;margin-right:auto;}
+  /* El bloque del agua, mas delgado: la barra de 11 px a 7 y las dos
+     cifras en la misma linea en vez de una debajo de otra. Lo que sobra
+     de alto se lo lleva la curva de congelacion, que es el otro grafico
+     que tiene que caber en la misma pantalla. */
+  .agua{background:var(--s2);border-radius:8px;padding:5px 9px 6px;}
+  .ag-hd{display:flex;align-items:baseline;gap:6px;}
+  .ag-hd span{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--st3);}
+  .ag-hd b{font-family:var(--mono);font-size:14px;font-weight:800;color:var(--st1);margin-left:auto;line-height:1.1;}
+  .ag-hd em{font-style:normal;font-size:8.5px;color:var(--tx3);}
+  .ag-bar{height:7px;border-radius:4px;background:#3d4a63;margin:4px 0 4px;overflow:hidden;}
+  .ag-bar i{display:block;height:100%;background:#7fa6e8;border-radius:4px;}
+  .ag-pie{display:flex;flex-flow:row wrap;gap:3px 12px;}
+  .ag-pie em{font-style:normal;font-size:9.5px;color:var(--tx3);display:flex;align-items:center;gap:4px;}
+  .ag-pie b{font-family:var(--mono);color:var(--st2);font-weight:700;}
+  .ag-pie s{width:8px;height:8px;border-radius:2px;flex:none;text-decoration:none;}
+  .ag-pie s.c1{background:#7fa6e8;} .ag-pie s.c2{background:#3d4a63;}
+  .par2{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .p2{background:var(--s2);border-radius:8px;padding:5px 8px;min-width:0;}
+  .p2 span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--st3);}
+  .p2 b{display:block;font-family:var(--mono);font-size:15px;font-weight:800;color:var(--st1);line-height:1.15;}
+  .p2 i{font-style:normal;font-size:9px;color:var(--st4);line-height:1.3;display:block;}
+  .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+  .t3{background:var(--s2);border-radius:8px;padding:5px 6px;min-width:0;text-align:center;}
+  .t3 span{display:block;font-size:8.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--st3);
+    line-height:1.25;min-height:21px;}
+  .t3 b{display:block;font-family:var(--mono);font-size:14px;font-weight:800;color:var(--st1);line-height:1.15;}
+  .t3 b em{font-style:normal;font-size:9px;font-weight:600;color:var(--tx3);margin-left:1px;}
+  .t3 i{font-style:normal;font-size:8.5px;color:var(--st4);display:block;line-height:1.3;}
+  .t3.ojo b{color:#e0a93c;} .t3.mal b{color:#ff4a36;}
+  .t3.ojo{box-shadow:inset 0 0 0 1px rgba(224,169,60,.4);}
+  .t3.mal{box-shadow:inset 0 0 0 1px rgba(239,77,61,.5);}
+
+  /* UNA sola rejilla para toda la lista, con las filas en display:contents.
+     Antes cada fila era su propia rejilla y por eso las cifras de unas
+     lineas no cuadraban con las de otras: cada una media sus columnas por
+     su cuenta. Asi las tres columnas son las mismas para las ocho filas. */
+  .an-list{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
+    column-gap:8px;margin:8px auto 0;max-width:440px;}
+  .anr{display:contents;}
+  .an-list>.anr>span,.an-list>.anr>b,.an-list>.anr>i{padding:3px 0;border-bottom:1px solid var(--s2);}
+  .an-list>.anr:last-child>span,.an-list>.anr:last-child>b,.an-list>.anr:last-child>i{border-bottom:none;}
+  .anr span{font-size:10.5px;color:var(--st3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .anr b{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--st1);text-align:right;
+    font-variant-numeric:tabular-nums;}
+  .anr i{font-style:normal;font-size:9px;color:var(--st4);white-space:nowrap;text-align:left;}
+  .legal-box .lg-name{background:var(--s2);border-left:3px solid #18c964;border-radius:8px;padding:9px 12px;margin-bottom:9px;}
+  .legal-box .lg-name b{display:block;font-size:15px;color:var(--st1);}
+  .legal-box .lg-name span{font-size:11px;color:var(--st3);}
+  .lg-tags{display:flex;flex-wrap:wrap;gap:5px;}
+  .gtag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--s3);color:var(--st4);border:1px solid var(--s4);cursor:help;}
+  .gtag.on{background:#1b3a28;color:#18c964;border-color:#2d6b48;}
+  table.t.nut{margin-top:4px;}
+  table.t.nut th{font-size:9.5px;color:var(--st3);border-bottom-color:var(--s4);}
+  table.t.nut td{border-bottom-color:var(--s3);color:var(--st2);font-size:11.5px;padding:5px 8px;}
+  table.t.nut tr:hover td{background:var(--s2);}
+  /* ingredientes en el estudio */
+  .ing-std{display:flex;flex-direction:column;gap:2px;}
+  .ing-std .r{display:grid;grid-template-columns:minmax(0,1fr) 62px 42px 22px 18px;gap:5px;align-items:center;padding:5px 6px;border-radius:6px;font-size:11.5px;}
+  .ing-std .r:hover{background:var(--s2);}
+  .ing-std .r .n{color:var(--st2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;}
+  .ing-std .r .n small{display:block;font-weight:400;color:var(--tx3);font-size:9px;}
+  .ing-std .r input{background:var(--s2);border:1px solid var(--s3);color:var(--st2);border-radius:5px;padding:3px 5px;text-align:right;font-family:var(--mono);font-size:11px;width:100%;}
+  .ing-std .r input.ch{border-color:var(--blue);background:#1d2340;}
+  .ing-std .r .p{font-family:var(--mono);font-size:10px;color:var(--tx2);text-align:right;}
+  .ing-std .r .pin2{background:none;border:none;color:var(--tx3);font-size:12px;padding:0;}
+  .ing-std .r .pin2.on{color:#e0a93c;}
+  .ing-std .r .x{background:none;border:none;color:var(--st4);font-size:14px;padding:0;}
+  .ing-std .r .x:hover{color:#ef7a6a;}
+  .ing-tot{display:flex;justify-content:space-between;font-size:10.5px;color:var(--tx2);border-top:1px solid var(--s3);margin-top:7px;padding-top:7px;font-family:var(--mono);}
+  .std select,.std input[type=text]{background:var(--s2);border:1px solid var(--s3);color:var(--tx);border-radius:6px;padding:6px 8px;font-size:11.5px;}
+  .std select:focus{outline:none;border-color:var(--pink);}
+  .std .btn.sec{background:var(--s2);color:var(--st2);border-color:var(--s4);}
+  .std .btn.sec:hover{background:var(--s3);}
+  .chg{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+  .chg span{font-size:9.5px;font-family:var(--mono);background:var(--s2);border-radius:12px;padding:2px 7px;color:var(--tx2);}
+  .chg span.up{color:#18c964;} .chg span.down{color:#ff4a36;}
+  .adv{display:flex;flex-direction:column;gap:5px;}
+  .adv .a{padding:7px 9px;border-radius:7px;font-size:12px;line-height:1.45;background:var(--s2);color:var(--st3);display:flex;gap:8px;justify-content:space-between;align-items:flex-start;}
+  .adv .a b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;color:var(--st2);}
+  .adv .a.bad{background:#2e1a18;color:#e8b5ad;} .adv .a.bad b{color:#ff4a36;}
+  .adv .a.warn{background:#2e2718;color:#ded0ac;} .adv .a.warn b{color:#e0a93c;}
+  .adv .a.ok{background:#17291f;color:#b2d9c2;} .adv .a.ok b{color:#18c964;}
+  .adv .a.info{background:var(--s1);color:#b6bedd;} .adv .a.info b{color:#8fa4ef;}
+  .adv .a button{flex:none;background:var(--s3);border:1px solid var(--s4);color:var(--st2);border-radius:5px;padding:3px 7px;font-size:11px;font-weight:700;}
+  .adv .a button:hover{background:var(--s4);}
+  .batch-std{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:10.5px;color:var(--tx2);}
+  .batch-std input[type=range]{flex:1;min-width:90px;accent-color:var(--pink);}
+  .batch-std b{font-family:var(--mono);color:var(--st2);}
+
+  /* ficha técnica print */
+  #printArea{display:none;}
+  /* Costo: una cifra grande y frases en castellano llano, sin gráficos */
+  .cost-hero{background:var(--s2);border:1px solid var(--s3);border-radius:11px;padding:12px 13px;text-align:center;}
+  .cost-hero .q{font-size:11px;color:var(--tx2);font-weight:600;line-height:1.35;}
+  .cost-hero .big{font-size:34px;font-weight:800;font-family:var(--mono);color:var(--st2);line-height:1.05;margin:3px 0 1px;letter-spacing:-.02em;}
+  .cost-hero .sub{font-size:11px;color:var(--tx3);}
+  .cost-sell{margin-top:8px;background:var(--s2);border:1px solid var(--s3);border-radius:11px;padding:10px 12px;}
+  .cost-sell .ln{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11.5px;color:var(--tx2);padding:3px 0;}
+  .cost-sell .ln b{font-family:var(--mono);font-size:14px;font-weight:800;color:var(--st2);white-space:nowrap;}
+  .cost-sell .ln.key{border-top:1px solid var(--s3);margin-top:5px;padding-top:7px;}
+  .cost-sell .ln.key b{color:#18c964;}
+  .cost-sell .ln.bad b{color:#f08a8a;}
+  .cost-rows{margin-top:8px;display:grid;gap:1px;background:var(--s3);border:1px solid var(--s3);border-radius:9px;overflow:hidden;}
+  .cost-rows div{display:flex;justify-content:space-between;gap:10px;background:var(--s1);padding:6px 10px;font-size:11px;color:var(--tx2);}
+  .cost-rows div b{font-family:var(--mono);color:var(--st3);font-weight:700;}
+  /* Índice de recetas: lista limpia; los números solo al desplegar */
+  .rec-list{display:grid;gap:6px;}
+  .rec-item{background:var(--card);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+  .rec-item.open{border-color:var(--accent,#8fb4ff);}
+  .rec-head{display:flex;align-items:center;gap:10px;padding:10px 13px;cursor:pointer;user-select:none;}
+  .rec-head:hover{background:var(--card2);}
+  .rec-head .rc-cv{font-size:11px;color:var(--muted);transition:transform .18s;flex:none;width:12px;}
+  .rec-item.open .rec-head .rc-cv{transform:rotate(90deg);}
+  .rec-head .rc-nm{font-weight:700;font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .rec-head .rc-fam{font-size:11px;color:var(--muted);flex:none;}
+  .rec-head .rc-vit{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--card2);color:var(--muted);border-radius:20px;padding:2px 8px;flex:none;}
+  .rec-body{padding:11px 13px 13px;border-top:1px solid var(--border);}
+  .rec-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;}
+  .rec-par>div{background:var(--card2);border-radius:7px;padding:6px 8px;text-align:center;}
+  .rec-par span{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+  .rec-par b{font-family:var(--mono);font-size:14px;font-weight:700;}
+  .rec-par small{display:block;font-size:9px;color:var(--muted);font-family:var(--mono);}
+  .rec-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;}
+  @media(max-width:620px){.rec-head .rc-fam{display:none;}}
+  /* Fichas de la Biblioteca: perfil, números y botones de uso */
+  .bib-num{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start;margin:10px 0 4px;}
+  .bib-radar{background:var(--card2);border-radius:9px;padding:6px 4px 2px;}
+  .bib-radar svg{width:100%;height:auto;display:block;}
+  .bib-radar .cap{text-align:center;font-size:9.5px;color:var(--muted);padding:0 4px 4px;line-height:1.3;}
+  .bib-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+  @media(max-width:700px){.bib-num{grid-template-columns:1fr;}}
+  @media print{
+    body{background:var(--st2);}
+    .topbar,.page,.toast{display:none !important;}
+    #printArea{display:block;padding:0;}
+    @page{size:A4 portrait;margin:11mm;}
+    .ficha{max-width:190mm;margin:0 auto;padding:0;font-size:10px;line-height:1.35;}
+    .ficha .fhead{display:flex;align-items:flex-start;gap:14px;}
+    .ficha .fhead .ft{flex:1;min-width:0;}
+    .ficha .fhead .fr{flex:none;width:46mm;text-align:center;}
+    .ficha .fhead .fr svg{width:100%;height:auto;display:block;}
+    .ficha h1{font-size:21px;text-transform:uppercase;text-align:left;letter-spacing:.01em;margin:0 0 3px;line-height:1.05;}
+    .ficha .fmeta{font-size:9.5px;color:#666;margin:0;}
+    .ficha .fnote{font-size:9.5px;color:#444;margin:3px 0 0;}
+    .ficha .mini-leg{font-size:7px;color:#777;line-height:1.35;margin-top:1px;}
+    .ficha .rule{height:3px;background:var(--blue);margin:7px 0 9px;}
+    .ficha h2{font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin:9px 0 4px;color:var(--blue);}
+    .ficha table{width:100%;border-collapse:collapse;font-size:9.5px;}
+    .ficha th,.ficha td{border-bottom:1px solid #ddd;padding:2.2px 5px;text-align:left;}
+    .ficha th{font-size:8.5px;text-transform:uppercase;letter-spacing:.04em;color:#666;}
+    .ficha td.num,.ficha th.num{text-align:right;font-family:var(--mono);}
+    .ficha .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .ficha .box{border:1px solid #ddd;border-radius:5px;padding:6px 9px;page-break-inside:avoid;}
+    .ficha .box h2{margin-top:0;}
+    .ficha .kv{display:grid;grid-template-columns:1fr auto;gap:1px 10px;}
+    .ficha .kv b{font-family:var(--mono);font-weight:600;}
+    .ficha p{margin:3px 0;line-height:1.4;}
+    .ficha ol{margin:0;padding-left:15px;line-height:1.4;}
+    .ficha ol li{margin-bottom:1px;}
+    .ficha .foot{margin-top:9px;font-size:7.5px;color:#777;border-top:1px solid #ddd;padding-top:5px;}
+    .ficha .fhead,.ficha table,.ficha .two{page-break-inside:avoid;}
+    .label,.cartel{page-break-inside:avoid;}
+  }
+  body.print-labels #printArea .ficha{display:none;}
+
+/* --- lectura: cuerpo grande y con contraste alto sobre la tarjeta --- */
+.curso-intro{margin-bottom:16px;}
+.curso-intro h2{font-size:21px;margin:0 0 6px;color:var(--ink);}
+.curso-intro p{font-size:15.5px;line-height:1.7;color:var(--ink);opacity:.92;margin:0;max-width:78ch;}
+.curso{display:flex;flex-direction:column;gap:10px;}
+.modulo{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.modulo.on{border-color:var(--blue);}
+.mod-cab{width:100%;display:flex;align-items:center;gap:14px;padding:15px 16px;background:none;border:0;cursor:pointer;text-align:left;color:var(--ink);}
+.mod-cab:hover{background:var(--card2);}
+.mod-num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blue-soft);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;}
+.mod-txt{flex:1;display:flex;flex-direction:column;gap:3px;}
+.mod-txt b{font-size:17px;color:var(--ink);}
+.mod-txt em{font-style:normal;font-size:14px;color:var(--muted);}
+.mod-n{font-size:12.5px;color:var(--muted);white-space:nowrap;}
+.mod-cuerpo{padding:4px 14px 16px;display:flex;flex-direction:column;gap:9px;}
+.ficha-c.lectura > summary b{font-size:16.5px;line-height:1.35;}
+.ficha-c.lectura > summary span{font-size:12.5px;}
+.ficha-c.lectura .cuerpo{font-size:16px;line-height:1.75;color:var(--ink);max-width:78ch;}
+.ficha-c.lectura .cuerpo p{margin:0 0 12px;}
+.ficha-c.lectura .cuerpo p.b{font-weight:600;}
+.ficha-c.lectura .cita{font-size:12.5px;opacity:1;color:var(--muted);}
+/* la vista de búsqueda también sube de tamaño y contraste */
+.ficha-c .cuerpo{font-size:15px;line-height:1.7;color:var(--ink);}
+.ficha-c > summary b{font-size:15.5px;}
+.ficha-c .cita{font-size:12px;color:var(--muted);opacity:1;}
+@media(max-width:620px){
+  .mod-txt b{font-size:16px;} .ficha-c.lectura .cuerpo{font-size:16.5px;}
+}
+
+.seccion{margin:4px 0 2px;}
+.sec-tit{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--blue);margin:14px 0 8px;display:flex;align-items:center;gap:8px;}
+.sec-tit span{font-weight:600;font-size:11.5px;color:var(--muted);text-transform:none;letter-spacing:0;}
+.sec-fichas{display:flex;flex-direction:column;gap:8px;}
+
+
+.form-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:7px;}
+.form-item{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 13px;background:var(--card);border:1px solid var(--border);border-radius:9px;
+  text-decoration:none;color:var(--ink);font-size:15px;line-height:1.4;}
+.form-item:hover{border-color:var(--blue);background:var(--card2);}
+.form-n{flex:1;}
+.form-p{font-size:12.5px;color:var(--muted);white-space:nowrap;}
+
+  /* =====================================================================
+     LA TERCERA COLUMNA — LA LETRA, MAS CHICA Y MAS ORDENADA
+     ---------------------------------------------------------------------
+     La columna de componer tiene nueve casillas y cada una trae su
+     titulo, su cifra, su perilla y su lista de ingredientes. Con los
+     titulos a 11 px y las cifras a 11,5 todo pesaba parecido: la columna
+     se llenaba de letra gorda y no se distinguia lo que manda de lo que
+     acompana, y encima se gastaba alto de pantalla en texto que no lo
+     necesita.
+     Toda la escala baja medio punto o uno. Este bloque va al final y
+     lleva el prefijo .col-b a proposito: arriba hay media docena de
+     sitios que tocan estos mismos tamanos, uno por cada vez que se
+     reordeno la mesa, y asi no hay que ir persiguiendolos de uno en uno.
+       1  titulo del panel         11
+       2  titulo de la casilla     10      Liquido, Grasa, Sabor...
+       3  cifra de la casilla      10,5    lo que esa casilla pone hoy
+       4  nombre del ingrediente    9,5    en gris: es una etiqueta
+       5  cifras del ingrediente   10      los gramos; el % en gris a 9,5
+       6  unidades, pies y notas    8
+     ===================================================================== */
+  .col-b .pnl>h3{font-size:11px;letter-spacing:.04em;padding:9px 13px;}
+  .col-b .pnl>h3 em{font-size:8.5px;}
+  .col-b .pnl>h3 .chev{font-size:10px;}
+  .col-b>.b-top .pnl>h3{font-size:10px;padding:5px 14px;}
+  .col-b>.b-top .pnl>h3 em{font-size:8.5px;}
+  /* El cartel del lote y los gramos libres, en la escala de la columna. */
+  .col-b .esc-mini>button{font-size:10.5px;padding:4px 8px;}
+  .col-b .es-hd{font-size:9.5px;}
+  .col-b .es-hd b{font-size:15px;}
+  .col-b .es-pie{font-size:9px;}
+  /* La mesa. */
+  .col-b .cat-hd .cat-t,.col-b .cat .sl .nm .nmt{font-size:10px;}
+  .col-b .cat-hd u,.col-b .cat .sl input.num{font-size:10.5px;}
+  .col-b .cat .sl input.num{width:48px;}
+  .col-b .cat .subk .sk-hd{font-size:9.5px;}
+  .col-b .cat .subk .sk-hd .sk-nm{font-size:9.5px;}
+  .col-b .cat .subk .sk-hd b{font-size:9.5px;min-width:34px;}
+  .col-b .cat .subk .sk-hd .sk-g{width:54px;}
+  .col-b .cat .subk .sk-hd .sk-g input.num{font-size:10px;}
+  .col-b .cat .sl .st{font-size:8.5px;}
+  .col-b .cat-hd i,.col-b .cat .sl .nm .um,
+  .col-b .cat .subk .sk-hd b em,.col-b .cat .subk .sk-hd .ug,
+  .col-b .cat .subk .sk-tk .ug{font-size:8px;}
+  .col-b .cat .sk-cap,.col-b .cat.info>.sk-cap,.col-b .cat .subk-wrap .sk-cap{font-size:8.5px;}
+  .col-b .cat .lf-top{font-size:8.5px;}
+  .col-b .cat .subk.eco{font-size:8.5px;}
+  .col-b .cat .subk.eco b{font-size:9px;}
+  .col-b .cat .sl .nm .lk,.col-b .cat .sl .nm .pr{font-size:8.5px;}
+  .col-b .cat .sk-cambio{font-size:9.5px;}
+  .col-b .cat .subk .sw-sel{font-size:9.5px;}
+  /* El pie: el lote, la hoja de pesada y los cambios. */
+  .col-b .lote-min{font-size:9.5px;}
+  .col-b .lote-min b{font-size:11px;}
+  .col-b .chg span{font-size:9px;}
+  .col-b .ring .rg-leg{font-size:9px;}
+  .col-b .ring .rg-hd{font-size:8.5px;}
+
+  /* =====================================================================
+     LA PERILLA DE UNA FAMILIA, TAN FACIL DE AGARRAR COMO LA DE UN
+     INGREDIENTE
+     ---------------------------------------------------------------------
+     Era un hilo de 2 px dentro de una franja de 11 px, y en esa franja
+     vivian a la vez la zona verde de la familia, las marcas del limite
+     duro y la aguja de lo que la receta da. El tirador, blanco y de 11
+     px, quedaba perdido entre ellas: habia que apuntarle.
+     Ahora la franja tiene 20 px -se agarra sin mirar, igual que la de un
+     ingrediente-, la pista 4 px y el tirador 17 px con un anillo oscuro
+     que lo despega del resto. Cada cosa en su renglon dentro de la
+     barra: arriba las marcas del limite, en medio la pista con la zona
+     de la familia, abajo lo que propone el preset.
+     ===================================================================== */
+  .col-b .cat .sl .tk{height:20px;}
+  .col-b .cat .sl .tk .ln,.col-b .cat .sl .tk .zn{top:8px;height:4px;border-radius:2px;}
+  .col-b .cat .sl .tk .ach{top:2px;height:16px;width:3px;}
+  .col-b .cat .sl .tk .lmk{top:0;height:7px;}
+  .col-b .cat .sl .tk input[type=range]{height:20px;touch-action:none;}
+  .col-b .cat .sl .tk input[type=range]::-webkit-slider-runnable-track{height:20px;}
+  .col-b .cat .sl .tk input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:1.5px;
+    box-sizing:border-box;border:2px solid var(--s1);box-shadow:0 1px 4px rgba(0,0,0,.65);}
+  .col-b .cat .sl .tk input[type=range]::-moz-range-track{height:20px;}
+  .col-b .cat .sl .tk input[type=range]::-moz-range-thumb{width:17px;height:17px;
+    box-sizing:border-box;border:2px solid var(--s1);box-shadow:0 1px 4px rgba(0,0,0,.65);}
+
+  /* =====================================================================
+     LO QUE PROPONE EL PRESET, EN ROSA SOBRE LA MISMA BARRA
+     ---------------------------------------------------------------------
+     En la barra de una perilla hay cuatro cosas distintas y hasta ahora
+     una de ellas no se veia: de donde sale el numero. Si cargas una
+     plantilla o un criterio de autor, la receta arranca con unas cifras
+     que no son tuyas, y al mover la perilla no habia forma de saber
+     cuanto te estabas yendo de ellas.
+     Verde es lo que la familia permite, violeta su limite duro, azul lo
+     que la receta da, blanco lo que pides — y rosa, en su propio renglon
+     pegado al borde de abajo, lo que el preset propone: una banda con sus
+     dos topes cuando el autor publica una horquilla, y una marca sola
+     cuando es una plantilla, que trae una cifra y no un rango.
+     ===================================================================== */
+  .tk .pre{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;}
+  .tk .pzn{position:absolute;bottom:0;height:3px;border-radius:2px;background:var(--pink);
+    opacity:.7;pointer-events:none;z-index:1;}
+  .tk .pzn s{position:absolute;top:-2px;width:2px;height:7px;background:var(--pink);
+    border-radius:1px;text-decoration:none;}
+  .tk .pzn s.a{left:0;} .tk .pzn s.b{right:0;}
+  .tk .pmk{position:absolute;bottom:0;width:3px;height:8px;margin-left:-1.5px;border-radius:1px;
+    background:var(--pink);pointer-events:none;z-index:3;text-decoration:none;
+    box-shadow:0 0 0 1px rgba(0,0,0,.45);}
+  /* El boton de la proporcion, al lado del candado y con sus modales:
+     apagado hasta que el raton entra en la perilla, rosa cuando esta
+     echado, porque lo que guarda es lo mismo que marca el rosa. */
+  .cat .sl .nm .pr{flex:none;font-size:9px;color:var(--tx3);background:var(--s3);
+    border:1px solid var(--s4);border-radius:4px;padding:1px 4px;line-height:1.4;cursor:pointer;
+    opacity:.3;transition:opacity .12s;}
+  .cat .sl:hover .nm .pr,.cat .sl .nm .pr.on,.cat .sl .nm .pr:focus{opacity:1;}
+  .cat .sl .nm .pr.on{background:var(--pink);border-color:var(--pink);color:var(--onblue);}
+
+  /* =====================================================================
+     LA MESA, EN COLUMNAS QUE CUADRAN
+     ---------------------------------------------------------------------
+     Las cifras de la mesa caian cada una donde le tocaba. La de una
+     perilla iba en una casilla de 48 px pegada al borde; la de un
+     ingrediente en otra de 54; la de una casilla sin perilla era texto
+     suelto sin casilla ninguna. Tres anchos distintos para tres cifras
+     que se leen EN COLUMNA, una debajo de otra, asi que la columna
+     zigzagueaba y los botones de cada renglon tampoco se alineaban.
+     Ahora los tres renglones usan la MISMA rejilla de tres columnas:
+
+       nombre ............................  [mandos]  [ cifra ] unidad
+       Grasa              % del mix  🔒 ∝    −    +    [  6,0 ] %
+       Nata 35%                              3,3 %    [   95 ] g
+       Liquido            % del mix                   [ 64,5 ] %
+
+     La casilla de la cifra mide lo mismo en los tres y acaba en el mismo
+     sitio, asi que las unidades y los digitos caen alineados de arriba
+     abajo en toda la columna.
+     ===================================================================== */
+  .col-b .cat .sl .hd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    gap:0 8px;align-items:center;margin-bottom:1px;}
+  .col-b .cat .sl .nm{display:flex;align-items:center;gap:4px;min-width:0;}
+  /* La unidad empuja el candado y la proporcion al borde derecho de su
+     columna: asi los dos botones estan SIEMPRE en el mismo sitio, en las
+     cuatro perillas, y no bailando detras de un nombre mas corto. */
+  /* LA PASTILLA DE LA UNIDAD SE VA DE LA CABECERA. Ahora la unidad va
+     pegada a CADA cifra -% en las casillas, g en los ingredientes-, que
+     es donde hace falta para leerla; en la cabecera eran nueve pastillas
+     diciendo lo mismo, y en una columna de 200 px le robaban el sitio al
+     nombre y empujaban al candado fuera de su columna. */
+  .col-b .cat .sl .nm .um,.col-b .cat-hd i{display:none;}
+  /* El nombre se queda con todo el ancho que sobre, asi que el candado y
+     la proporcion caen SIEMPRE en el mismo sitio, pegados al borde de su
+     columna, en las cuatro perillas. */
+  .col-b .cat .sl .nm .nmt{flex:1 1 auto;}
+  /* El candado y la cadena, del mismo tamano exacto: son dos mandos del
+     mismo rango y si uno mide mas que el otro la columna baila. */
+  .col-b .cat .sl .nm .lk,.col-b .cat .sl .nm .pr{width:18px;height:16px;padding:0;
+    font-size:9px;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
+  /* La casilla de la cifra, la misma en los tres renglones. */
+  .col-b .cat .sl .sl-g,.col-b .cat .subk .sk-hd .sk-g,.col-b .cat-hd .cat-val{
+    width:56px;flex:none;display:flex;align-items:center;justify-content:flex-end;
+    gap:2px;text-decoration:none;}
+  .col-b .cat .sl .sl-g input.num{width:100%;min-width:0;text-align:right;
+    font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--st1);
+    background:var(--s2);border:1px solid var(--s4);border-radius:4px;padding:1px 4px;line-height:1.3;}
+  .col-b .cat .sl .sl-g input.num:hover{border-color:var(--st4);}
+  .col-b .cat .sl .sl-g input.num:focus{outline:none;border-color:var(--blue);
+    box-shadow:0 0 0 2px rgba(143,168,255,.22);}
+  .col-b .cat .sl .sl-g .ug,.col-b .cat-hd .cat-val .ug{font-size:8.5px;color:var(--st4);
+    font-style:normal;flex:none;width:7px;text-align:left;}
+  .col-b .cat-hd .cat-val b{font-family:var(--mono);font-size:10.5px;font-weight:800;
+    color:var(--st1);text-align:right;flex:1 1 auto;}
+  /* Los dos botones de paso, en la columna donde el ingrediente pone su %. */
+  .col-b .cat .sl .stp{display:flex;gap:2px;flex:none;}
+  .col-b .cat .sl .stp button{width:17px;height:16px;line-height:1;padding:0;
+    font-size:12px;font-weight:800;font-family:var(--mono);
+    background:var(--s2);border:1px solid var(--s4);color:var(--st3);border-radius:4px;
+    cursor:pointer;opacity:.75;transition:opacity .12s,color .12s;}
+  .col-b .cat .sl:hover .stp button,.col-b .cat .sl .stp button:focus{opacity:1;}
+  .col-b .cat .sl .stp button:hover{color:var(--st1);border-color:var(--st4);background:var(--s3);}
+
+  /* =====================================================================
+     EL TIRADOR, QUE SE VEA QUE ES UN TIRADOR
+     ---------------------------------------------------------------------
+     Era un circulito blanco de 17 px en una barra donde ya habia una
+     aguja azul, dos marcas violetas y una banda rosa: una mancha mas
+     entre cinco, y encima tapaba justo lo que estaba debajo. Como la
+     aguja azul -lo que la receta da- cae casi siempre en el mismo sitio
+     que el tirador -lo que pides-, el tirador la escondia y parecia que
+     la perilla no hacia nada.
+     Ahora el tirador es un MARCO HUECO: un rectangulo vertical, mas alto
+     que todo lo demas de la barra, con el centro transparente. Se ve que
+     se agarra, no se confunde con ninguna marca, y deja ver a traves de
+     el la aguja de lo que la receta da: cuando las dos coinciden, la
+     aguja azul aparece dentro del marco. Eso es exactamente lo que hay
+     que entender de esta perilla.
+     ===================================================================== */
+  .col-b .cat .sl .tk{cursor:ew-resize;}
+  .col-b .cat .sl .tk input[type=range]::-webkit-slider-thumb{
+    width:13px;height:20px;border-radius:4px;background:transparent;
+    border:2px solid var(--st1);box-sizing:border-box;margin-top:0;
+    box-shadow:0 1px 3px rgba(0,0,0,.75),inset 0 0 0 1px rgba(0,0,0,.5);}
+  .col-b .cat .sl .tk input[type=range]::-moz-range-thumb{
+    width:13px;height:20px;border-radius:4px;background:transparent;
+    border:2px solid var(--st1);box-sizing:border-box;
+    box-shadow:0 1px 3px rgba(0,0,0,.75),inset 0 0 0 1px rgba(0,0,0,.5);}
+  .col-b .cat .sl.off .tk input[type=range]::-webkit-slider-thumb{border-color:var(--st4);}
+  .col-b .cat .sl.off .tk input[type=range]::-moz-range-thumb{border-color:var(--st4);}
+  .col-b .cat .sl.out .tk input[type=range]::-webkit-slider-thumb{border-color:#ef7a6a;}
+  .col-b .cat .sl.out .tk input[type=range]::-moz-range-thumb{border-color:#ef7a6a;}
+  /* La aguja de lo que la receta DA, mas visible: es la mitad de la
+     conversacion y era un hilo de 3 px detras del tirador. */
+  .col-b .cat .sl .tk .ach{width:3px;box-shadow:0 0 0 1px rgba(0,0,0,.55);opacity:1;}
+
+  /* =====================================================================
+     LA LEYENDA DE LA MESA — UNA VEZ, NO EN CADA PERILLA
+     ---------------------------------------------------------------------
+     En la barra de una perilla hay cinco cosas y ninguna llevaba nombre:
+     estaban todas en el tooltip, o sea, en ningun sitio hasta que se te
+     ocurriera dejar el raton quieto encima. Un renglon arriba de la mesa
+     las nombra para las nueve casillas y dice, con todas las letras, que
+     se hace con una perilla. Son dos lineas de 8,5 px para todo el panel.
+     ===================================================================== */
+  .mesa-ley{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;
+    font-size:8.5px;line-height:1.5;color:var(--tx3);margin:0 0 9px;
+    padding:6px 8px;background:var(--s1);border:1px solid var(--s3);border-radius:8px;}
+  .mesa-ley span{display:flex;align-items:center;gap:4px;white-space:nowrap;}
+  .mesa-ley i{width:11px;height:3px;border-radius:2px;flex:none;}
+  .mesa-ley .ly-zn{background:#2d6b48;}
+  .mesa-ley .ly-ach{background:#8fb4ff;width:3px;height:9px;}
+  .mesa-ley .ly-pre{background:var(--pink);}
+  .mesa-ley .ly-lmk{background:#cbb6ff;width:3px;height:9px;}
+  .mesa-ley b{flex:1 1 100%;font-weight:600;color:var(--st3);white-space:normal;}
+  .mesa-ley b.ly-bt{font-weight:500;color:var(--tx3);}
+
+  /* =====================================================================
+     LOS AROS DE COMPOSICION, EN DOS COLUMNAS Y CONECTADOS CON LA MESA
+     ---------------------------------------------------------------------
+     Eran cinco renglones en fila bajo un aro de 68 px: para que cupieran
+     a lo alto la letra se habia quedado en 9,5 px, que es tamano de pie
+     de pagina para lo que es la lectura principal del panel.
+     En DOS COLUMNAS caben tres y dos, sobra alto, y la letra sube a 11 —
+     el mismo cuerpo que el titulo de una casilla de la mesa, que es con
+     lo que se compara. Las cifras van en columna propia, alineadas a la
+     derecha, para poder leerlas de arriba abajo sin perseguirlas.
+     Y cada renglon es un BOTON que lleva a su casilla en la lista de
+     abajo: el aro y la mesa dejan de ser dos dibujos sueltos que hablan
+     de lo mismo.
+     ===================================================================== */
+  .col-b .rings{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px 18px;}
+  .col-b .ring{gap:11px;align-items:center;}
+  .col-b .ring .donut{width:64px;height:64px;}
+  .col-b .ring .rg-txt{flex:1 1 auto;min-width:0;}
+  .col-b .ring .rg-hd{font-size:9px;margin-bottom:4px;}
+  .col-b .ring .rg-leg{display:grid;grid-template-columns:1fr;gap:1px 12px;font-size:11px;}
+  .col-b .ring .rg-leg.dos{grid-template-columns:1fr 1fr;}
+  /* Cada renglon: color, nombre y cifra. Es un boton, pero no lo parece
+     hasta que lo tocas: aqui lo que manda es leer la cifra. */
+  /* Cuatro columnas: color, nombre, RANGO de la familia y cifra. */
+  .col-b .ring .rg-it{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;
+    align-items:center;gap:5px;width:100%;min-width:0;padding:1px 3px;margin:0 -3px;
+    background:none;border:none;border-radius:4px;font:inherit;color:var(--tx2);
+    text-align:left;line-height:1.4;cursor:pointer;}
+  .col-b .ring .rg-it i{width:8px;height:8px;border-radius:50%;flex:none;}
+  .col-b .ring .rg-it span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .col-b .ring .rg-it b{font-family:var(--mono);font-size:11px;font-weight:700;
+    color:var(--st2);margin-left:0;padding-left:0;white-space:nowrap;}
+  .col-b .ring .rg-it:hover{background:var(--s3);color:var(--st1);}
+  .col-b .ring .rg-it:hover b{color:var(--st1);}
+  .col-b .ring .rg-it:focus-visible{outline:2px solid var(--blue);outline-offset:1px;}
+  /* A donde te ha llevado el aro: la casilla se enciende un momento.
+     Sin esto la mesa baja sola y no sabes por que ni a que. */
+  .col-b .cat.resalta,.col-b .subk.resalta{box-shadow:0 0 0 2px var(--blue),0 0 0 6px rgba(143,168,255,.18);
+    border-radius:7px;animation:resalta 1.6s ease-out;}
+  @keyframes resalta{0%{background:rgba(143,168,255,.22);}100%{background:transparent;}}
+  @media (prefers-reduced-motion:reduce){
+    .col-b .cat.resalta,.col-b .subk.resalta{animation:none;}
+  }
+  /* =====================================================================
+     EL ＋ DE CADA CASILLA, DE UN SOLO GESTO
+     ---------------------------------------------------------------------
+     Eran dos gestos y tres elementos para una sola cosa: pulsabas un ＋,
+     aparecia un desplegable debajo, y ese desplegable habia que abrirlo
+     para elegir. Ahora el ＋ ES el desplegable. Un clic abre la lista de
+     lo que cabe en esta casilla, eliges, y el ingrediente entra.
+     Apagado hasta que el raton entra en la casilla, como estaba el ＋:
+     se usa de vez en cuando y no tiene por que estar gritando en las
+     nueve casillas a la vez.
+     ===================================================================== */
+  /* ANCHO FIJO Y PEQUENO. Un <select> se estira solo hasta su opcion mas
+     larga: ocho desplegables de 150 a 200 px bajando por la columna eran
+     ocho barras gritando, justo lo contrario de lo que se buscaba. Con 74
+     px se lee "＋ añadir" y nada mas; la lista que se abre al pulsarlo
+     la dibuja el navegador tan ancha como haga falta. */
+  .col-b .cat .add-sel{display:block;width:74px;max-width:100%;margin:5px 0 1px auto;
+    font-size:9.5px;line-height:1.3;padding:2px 4px;border-radius:5px;
+    background:var(--s2);border:1px dashed var(--s4);color:var(--st3);
+    cursor:pointer;opacity:.4;transition:opacity .12s,border-color .12s,color .12s;}
+  .col-b .cat:hover .add-sel,.col-b .cat .add-sel:focus{opacity:1;}
+  .col-b .cat .add-sel:hover{border-color:var(--pink);color:var(--st1);}
+  .col-b .cat .add-sel:focus{outline:none;border-style:solid;border-color:var(--blue);}
+  .col-b .cat .add-sel option{background:var(--s2);color:var(--st2);}
+  /* =====================================================================
+     EL CHINCHE Y LA ×, DENTRO DE LA FILA
+     ---------------------------------------------------------------------
+     Vivian fuera del flujo, pegados al borde derecho y transparentes
+     hasta que el raton entraba en la fila. El problema no era que se
+     escondieran: era que al aparecer salian ENCIMA de la casilla de los
+     gramos y tapaban justo la cifra que ibas a leer, que es lo ultimo
+     que tiene que pasar cuando estas pesando.
+     Ahora tienen su sitio en el renglon de la barra, que es donde sobra
+     ancho, y no se mueven de ahi. Lo que cambia no es si estan o no
+     estan, sino cuanto se ven: apagados mientras no hacen falta, enteros
+     cuando el raton entra en la fila o cuando el chinche esta echado.
+     ===================================================================== */
+  /* EL NOMBRE SE RECORTA, NO SE MONTA. Iba con justify-self:start, que
+     en una rejilla hace que el elemento mida lo que mide su texto: el
+     recorte con puntos suspensivos no llegaba a actuar y "Glucosa
+     atomizada DE 38" se metia encima de su propia cifra. Estirado a la
+     columna, el recorte funciona. */
+  .col-b .cat .subk .sk-hd>.sk-nm{justify-self:stretch;}
+  .col-b .cat .subk .sk-tk{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:0 7px;align-items:center;height:auto;min-height:13px;margin-top:2px;}
+  .col-b .cat .subk .sk-acts{position:static;display:flex;gap:3px;align-items:center;
+    flex:none;background:none;padding:0;opacity:1;pointer-events:auto;}
+  .col-b .cat .subk .sk-acts .pin2,.col-b .cat .subk .sk-acts .mn{
+    width:16px;height:14px;font-size:9px;line-height:1;padding:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--s2);border:1px solid var(--s3);border-radius:4px;cursor:pointer;
+    opacity:.2;transition:opacity .12s,color .12s,border-color .12s;}
+  .col-b .cat .subk .sk-acts .mn{font-size:12px;color:var(--st3);}
+  .col-b .cat .subk:hover .sk-acts .pin2,.col-b .cat .subk:hover .sk-acts .mn,
+  .col-b .cat .subk:focus-within .sk-acts .pin2,.col-b .cat .subk:focus-within .sk-acts .mn,
+  .col-b .cat .subk .sk-acts .pin2.on{opacity:1;}
+  .col-b .cat .subk .sk-acts .pin2.on{background:rgba(224,169,60,.16);border-color:rgba(224,169,60,.5);}
+  .col-b .cat .subk .sk-acts .mn:hover{color:#ff6a58;border-color:#7a3a33;background:rgba(239,77,61,.12);}
+  .col-b .cat .subk .sk-acts .pin2:hover{border-color:var(--st4);}
+  /* La barra de cuota se distingue de la de gramos: su tirador es del
+     color del aro -lo que estas repartiendo es una porcion- y la pista
+     lleva una sombra suave que dice "esto va de 0 a 100". */
+  .col-b .cat .subk .sk-tk input[type=range][data-share]::-webkit-slider-runnable-track{
+    background:linear-gradient(90deg,var(--s4),var(--s3));height:3px;border-radius:2px;}
+  .col-b .cat .subk .sk-tk input[type=range][data-share]::-moz-range-track{
+    background:linear-gradient(90deg,var(--s4),var(--s3));height:3px;border-radius:2px;}
+  .col-b .cat .subk .sk-tk input[type=range][data-share]::-webkit-slider-thumb{margin-top:-4px;}
+  /* =====================================================================
+     EL ARO DE LOS AZUCARES, AGARRABLE
+     ---------------------------------------------------------------------
+     La raya que separa dos azucares se agarra y se gira. El aro de los
+     azucares es mas gordo que el de composicion a proposito: uno se toca
+     y el otro se lee.
+     ===================================================================== */
+  .donut[data-aro]{cursor:grab;touch-action:none;}
+  .donut[data-aro]:hover circle{filter:brightness(1.12);}
+  .donut[data-aro].agarrado{cursor:grabbing;}
+  .donut[data-aro].agarrado circle{transition:none;}
+  .col-b .ring .donut[data-aro]{width:76px;height:76px;}
+  .col-b .ring .rg-hd em{font-style:normal;font-weight:600;font-size:8px;color:var(--tx3);
+    margin-left:6px;letter-spacing:0;text-transform:none;}
+  .mesa-ley b.ly-bt u{text-decoration:none;color:var(--st2);font-weight:700;}
+
+  /* =====================================================================
+     TODOS LOS TITULOS, DEL MISMO TAMAÑO
+     ---------------------------------------------------------------------
+     Estaban a 9, 10, 10,5, 11, 12,5 y 13 px segun la columna en la que
+     hubieran caido, de tanto ajuste local. Con seis tamaños distintos no
+     hay jerarquia: solo ruido, y el ojo no sabe cuales son hermanos.
+     Todos al tamaño de "Criticos", que era el unico elegido a proposito.
+     Va al final del estilo y con la especificidad de cada regla a la que
+     sustituye, para ganarlas sin tener que ir borrandolas una a una.
+     ===================================================================== */
+  .col-a>.pnl>h3, .col-v .pnl>h3, .col-b .pnl>h3, .col-b>.b-top .pnl>h3,
+  .col-c .pnl>h3, .col-c>.pnl>h3, .col-v .tri-title, .std .tri-title{
+    font-size:13px; font-weight:800; letter-spacing:.02em;
+    color:var(--st1); text-transform:uppercase; padding:9px 12px;}
+  .col-v .tri-title, .std .tri-title{padding:0 2px; margin:0 0 8px;}
+  .col-a>.pnl>h3 em, .col-v .pnl>h3 em, .col-b .pnl>h3 em,
+  .col-b>.b-top .pnl>h3 em, .col-c .pnl>h3 em, .col-c>.pnl>h3 em,
+  .col-v .tri-title em, .std .tri-title em{
+    font-size:9px; font-weight:700; letter-spacing:.04em;
+    text-transform:none; color:var(--st4);}
+  .col-a>.pnl>h3 .chev, .col-v .pnl>h3 .chev, .col-b .pnl>h3 .chev,
+  .col-b>.b-top .pnl>h3 .chev, .col-c .pnl>h3 .chev{font-size:11px;}
+  /* El titulo manda y el rotulo de al lado cede: si no caben los dos, el
+     que se recorta es el rotulo, no el nombre del panel. */
+  .col-a>.pnl>h3>.pt, .col-b .pnl>h3>span:first-child{flex:0 0 auto;white-space:nowrap;}

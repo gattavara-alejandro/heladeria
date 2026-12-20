@@ -1,0 +1,16 @@
+#app .vt-add{display:flex;gap:8px;align-items:center;margin:0 0 14px;}
+#app .vt-add select{height:34px;min-width:260px;max-width:380px;border-radius:8px;font-weight:700;}
+#app .op-tub{position:relative;}
+#app .op-tub .vt-x{position:absolute;top:6px;right:6px;width:24px;height:24px;padding:0;border-radius:7px;line-height:22px;text-align:center;font-size:13px;opacity:.75;}
+#app .op-tub .vt-x:hover{opacity:1;}
+#app .op-tub .tx b{padding-right:24px;}
+/* Impresión: papel blanco y tinta negra en cualquier tema; los puntos del cartel salen aunque la impresora no imprima fondos; el aviso no se imprime. */
+@media print{
+  body{background:#fff!important;}
+  #toast,.toast{display:none!important;}
+  #printArea,#printArea *{background:#fff!important;color:#000!important;box-shadow:none!important;}
+  #printArea .cartel,#printArea .label,#printArea .card{border-color:#999!important;}
+  #printArea th,#printArea td{border-color:#ccc!important;}
+  #printArea .dot{background:none!important;width:auto!important;height:auto!important;border-radius:0!important;}
+  #printArea .dot::before{content:"●";font-size:14px;line-height:1;color:#000;}
+}

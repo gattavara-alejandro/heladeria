@@ -1,0 +1,5 @@
+/* Ajustes: titulo en negro y recuadro con borde rojo (11 dic) */
+#app .cmp-campos details.aj-comp{border:2px solid #e5311d!important;border-radius:7px;padding:3px 8px!important;margin-top:6px!important;}
+#app .cmp-campos details.aj-comp>summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:20px;}
+#app .cmp-campos details.aj-comp #ajResumen{display:inline;margin:0 0 0 6px;font-size:11.5px;}
+#app .cmp-campos .aj-tit,html body:not(.light) #app .cmp-campos .aj-tit{color:#202027!important;}

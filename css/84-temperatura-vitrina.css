@@ -1,0 +1,10 @@
+#app .vt-add{flex-wrap:wrap;}
+#app .vt-temps{display:inline-flex;gap:10px;align-items:center;margin-left:auto;}
+#app .vt-temps label{display:inline-flex;gap:7px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#b6b6c0);}
+#app .vt-temps input{width:72px!important;max-width:72px!important;height:34px!important;box-sizing:border-box;border-radius:8px;text-align:center;font-weight:800!important;font-size:18px!important;padding:0 2px 0 6px!important;font-variant-numeric:tabular-nums;color:#fff!important;}
+body.light #app .vt-temps input{color:#111!important;}
+#app .vt-temps .btn{height:34px;border-radius:8px;}
+#app #vtAuto{width:150px;padding-left:0!important;padding-right:0!important;text-align:center;justify-content:center;}
+#app .vt-temps .btn[disabled]{opacity:.85;cursor:default;}
+#app .rx-fix[disabled]{opacity:.85;cursor:default;}
+#app .rx-fix{width:92px;padding-left:0!important;padding-right:0!important;text-align:center;justify-content:center;}

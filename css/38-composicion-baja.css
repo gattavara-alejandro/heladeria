@@ -1,0 +1,13 @@
+/* Composición baja (11 dic): los dos aros en una sola fila, aros de 36 px, tabla densa */
+#app .std .body:has(>.cmp-set)>.rings{display:flex!important;flex-wrap:wrap;align-items:flex-start;column-gap:10px!important;row-gap:6px!important;grid-template-columns:none!important;}
+#app .std .body:has(>.cmp-set)>.rings .ring{width:auto!important;flex:0 0 auto!important;gap:6px!important;align-items:center;}
+#app .std .body:has(>.cmp-set)>.rings svg.donut{width:34px!important;height:34px!important;flex:0 0 34px!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-txt{flex:0 0 auto!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-hd{line-height:16px!important;margin:0 0 1px!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg.dos{column-gap:14px!important;width:324px!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg.dos .rg-it{width:155px!important;flex:0 0 155px!important;grid-template-columns:7px 62px 34px 40px!important;column-gap:4px!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg:not(.dos){min-width:0!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg:not(.dos) .rg-it{grid-template-columns:7px 148px 36px!important;column-gap:5px!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg:not(.dos) .rg-it>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg.dos .rg-it>u{font-size:12px!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-it>b{font-size:12px!important;}

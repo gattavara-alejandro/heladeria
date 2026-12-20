@@ -1,0 +1,12 @@
+/* Ajustes como fila igual a Familia/Plantilla; al pulsar abre un panel flotante (11 dic) */
+#app .cmp-campos .aj-btn{display:block;width:100%;height:34px;padding:6px 26px 6px 8px;border:2px solid #e5311d;border-radius:6px;background:rgb(255,253,246);color:rgb(35,35,42);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;}
+#app .cmp-campos .aj-btn::after{content:'▾';position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12px;}
+#app .cmp-campos .aj-btn #ajResumen{display:inline!important;margin:0!important;font-size:13px!important;font-weight:600!important;color:inherit!important;}
+#app .aj-pop{display:none;position:fixed;z-index:9000;background:rgb(240,240,243);border:2px solid #e5311d;border-radius:8px;padding:8px 10px;box-shadow:0 10px 28px rgba(0,0,0,.35);}
+html body.light #app .aj-pop{background:#fff;}
+#app .aj-pop.abierto{display:block;}
+#app .aj-pop .crits,#app .aj-pop .ctp-body{display:block!important;}
+#app .aj-pop .crits label{display:grid!important;grid-template-columns:82px minmax(0,1fr);gap:8px;align-items:center;margin:0 0 6px!important;}
+#app .aj-pop .cs-cri:last-child label{margin-bottom:0!important;}
+#app .aj-pop .crits label>span{font-size:11px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.44px;color:rgb(74,74,82)!important;}
+#app .aj-pop .crits label>select{height:34px;width:100%;}

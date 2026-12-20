@@ -1,0 +1,3 @@
+/* Ajustes siempre a la vista, filas como Familia/Plantilla, en recuadro rojo (11 dic) */
+#app .cmp-campos .aj-comp.aj-fijo{border:2px solid #e5311d!important;border-radius:7px;padding:6px 8px 8px!important;margin-top:8px!important;}
+#app .cmp-campos .aj-fijo>.aj-tit{margin:0 0 6px!important;padding:0!important;border:0!important;color:#202027!important;}

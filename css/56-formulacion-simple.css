@@ -1,0 +1,14 @@
+.rx-tab td .vit{display:inline-block;width:22px;height:22px;border-radius:6px;border:1px solid var(--border,#5a5a65);background:transparent;color:var(--muted,#b6b6c0);cursor:pointer;font-weight:800;line-height:20px;text-align:center;padding:0;}
+.rx-tab td .vit.on{background:var(--btn,#3e5fd6);border-color:var(--btn,#3e5fd6);color:#fff;}
+.rx-tab th.s{cursor:pointer;} .rx-tab th.s.on{color:var(--ink,#eee);}
+.rx-tab td.nm{cursor:pointer;}
+.rx-tab td.nm:hover{text-decoration:underline;}
+.rx-tab select{height:24px;border:1px solid var(--border,#5a5a65);border-radius:6px;background:transparent;color:var(--ink,#eee);font:inherit;font-size:12px;}
+.rx-tab td.acc{white-space:nowrap;}
+.rx-tab select{max-width:118px;}
+.rx-tab td:first-child{max-width:230px;}
+.bx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}
+.bx-chips button{border:1px solid var(--border,#5a5a65);background:var(--card,#45454d);color:var(--ink,#eee);border-radius:9px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.bx-chips button b{color:var(--red,#ff4a36);margin-left:6px;}
+.bx-chips .t{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#b6b6c0);align-self:center;margin-right:4px;}
+.rx-tab td.acc .btn{margin-left:4px;}

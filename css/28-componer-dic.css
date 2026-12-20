@@ -1,0 +1,20 @@
+/* COMPONER: mismo papel que Criticos (crema de dia, gris claro de
+   noche), primero de la tercera columna y no se arrastra. */
+html body #app .std .col-v>[data-p=componer]{
+  --s0:#e9e4d6; --s1:#f4f1e8; --s2:#fbfaf5; --s3:#dad3c1; --s4:#cdc4ae;
+  --st1:#2c2619; --st2:#4a4130; --st3:#7d7055; --st4:#9c8e6f;
+  --ink:#2c2619; --muted:#6a5f46; --border:#dbd4c3; --field:#fffefd;
+  background:#fefdfa!important;color:var(--ink)!important;border-bottom:1px solid #dbd4c3!important;}
+html body #app .std .col-v>[data-p=componer]>h3{color:var(--st1)!important;}
+html body #app .std .col-v>[data-p=componer]>h3>.asa{display:none!important;}
+html body:not(.light) #app .std .col-v>[data-p=componer]{
+  --s0:#c4c4cb; --s1:#d2d2d8; --s2:#e2e2e7; --s3:#b9b9c1; --s4:#a9a9b2;
+  --st1:#202027; --st2:#34343c; --st3:#5c5c66; --st4:#82828c;
+  --ink:#202027; --muted:#55555f; --border:#b9b9c1; --field:#f0f0f3;
+  background:#e2e2e7!important;border-bottom-color:#b9b9c1!important;}
+html body.light #app .std .col-v>[data-p=componer]{background:#ffffff!important;}
+html body #app .std .col-v>[data-p=componer]>.body{padding:2px 14px 12px!important;}
+#app .comp-campos{display:flex;flex-direction:column;gap:6px;}
+#app .comp-campos>label{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;align-items:center;}
+#app .comp-campos>label>span{font-size:11px!important;font-weight:700;color:#4a4a52!important;text-transform:uppercase;letter-spacing:.04em;}
+#app .comp-campos select{width:100%;min-width:0;height:34px;background:#fffdf6!important;color:#23232a!important;}

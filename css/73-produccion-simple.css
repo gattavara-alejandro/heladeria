@@ -1,0 +1,22 @@
+#app .ps-page .ps-plan{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;}
+#app .ps-page .ps-plan .field{margin:0;flex:0 0 auto;}
+#app .ps-page .ps-plan .field.rec{flex:0 1 400px;min-width:240px;}
+#app .ps-page .ps-plan .field.rec select{width:100%;}
+#app .ps-page .ps-plan .field.por select{width:170px;}
+#app .ps-page .ps-plan .field.fe input{width:150px;}
+#app .ps-page .ps-plan .field label{display:block;margin-bottom:4px;}
+#app .ps-page .ps-plan select,#app .ps-page .ps-plan input{height:34px;box-sizing:border-box;border-radius:8px;}
+#app .ps-page .ps-plan .btn.ps-go{height:34px;padding:0 22px;border-radius:8px;font-weight:800;}
+#app .ps-page .ps-sug{margin-top:14px;padding-top:10px;border-top:1px solid rgba(128,128,140,.18);}
+#app .ps-page .ps-sug .op-lot{grid-template-columns:92px minmax(0,1fr) 92px 92px auto;}
+#app .ps-page .ps-n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--btn,#3e5fd6);color:#fff;font-size:11px;letter-spacing:0;}
+#app .ps-page .op-lot .acc{align-items:center;}
+#app .ps-page .op-lot .acc .btn{border-radius:8px;}
+#app .ps-page .op-lot .acc .btn.hecho{font-weight:700;padding:5px 12px;}
+#app .ps-page .op-lot .acc .ps-x{min-width:28px;}
+#app .ps-page .ps-hoja{margin:2px 0 10px;}
+#app .ps-page .ps-hoja .card{margin-top:0!important;border-radius:12px;}
+#app .ps-page .op-lot.ps-abierta{border-bottom:0;}
+#app .ps-page .ps-hechos .op-lot{padding:6px 0;}
+#app .ps-page .ps-hechos .op-lot .v b{font-size:15px;}
+#app .ps-page .ps-mas{margin-top:8px;}

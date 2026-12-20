@@ -1,0 +1,75 @@
+/* =====================================================================
+   NOCHE Y DIA
+   NOCHE (por defecto): los grises oscuros de siempre. Criticos,
+   Composicion e Ingredientes pasan del crema a un gris claro.
+   DIA (body.light): fondo crema; recuadros blancos, y verdes y rojos
+   vivos para que resalten. Los azules (temperatura, etc.) NO se tocan.
+   ===================================================================== */
+:root{--btn:#a87a1e;--btn-hi:#b98a2a;--btn-tx:#fffaf0;}
+
+/* ---- NOCHE: recuadros de trabajo en gris claro ---- */
+body:not(.light) #app .std .col-b,
+body:not(.light) #app .std .col-v>[data-p=criticos]{
+  --s0:#c4c4cb; --s1:#d2d2d8; --s2:#e2e2e7; --s3:#b9b9c1; --s4:#a9a9b2;
+  --st1:#202027; --st2:#34343c; --st3:#5c5c66; --st4:#82828c;
+  --tx1:#202027; --tx2:#34343c; --tx3:#5c5c66;
+  --ink:#202027; --muted:#55555f; --muted2:#7a7a84;
+  --card:#e2e2e7; --card2:#d8d8de; --panel:#e2e2e7; --panel2:#d8d8de;
+  --border:#b9b9c1; --field:#f0f0f3;
+  --zc1:#d2d2d8; --zc2:#d9d9df; --zc3:#e2e2e7;}
+body:not(.light) #app .std .col-b{background:#d2d2d8!important;}
+body:not(.light) #app .std .col-b .glass{background:linear-gradient(180deg,#e2e2e7,#d2d2d8)!important;}
+html body:not(.light) #app .std .col-v>[data-p=criticos],
+html body:not(.light) #app .std .col-v>[data-p=criticos].closed{background:#e2e2e7!important;border-bottom-color:#b9b9c1!important;}
+html body:not(.light) #app .std .col-v>[data-p=criticos] .tr-bar{background:#d2d2d8!important;box-shadow:inset 0 0 0 1px #b9b9c1;}
+
+/* ---- DIA: fondo crema, lo demas brillante ---- */
+body.light{
+  --s0:#e9e4d6; --s1:#f4f1e8; --s2:#ffffff; --s3:#dad3c1; --s4:#cdc4ae;
+  --st1:#2c2619; --st2:#4a4130; --st3:#7d7055; --st4:#9c8e6f;
+  --ink:#2c2619; --muted:#6a5f46; --muted2:#8b7f62;
+  --bg:#edeae1; --panel:#ffffff; --panel2:#f8f6f0; --border:#dbd4c3;
+  --card:#ffffff; --card2:#f8f6f0; --field:#ffffff;
+  --green:#0ea353; --green-soft:#d9f7e6; --red:#e5311d; --red-soft:#fde3df;
+  --amber:#e08e00; --amber-soft:#fff0cc;
+  --z1:#f0ece2; --z2:#f4f1e8; --z3:#ffffff;
+  --zc1:#ebe6d8; --zc2:#f2eee4; --zc3:#ffffff;
+  --btn:#8a6514; --btn-hi:#9c7419; --btn-tx:#ffffff;}
+body.light #app .std .col-b,
+body.light #app .std .col-v>[data-p=criticos]{
+  --card:#ffffff; --panel:#ffffff; --field:#ffffff; --s2:#ffffff;
+  --green:#0ea353; --red:#e5311d; --amber:#e08e00;}
+body.light #app .std .col-b .glass{background:#ffffff!important;}
+html body.light #app .std .col-v>[data-p=criticos],
+html body.light #app .std .col-v>[data-p=criticos].closed{background:#ffffff!important;}
+body.light .arranque{background:var(--s2)!important;border-color:var(--s3)!important;}
+body.light #app .std .col-b{box-shadow:inset 1px 0 0 #cdc4ae;}
+body.light #app .std .col-v>[data-p=criticos]{box-shadow:0 1px 0 #cdc4ae!important;}
+
+/* ---- LOS BOTONES PRINCIPALES: mismo alto, misma letra, mismo color ---- */
+html body #app .std .cs-bar{gap:8px!important;background:none!important;}
+html body #app .std .cs-bar>button,
+html body #app .std .cmp-accion>.formular{
+  flex:1 1 0!important;box-sizing:border-box!important;height:44px!important;min-height:44px!important;
+  padding:0 14px!important;margin:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  background:var(--btn)!important;border:1px solid var(--btn)!important;color:var(--btn-tx)!important;
+  font-size:14px!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important;
+  border-radius:9px!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important;line-height:1!important;white-space:nowrap!important;
+  filter:none!important;cursor:pointer;}
+html body #app .std .cs-bar>button:hover,
+html body #app .std .cmp-accion>.formular:hover{background:var(--btn-hi)!important;border-color:var(--btn-hi)!important;}
+html body #app .std .cmp-accion>.formular em{display:none!important;}
+html body #app .std .pr-hoja,html body #app .std #facil .slv{
+  background:var(--btn)!important;border-color:var(--btn)!important;color:var(--btn-tx)!important;}
+html body #app .std #facil .slv em{color:var(--btn-tx)!important;opacity:.85;}
+
+/* ---- EL NOMBRE DE LA RECETA, MAS GRANDE ---- */
+html body #app .cs-top input.title,html body #app .std .title{
+  font-size:24px!important;font-weight:700!important;height:52px!important;padding:6px 12px!important;
+  letter-spacing:-.01em!important;border-radius:9px!important;}
+
+/* ---- el interruptor dia/noche ---- */
+#btnTheme.dn{display:inline-flex!important;align-items:center;gap:0;padding:3px!important;border-radius:20px!important;
+  background:var(--s2)!important;border:1px solid var(--s4)!important;height:32px;}
+#btnTheme.dn span{padding:4px 11px;border-radius:16px;font-size:12px;font-weight:700;color:var(--st3);white-space:nowrap;}
+#btnTheme.dn span.on{background:var(--btn);color:var(--btn-tx);}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script id="escala-pantalla" src="js/01-escala-pantalla.js"></script>
+
+<meta charset="UTF-8">
+<script id="cuentas-puerta" src="js/02-cuentas-puerta.js"></script>
+<link rel="stylesheet" id="cuentas-estilo" href="css/03-cuentas-estilo.css">
+
+<title>Heladería — Administración y Formulador inteligente</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/04-base.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><div class="logo">🍨</div><div><span id="brandName">Heladería</span><small>Administración · Formulador inteligente</small></div></div>
+  <nav class="tabs" id="tabs">
+    <div class="gslot" data-grupo="gestion"><button type="button" class="gbtn" data-grupo="gestion">Gestión</button><span class="tgrp"><button data-tab="panel">Panel</button><button data-tab="analisis">Análisis</button><button data-tab="solucion">Solución</button></span></div>
+    <div class="gslot" data-grupo="operacion"><button type="button" class="gbtn" data-grupo="operacion">Operación</button><span class="tgrp"><button data-tab="produccion">Producción</button><button data-tab="ingredientes">Inventario</button><button data-tab="vitrina">Vitrina</button></span></div>
+    <div class="gslot" data-grupo="formulacion"><button type="button" class="gbtn" data-grupo="formulacion">Formulación</button><span class="tgrp"><button data-tab="formulador">Formulador</button><button data-tab="recetas">Recetas</button><button data-tab="biblio">Biblioteca</button></span></div>
+  </nav>
+  <div class="right">
+    <span class="hist-top" id="histTop">
+      <button class="hist" data-hist="undo" title="Deshacer: volver al paso anterior (Ctrl+Z)"><b>↶</b><span class="lbl"> Deshacer</span></button>
+      <button class="hist" data-hist="redo" title="Rehacer: volver a hacer lo que deshiciste (Ctrl+Y)"><span class="lbl">Rehacer </span><b>↷</b></button>
+    </span>
+    <button class="btn sec sm" id="btnTheme" title="Cambiar entre claro y oscuro">◐</button>
+    <button class="btn sec sm" id="btnRecetario" title="Ir al índice de recetas de helado">📖 Mis recetas</button>
+    <button class="btn sec sm btn-paleta" id="btnPaleta" title="Paletas" aria-label="Paletas" onclick="abrirPaletas()">🎨</button>
+    <button class="btn sec sm btn-engranaje" id="btnAjustes" data-tab="ajustes" title="Ajustes" aria-label="Ajustes" onclick="go('ajustes')">⚙</button>
+  </div>
+</div>
+
+<main class="page" id="app"></main>
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+
+<link rel="stylesheet" href="css/12-formulador-2.css">
+
+<!-- =====================================================================
+     REDISEÑO DE DICIEMBRE · letra, recuadros iguales y Críticos fijo
+     Va al final de todo para ganar a las reglas anteriores sin tocarlas.
+     ===================================================================== -->
+<link rel="stylesheet" id="rediseno-dic" href="css/14-rediseno-dic.css">
+
+<link rel="stylesheet" id="paleta-dic" href="css/16-paleta-dic.css">
+
+<link rel="stylesheet" id="estado-dic" href="css/18-estado-dic.css">
+<link rel="stylesheet" id="ajustes-dic" href="css/19-ajustes-dic.css">
+<link rel="stylesheet" id="informe-dic" href="css/20-informe-dic.css">
+<link rel="stylesheet" id="historial-dic" href="css/21-historial-dic.css">
+
+<link rel="stylesheet" id="ajustes-mandan" href="css/24-ajustes-mandan.css">
+
+<link rel="stylesheet" id="ajustes-en-composicion" href="css/26-ajustes-en-composicion.css">
+
+<link rel="stylesheet" id="componer-dic" href="css/28-componer-dic.css">
+<link rel="stylesheet" id="ajustes-desplegable" href="css/29-ajustes-desplegable.css">
+<link rel="stylesheet" id="boton-en-su-sitio" href="css/30-boton-en-su-sitio.css">
+<link rel="stylesheet" id="ajustes-rojo" href="css/31-ajustes-rojo.css">
+<link rel="stylesheet" id="composicion-compacta" href="css/32-composicion-compacta.css">
+<link rel="stylesheet" id="ajustes-fijos" href="css/33-ajustes-fijos.css">
+<link rel="stylesheet" id="ajustes-fila" href="css/34-ajustes-fila.css">
+
+<link rel="stylesheet" id="composicion-legible" href="css/36-composicion-legible.css">
+<link rel="stylesheet" id="aros-chicos" href="css/37-aros-chicos.css">
+<link rel="stylesheet" id="composicion-baja" href="css/38-composicion-baja.css">
+
+<link rel="stylesheet" id="menu-agrupado" href="css/40-menu-agrupado.css">
+<link rel="stylesheet" id="ajustes-engranaje" href="css/41-ajustes-engranaje.css">
+<link rel="stylesheet" id="grupos-rect" href="css/42-grupos-rect.css">
+
+<link rel="stylesheet" id="grupos-fijos" href="css/44-grupos-fijos.css">
+
+<link rel="stylesheet" id="paleta-ui" href="css/46-paleta-ui.css">
+<div id="palPanel"></div>
+
+<link rel="stylesheet" id="gestion-simple" href="css/48-gestion-simple.css">
+
+<link rel="stylesheet" id="gestion-ventas" href="css/50-gestion-ventas.css">
+
+<link rel="stylesheet" id="operacion-ventas" href="css/52-operacion-ventas.css">
+
+<link rel="stylesheet" id="simulacion" href="css/54-simulacion.css">
+
+<link rel="stylesheet" id="formulacion-simple" href="css/56-formulacion-simple.css">
+
+<link rel="stylesheet" id="biblioteca-lectura" href="css/58-biblioteca-lectura.css">
+
+<link rel="stylesheet" id="biblioteca-compacta" href="css/60-biblioteca-compacta.css">
+
+<link rel="stylesheet" id="biblioteca-jerarquia" href="css/62-biblioteca-jerarquia.css">
+
+<link rel="stylesheet" id="sin-saltos" href="css/64-sin-saltos.css">
+<link rel="stylesheet" id="solucion-criterio-lectura" href="css/65-solucion-criterio-lectura.css">
+
+<link rel="stylesheet" id="recetas-fallos" href="css/68-recetas-fallos.css">
+
+<link rel="stylesheet" id="pesada-en-produccion" href="css/70-pesada-en-produccion.css">
+<link rel="stylesheet" id="kilos-destacados" href="css/71-kilos-destacados.css">
+<link rel="stylesheet" id="auditoria-dic" href="css/72-auditoria-dic.css">
+<link rel="stylesheet" id="produccion-simple" href="css/73-produccion-simple.css">
+
+<link rel="stylesheet" id="vitrina-agregar" href="css/76-vitrina-agregar.css">
+
+<link rel="stylesheet" id="vitrina-pozzetti" href="css/78-vitrina-pozzetti.css">
+
+<link rel="stylesheet" id="vista-previa-impresion" href="css/80-vista-previa-impresion.css">
+
+<link rel="stylesheet" id="etiquetas-formatos" href="css/82-etiquetas-formatos.css">
+
+<link rel="stylesheet" id="temperatura-vitrina" href="css/84-temperatura-vitrina.css">
+
+<link rel="stylesheet" id="cuatro-columnas-siempre" href="css/86-cuatro-columnas-siempre.css">
+
+<script src="js/arranque.js"></script>
+</body>
+
+</html>

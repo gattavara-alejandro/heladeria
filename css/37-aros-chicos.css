@@ -1,0 +1,7 @@
+/* Aros de Composición más chicos (11 dic) */
+#app .std .body:has(>.cmp-set)>.rings svg.donut{width:56px!important;height:56px!important;flex:0 0 56px!important;align-self:center;}
+#app .std .body:has(>.cmp-set)>.rings .ring{gap:12px!important;min-height:0!important;}
+#app .std .body:has(>.cmp-set)>.rings{row-gap:6px!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg{row-gap:0!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-it{line-height:18px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-hd{margin-bottom:2px!important;}

@@ -1,0 +1,5 @@
+# Contenido con derechos de autor o datos de prueba: vive en Supabase, no en el repo
+datos/
+*.pdf
+.DS_Store
+node_modules/

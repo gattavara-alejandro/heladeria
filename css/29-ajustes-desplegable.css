@@ -1,0 +1,6 @@
+#app .cmp-campos details.aj-comp>summary{cursor:pointer;list-style:none;display:block;margin:0!important;}
+#app .cmp-campos details.aj-comp>summary::-webkit-details-marker{display:none;}
+#app .cmp-campos details.aj-comp>summary::after{content:'▾';float:right;font-size:13px;transition:transform .15s;}
+#app .cmp-campos details.aj-comp:not([open])>summary::after{transform:rotate(-90deg);}
+#app .cmp-campos details.aj-comp[open]>summary{margin-bottom:6px!important;}
+#app #ajResumen{display:block;margin-top:3px;font-size:12.5px;font-weight:700;text-transform:none;letter-spacing:0;color:#202027;}

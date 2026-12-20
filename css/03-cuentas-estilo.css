@@ -1,0 +1,18 @@
+html.hc-puerta body>*:not(#hcLogin){display:none!important}
+#hcLogin{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font-family:inherit}
+#hcLogin form{width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:28px 26px 22px;display:flex;flex-direction:column;gap:13px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+#hcLogin .hc-marca{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;margin-bottom:4px}
+#hcLogin .hc-marca span{font-size:30px;line-height:1}
+#hcLogin label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted)}
+#hcLogin input{font:inherit;font-size:15px;font-weight:600;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--ink);width:100%;box-sizing:border-box;text-align:left}
+#hcLogin input:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+#hcLogin .hc-ok{margin-top:4px;padding:11px;border-radius:10px;border:0;background:var(--blue);color:var(--onblue);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+#hcLogin .hc-ok:disabled{opacity:.6;cursor:default}
+#hcLogin .hc-msg{min-height:17px;font-size:12.5px;font-weight:700;color:var(--red)}
+#hcLogin .hc-msg.ok{color:var(--green)}
+#hcLogin .hc-links{display:flex;justify-content:space-between;gap:10px}
+#hcLogin .hc-links a{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;cursor:pointer}
+#hcLogin .hc-links a:hover{color:var(--ink);text-decoration:underline}
+/* mientras se cargan los datos y el código */
+html.hc-cargando body>*:not(#hcCarga){visibility:hidden}
+#hcCarga{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:15px/1.5 system-ui,sans-serif;color:var(--ink,#ddd);background:var(--bg,#111)}

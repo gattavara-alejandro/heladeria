@@ -1,0 +1,6 @@
+/* AUTOFORMULAR vuelve a su sitio: arriba a la derecha de Composicion,
+   con el lote debajo, como estaba (la columna de la izquierda, donde
+   iban Familia y Plantilla, ahora esta en Componer). */
+#app .std .cmp-set>.cmp-accion{grid-column:2;}
+#app .cmp-campos details.aj-comp>summary{position:relative;padding-right:18px;}
+#app .cmp-campos details.aj-comp>summary::after{position:absolute;right:0;top:0;float:none!important;}

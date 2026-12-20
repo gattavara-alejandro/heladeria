@@ -1,0 +1,12 @@
+/* Los tres bloques no se mueven al abrir un grupo ni al cambiar de página (12 dic) */
+nav.tabs .gslot,nav.tabs .gslot.abierto{flex:1 1 0!important;min-width:0;}
+.topbar .hist-top{display:inline-flex!important;}
+body:not(.en-formulador) .topbar .hist-top{visibility:hidden;}
+@media (max-width:1500px){
+  nav.tabs{gap:6px!important;}
+  nav.tabs .gslot.abierto .tgrp{gap:0!important;}
+  nav.tabs .gslot .tgrp button{padding:0 1px!important;font-size:11px!important;letter-spacing:-.01em;border-radius:0!important;}
+  nav.tabs .gslot .tgrp button:first-child{border-radius:8px 0 0 8px!important;}
+  nav.tabs .gslot .tgrp button:last-child{border-radius:0 8px 8px 0!important;}
+  nav.tabs .gslot .tgrp button+button{border-left-width:0!important;}
+}

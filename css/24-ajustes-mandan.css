@@ -1,0 +1,6 @@
+/* TUS AJUSTES, DESTACADOS (11 dic): son la base sobre la que se formula.
+   Acento en el azul de los botones, que no es un color de estado. */
+html body #app .std .col-v>[data-p=ajustes]{border-left:4px solid #3e5fd6!important;}
+html body #app .std .col-v>[data-p=ajustes]>h3 .pt{color:#3e5fd6!important;font-size:15px!important;}
+html body:not(.light) #app .std .col-v>[data-p=ajustes]>h3 .pt{color:#8fa6ff!important;}
+#app .aj-lock{font-size:12.5px;line-height:1.35;font-weight:600;margin:2px 0 8px;padding:7px 10px;border-radius:8px;background:rgba(62,95,214,.13);}

@@ -1,0 +1,9 @@
+/* Composición legible (11 dic): cada nombre pegado a su rango y su valor; ancho fijo por fila; si no cabe, baja de línea */
+#app .std .body:has(>.cmp-set)>.rings .ring{gap:14px;}
+#app .std .body:has(>.cmp-set)>.rings .rg-txt{flex:1 1 auto!important;min-width:0!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg.dos{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;height:auto!important;column-gap:24px!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg.dos .rg-it{width:182px!important;height:auto!important;aspect-ratio:auto!important;flex:0 0 182px;grid-template-columns:8px 66px 46px 44px!important;column-gap:6px!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg.dos .rg-it>*:nth-child(3),#app .std .body:has(>.cmp-set)>.rings .rg-leg.dos .rg-it>*:nth-child(4){text-align:right!important;justify-self:end;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg:not(.dos){width:max-content!important;max-width:100%;min-width:200px;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg:not(.dos) .rg-it{grid-template-columns:8px 172px auto 44px!important;column-gap:6px!important;width:auto!important;height:auto!important;}
+#app .std .body:has(>.cmp-set)>.rings .rg-leg:not(.dos) .rg-it>b{text-align:right!important;justify-self:end;}

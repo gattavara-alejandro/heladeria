@@ -1,0 +1,5 @@
+#impPrev{position:fixed;inset:0;z-index:2000;background:rgba(10,10,14,.62);display:flex;flex-direction:column;align-items:center;padding:18px 18px 0;}
+#impPrev .ip-bar{display:flex;gap:10px;align-items:center;justify-content:flex-end;width:min(900px,100%);margin-bottom:10px;}
+#impPrev .ip-bar .ip-go{height:38px;padding:0 18px;border-radius:9px;border:0;background:var(--btn,#3e5fd6);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;}
+#impPrev .ip-bar .ip-x{width:38px;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;}
+#impPrev iframe{width:min(900px,100%);flex:1;border:0;border-radius:14px 14px 0 0;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5);}

@@ -1,0 +1,11 @@
+#impPrev .ip-bar{flex-wrap:wrap;width:min(1100px,100%)!important;}
+#impPrev iframe{width:min(1100px,100%)!important;}
+#impPrev .ip-etq{display:flex;gap:8px;align-items:center;margin-right:auto;flex-wrap:wrap;}
+#impPrev .ip-etq select,#impPrev .ip-etq input{height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:#fff;color:#111;font:inherit;font-weight:700;padding:0 8px;}
+#impPrev .ip-etq select{max-width:360px;}
+#impPrev .ip-etq label{display:inline-flex;align-items:center;gap:5px;color:#fff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;}
+#impPrev .ip-etq input{width:64px;text-align:center;padding:0 4px;}
+#impPrev .ip-cus{display:flex;gap:6px;flex-wrap:wrap;width:100%;justify-content:flex-start;margin-top:2px;}
+#impPrev .ip-cus label{color:#fff;font-size:11px;}
+#impPrev .ip-cus input,#impPrev .ip-cus select{height:32px;width:62px;}
+#impPrev .ip-cus select{width:auto;}

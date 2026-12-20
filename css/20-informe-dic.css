@@ -1,0 +1,33 @@
+/* EL RECUADRO DEL RESULTADO DE AUTOFORMULAR: en el centro, fijo hasta
+   cerrarlo con la X, Esc o un clic fuera. */
+#fmlReport{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);}
+#fmlReport.show{display:flex;}
+#fmlReport .fr-card{width:min(620px,92vw);max-height:calc(84vh / var(--zv,1));overflow:auto;background:#1e1e24;color:#f3f3f6;border:1px solid #3a3a45;
+  border-radius:12px;padding:16px 20px 18px;box-shadow:0 24px 70px rgba(0,0,0,.6);font-size:14px;line-height:1.5;}
+#fmlReport .fr-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+#fmlReport .fr-hd b{font-size:17px;}
+#fmlReport .fr-x{width:30px;height:30px;border-radius:50%;border:1px solid #4a4a56;background:#2c2c34;color:#f3f3f6;font-size:19px;line-height:1;cursor:pointer;padding:0;}
+#fmlReport .fr-x:hover{background:#ab3526;border-color:#ab3526;}
+#fmlReport .fr-sub{margin:4px 0 10px;color:#b6b6c0;font-size:13px;}
+#fmlReport h5{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9a9aa2;}
+#fmlReport ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+#fmlReport li{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:8px;background:#26262d;}
+#fmlReport li i{font-style:normal;font-weight:800;width:18px;text-align:center;flex:none;}
+#fmlReport li.ok i{color:#18c964;} #fmlReport li.no i{color:#ff4a36;}
+#fmlReport li b{display:block;font-weight:700;}
+#fmlReport li span{display:block;color:#c9c9d0;font-size:13px;}
+#fmlReport .fr-cambios{display:flex;flex-wrap:wrap;gap:6px;}
+#fmlReport .fr-cambios span{background:#26262d;border-radius:7px;padding:4px 9px;font-size:13px;color:#d2d2da;}
+#fmlReport .fr-cambios b{color:#f3f3f6;font-weight:600;}
+#fmlReport .fr-ok{margin:12px 0 0;color:#18c964;font-weight:600;}
+
+#fmlReport li i{font-style:normal;}
+#fmlReport li.no i{color:#ffad14!important;}
+#fmlReport li b em{font-style:normal;font-weight:500;color:#9a9aa2;}
+#fmlReport li small{display:block;color:#8e8e98;font-size:12px;margin-top:2px;}
+#fmlReport .fr-cambios em{font-style:normal;font-size:12px;} #fmlReport .fr-cambios em.up{color:#18c964;} #fmlReport .fr-cambios em.dn{color:#ff8a7a;}
+#fmlReport .fr-acc{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;}
+#fmlReport .fr-acc button{height:42px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #4a4a56;background:#2c2c34;color:#f3f3f6;}
+#fmlReport .fr-acc .fr-auto{background:var(--btn,#3e5fd6);border-color:var(--btn,#3e5fd6);color:#fff;}
+#fmlReport .fr-acc .fr-auto:disabled{opacity:.7;cursor:wait;}
+#fmlReport .fr-nota{margin:8px 0 0;font-size:12px;color:#8e8e98;text-align:right;}

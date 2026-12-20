@@ -1,0 +1,5 @@
+/* 14 dic: la pestaña activa (en negrita) quedaba cortada con "…" (Producc…, Formula…) a 1366 y 1600 px */
+nav.tabs .gslot .tgrp button.active{letter-spacing:-.025em!important;text-overflow:clip!important;}
+/* 14 dic: "Mis recetas" repetía la pestaña Recetas */
+#btnRecetario{display:none!important;}
+@media (max-width:1500px){nav.tabs .gslot .tgrp button.active{letter-spacing:-.05em!important;}}

@@ -1,0 +1,6 @@
+/* Menú agrupado por trabajo (12 dic): Panel/Análisis/Solución · Producción/Inventario/Vitrina · Formulador/Recetas/Biblioteca */
+nav.tabs .tgrp{display:flex;align-items:stretch;position:relative;flex:0 0 auto;}
+nav.tabs .tgrp+.tgrp{margin-left:8px;padding-left:8px;}
+@media (max-width:1500px){nav.tabs .tgrp button{padding-left:7px!important;padding-right:7px!important;font-size:12px!important;}nav.tabs .tgrp+.tgrp{margin-left:5px;padding-left:5px;}}
+nav.tabs .tgrp+.tgrp::before{content:'';position:absolute;left:0;top:50%;height:22px;transform:translateY(-50%);border-left:1px solid rgba(128,128,140,.45);}
+@media (max-width:1400px){nav.tabs .tgrp button{padding-left:5px!important;padding-right:5px!important;}nav.tabs .tgrp+.tgrp{margin-left:4px;padding-left:4px;}}

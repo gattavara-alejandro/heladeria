@@ -1,0 +1,9 @@
+#simBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:10px;background:var(--card,#45454d);border:1px solid var(--btn,#3e5fd6);border-radius:14px;padding:8px 10px 8px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:13px;max-width:calc(100vw - 40px);}
+#simBar .sim-tit{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--btn,#3e5fd6);border-radius:8px;padding:6px 10px;white-space:nowrap;margin-left:-8px;}
+#simBar .d{font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:118px;}
+#simBar .ev{display:flex;gap:14px;color:var(--muted,#b6b6c0);white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;}
+#simBar .ev b{color:var(--ink,#eee);} #simBar .ev .bad{color:var(--red,#ff4a36);} #simBar .ev .ok{color:var(--green,#18c964);}
+#simBar button{height:32px;border-radius:9px;border:1px solid var(--border,#5a5a65);background:transparent;color:var(--ink,#eee);font:inherit;font-weight:800;cursor:pointer;padding:0 12px;white-space:nowrap;}
+#simBar button.p{background:var(--btn,#3e5fd6);border-color:var(--btn,#3e5fd6);color:#fff;min-width:44px;}
+#simBar select{height:32px;border-radius:9px;border:1px solid var(--border,#5a5a65);background:transparent;color:var(--ink,#eee);font:inherit;font-weight:700;padding:0 6px;}
+body.sim-on #app{padding-bottom:80px;}

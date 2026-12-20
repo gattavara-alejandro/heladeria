@@ -1,0 +1,4 @@
+#app .pr-hoja{display:none!important;}
+#app .lote-min{min-height:28px;}
+#app .btn.prod-pesada{background:var(--btn,#3e5fd6)!important;border:1px solid var(--btn,#3e5fd6)!important;color:#fff!important;border-radius:8px!important;font-weight:700!important;padding:5px 12px!important;}
+#app .btn.prod-pesada:hover{filter:brightness(1.1);}

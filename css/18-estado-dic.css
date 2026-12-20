@@ -1,0 +1,4 @@
+/* VERDES, ROJOS Y AMBARES MAS SATURADOS (los azules no se tocan) */
+:root{--green:#18c964;--green-soft:#123d27;--red:#ff4a36;--red-soft:#4a1f19;--amber:#ffad14;--amber-soft:#43320f;}
+html body.light{--green:#00a443;--green-soft:#c8f3da;--red:#ea1d0b;--red-soft:#ffd8d2;--amber:#f08a00;--amber-soft:#ffe9bf;}
+html body #app .std .col-b,html body #app .std .col-v>[data-p=criticos]{--green:#00a443;--red:#ea1d0b;--amber:#e88400;}

@@ -1,0 +1,245 @@
+/* =====================================================================
+   FORMULADOR 2 · lo mejor de los dos sistemas
+   IZQUIERDA: todo lo que se mira (perfil, criticos, aros, curva, costo).
+   DERECHA:   todo lo que se toca (los ingredientes), sobre fondo crema
+              para que se vea de lejos que es la parte nueva.
+   ===================================================================== */
+/* el reparto en dos mitades solo en pantalla ancha: por debajo manda la
+   maquetacion propia de la pagina, que ya sabe apilarse */
+@media (min-width:1500px){
+  /* orden: perfil · graficos · CRITICOS · ingredientes.
+     Los criticos van pegados al formulador porque son lo que se mira
+     mientras se mueven las perillas. */
+  /* las tres de la izquierda se encogen cuando falta sitio para que el
+     formulador siempre tenga ancho de sobra */
+  /* EL REPARTO DE LAS CUATRO COLUMNAS.
+     1 perfil · 2 graficos · 3 criticos · 4 ingredientes.
+     Los ingredientes se estrechan y lo que sueltan se va a la izquierda:
+     los graficos pasan de 340 a 430 px, que es lo que mas falta hacia
+     -su letra va en unidades del viewBox, asi que ensanchar la columna
+     agranda los rotulos de verdad, no hay que tocarlos uno a uno-.
+     A 1680 px: perfil 360 · graficos 430 · criticos 222 · ingredientes
+     665, contra los 330/340/252/755 de antes. Criticos e ingredientes
+     siguen en 1:3, que es lo pedido, y los dos graficos siguen cabiendo
+     enteros: el ultimo pixel de la columna cae en 763 de 949.
+     El minimo de 215 px en criticos tiene que ser mas bajo que su ancho
+     real o la pista se clava en el minimo y rompe la proporcion. */
+  .std-grid{grid-template-columns:minmax(300px,360px) minmax(300px,430px) minmax(215px,1fr) minmax(480px,3fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;}
+  /* las cuatro en LA MISMA fila: sin esto quedaban reglas de grid-row de
+     las media queries propias de la pagina y la grilla se partia en dos
+     filas de media altura, con el formulador cortado por la mitad */
+  .col-a,.col-c,.col-v,.col-b{grid-row:1!important;}
+  .col-a{grid-column:1!important;} .col-c{grid-column:2!important;}
+  .col-v{grid-column:3!important;} .col-b{grid-column:4!important;}
+  /* la columna de graficos recibe los aros y el pie: pila que scrollea,
+     sin flex que aplaste. Sin esto el pie (1361 px) dejaba el analisis
+     y la curva en altura cero. */
+  .col-c{overflow-y:auto!important;}
+  .col-c>*{flex:0 0 auto!important;min-height:0!important;}
+}
+@media (min-width:1150px) and (max-width:1299.9px){
+  .std-grid{grid-template-columns:320px 280px minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) auto!important;}
+  .col-a,.col-v,.col-c{grid-row:1!important;}
+  .col-a{grid-column:1!important;} .col-v{grid-column:2!important;}
+  .col-c{grid-column:3!important;} .col-b{grid-column:1/-1!important;grid-row:2!important;}
+}
+/* --- la mitad derecha, en crema: funciona igual en tema claro y oscuro --- */
+.col-b{
+  --s0:#e9e4d6; --s1:#f4f1e8; --s2:#fbfaf5; --s3:#dad3c1; --s4:#cdc4ae;
+  --st1:#2c2619; --st2:#4a4130; --st3:#7d7055; --st4:#9c8e6f;
+  --ink:#2c2619; --muted:#6a5f46; --muted2:#8b7f62;
+  --card:#fefdfa; --card2:#f5f2ea; --panel:#fefdfa; --panel2:#f5f2ea;
+  --border:#dbd4c3; --field:#fffefd; --onblue:#fefdfa;
+  --blue:#8a6514; --blue-soft:#eee9dc; --green:#2f7d4f; --red:#ab3526; --amber:#9a7312;
+  background:#f4f1e8!important; color:var(--ink);
+}
+.col-b .pnl{background:var(--card)!important;border-color:var(--border)!important;}
+.col-b .pnl>h3{color:var(--st1)!important;}
+.col-b .glass{background:linear-gradient(180deg,#fefdfa,#f4f1e8)!important;border-color:var(--border)!important;}
+.col-b .mesa-ley,.col-b .escala,.col-b .mesa-top{display:none!important;}
+
+/* --- el formulador --- */
+#facil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0;align-items:start}
+#facil .fcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (max-width:1100px){#facil{grid-template-columns:1fr}}
+#facil .fsec{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+#facil .fcab{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+#facil .ft{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.15;color:var(--blue)}
+#facil .ft em{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:50%;
+ background:var(--blue);color:var(--onblue);font-style:normal;font-size:11px;font-weight:700;vertical-align:1px}
+#facil .ft i{display:block;font-style:normal;font-weight:400;font-size:10.5px;color:var(--muted2);margin-left:24px}
+#facil .fpars{display:grid;gap:9px;flex:1}
+#facil .fsec.dual .fcab{flex-direction:column;align-items:stretch;gap:5px}
+#facil .fsec.dual .fpars{grid-template-columns:1fr 1fr}
+#facil .fsec.tri .fcab{flex-direction:column;align-items:stretch;gap:5px}
+#facil .fsec.tri .fpars{grid-template-columns:repeat(3,1fr);gap:8px}
+#facil .fpar{min-width:0;position:relative}
+#facil .fpar .top{display:flex;justify-content:space-between;align-items:baseline;gap:5px}
+#facil .fpar .lb{font-size:11px;font-weight:600;line-height:1.15;color:var(--muted)}
+#facil .fpar .lb i{font-style:normal;font-weight:400;font-size:10px;color:var(--muted2);display:block}
+#facil .fpar .vl{font-size:16.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green)}
+#facil .fpar .vl.off{color:var(--red)}
+#facil .ftrack{position:relative;height:6px;border-radius:3px;background:var(--field);border:1px solid var(--border);margin-top:4px}
+#facil .fzone{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--green) 34%,transparent);
+ border-left:1px solid var(--green);border-right:1px solid var(--green)}
+#facil .fmark{position:absolute;top:-4px;width:3px;height:14px;border-radius:2px;background:var(--ink)}
+#facil .fmark.off{background:var(--red)}
+/* perilla arrastrable: se pide la CIFRA y los ingredientes se mueven en proporción */
+#facil .fpar.tira .ftrack{height:10px;cursor:ew-resize}
+#facil .fpar.tira .fmark{top:-3px;height:16px;width:4px}
+#facil .fdrag{position:absolute;left:0;right:0;bottom:-5px;height:22px;opacity:0;cursor:ew-resize;margin:0;width:100%}
+#facil .tiralab{font-size:9.5px;color:var(--muted2);letter-spacing:.03em}
+/* filas */
+#facil .frw{display:grid;gap:6px;align-items:center;padding:4px 0 3px;border-top:1px solid var(--border);margin-top:3px;
+ grid-template-columns:1fr 92px 54px 18px 14px}
+#facil .fsec.prop .frw{grid-template-columns:1fr 78px 40px 54px 18px 14px}
+#facil .frw .nm{font-weight:600;font-size:12.5px;line-height:1.15;color:var(--ink)}
+#facil .frw .nm small{display:block;color:var(--muted2);font-weight:400;font-size:10px}
+#facil .frw input[type=range]{width:100%;accent-color:var(--blue);height:16px;margin:0}
+#facil .frw.auto input[type=range]{accent-color:var(--muted2);opacity:.5}
+#facil .frw .cuo{text-align:right;font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#facil .frw .gin{width:100%;text-align:right;font:inherit;font-size:12px;font-variant-numeric:tabular-nums;
+ padding:2px 4px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--ink)}
+#facil .frw .gin:hover,#facil .frw .gin:focus{border-color:var(--border);background:var(--field);outline:none}
+#facil .frw .pct{font-size:9.5px;color:var(--muted2);text-align:right;display:block;line-height:1}
+#facil .frw .pin,#facil .frw .fdel{border:0;background:transparent;cursor:pointer;line-height:1;padding:0;font-size:12px}
+#facil .frw .pin{color:var(--muted2);filter:grayscale(1);opacity:.45}
+#facil .frw .pin.on{filter:none;opacity:1}
+#facil .frw .fdel{color:var(--muted2);font-size:15px}
+#facil .frw .fdel:hover{color:var(--red)}
+#facil .fsec select{font:inherit;font-size:12px;padding:3px 6px;margin-top:6px;width:100%;
+ border:1px dashed var(--border);border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}
+#facil .fsec select:hover{border-color:var(--blue);color:var(--ink)}
+#facil .fsec.vacia{display:flex;align-items:center;gap:9px}
+#facil .fsec.vacia select{margin:0;flex:1;min-width:100px}
+/* COMPOSICION: Familia y Plantilla una debajo de otra a la izquierda, y
+   a la derecha el boton de formular con el kilo justo debajo. */
+.cmp-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,auto);gap:10px 14px;align-items:start;}
+.cmp-campos{display:flex;flex-direction:column;gap:6px;min-width:0;}
+/* La pista del rotulo era de 62 px, de cuando la letra iba a 11. A 13 px
+   "Plantilla" ya no entraba y perdia la ultima letra. */
+.cmp-campos>label{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;align-items:center;}
+.cmp-campos>label>select{width:100%;min-width:0;}
+.cmp-accion{display:flex;flex-direction:column;gap:6px;align-items:stretch;}
+.cmp-accion>.formular{width:100%;padding:9px 12px;cursor:pointer;font:inherit;line-height:1.25;white-space:normal;
+  font-size:12.5px;font-weight:800;text-align:center;border-radius:7px;
+  border:1px solid var(--blue,#6f8fe8);color:var(--onblue,#fff);
+  background:var(--blue,#6f8fe8);box-shadow:0 2px 6px rgba(0,0,0,.25);}
+.cmp-accion>.formular:hover{filter:brightness(1.12);}
+.cmp-accion>.formular:active{transform:translateY(1px);}
+.cmp-accion>.cmp-libre{margin:0;}
+#facil .slv{margin-top:7px;width:100%;font:inherit;font-size:11.5px;font-weight:600;padding:5px 8px;cursor:pointer;
+ border:1px solid var(--border);border-radius:7px;background:var(--card2);color:var(--blue)}
+#facil .slv em{display:block;font-style:normal;font-weight:400;font-size:10px;color:var(--muted2)}
+#facil .slv:hover{border-color:var(--blue)}
+.col-b [data-p=extras]{margin:0!important;border-radius:10px!important;}
+.col-b [data-p=extras]>.body{padding:0 10px 9px!important;}
+.col-b [data-p=extras]>h3{font-size:14.5px!important;font-weight:700;color:var(--blue)!important;letter-spacing:-.01em;}
+.col-b [data-p=extras]>h3 .f7n{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;
+ border-radius:50%;background:var(--blue);color:var(--onblue);font-style:normal;font-size:11px;font-weight:700;flex:0 0 auto}
+.col-b [data-p=extras] em{color:var(--muted2);}
+#facil .ftot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;
+ font-size:11.5px;color:var(--muted);padding:2px 4px}
+#facil .ftot b{color:var(--ink);font-variant-numeric:tabular-nums}
+#facil .ftot b.off{color:var(--red)}
+
+  /* =====================================================================
+     LETRA MAS GRANDE, EN TODA LA APLICACION
+     ---------------------------------------------------------------------
+     La tanda anterior puso un suelo de 11,5 px y solo en el formulador.
+     Este bloque sube otro escalon y alcanza tambien a Recetas,
+     Ingredientes, Produccion, Analisis y Panel, que seguian con texto
+     desde 9,5 px. Va al final de la hoja para ganar a todo lo anterior.
+     Las cifras gordas -temperatura, coste, criticos- se excluyen una a
+     una para que no las arrastre el suelo.
+     ===================================================================== */
+  .std em,.std i,.std small,.std u,.std .hint,.std span,.std label,
+  .std .pct,.std .pf,.std .cuo,.std .lb,.std .pgt,.std .tiralab,
+  .std .rg-hd,.std .tb-lab,.std .tb-ref,.std .pobr,.std .f7n,
+  .std .gtag,.std .stag,.std .scoop-tags,.std th,.std td,
+  .std .q,.std .sub,.std .ov-ln,.std .ov-ayuda,.std .ov-ayuda ol,.std .ov-ayuda p,
+  .std .cost-rows div,.std .cost-sell .ln,
+  .std .tr-lab b,.std .tr-lab i,
+  .std .cmp-campos>label>span,.std .fcab i,.std .fcab em,
+  .std .adv .a b,.std .defx .hd span,.std .defx .hd b,.std .defx .d b,
+  .std .ftot,.std .lote-min,.std .escala,.std .leyenda,
+  .std .mi>span,.std .mi em{font-size:13px!important;}
+  .std .rg-leg,.std .ring .rg-leg{font-size:13px!important;}
+  .std .adv .a,.std .defx .d,.std .defx summary,
+  .std .tri-foot,.std .tf-tit{font-size:13.5px!important;}
+  .std .pnl>h3,#facil .pnl>h3{font-size:16.5px!important;}
+  .std .pnl>h3>em,.std .pnl>h3 em{font-size:12px!important;}
+  .std input,.std select,.std textarea,.std button{font-size:13px!important;}
+  .std .btn{font-size:13px!important;}
+  .std .tr-val{font-size:16px!important;}
+
+  /* EL RESTO DE LAS PESTAÑAS. Recetas bajaba a 9,5 px. */
+  /* Ojo: el formulador tambien vive dentro de #app, y un selector con id
+     gana por especificidad a cualquiera de clase. Si se escribe "#app
+     input" se lleva por delante las excepciones de .std y la cifra de la
+     temperatura cae a 13 px. Por eso esto se acota a #app.page, que es
+     la clase que llevan EXACTAMENTE las demas pestañas; el formulador
+     se queda sin clase. */
+  #app.page,#app.page p,#app.page span,#app.page label,#app.page td,#app.page th,#app.page li,
+  #app.page em,#app.page i,#app.page small,#app.page .hint,#app.page .muted,#app.page .num,
+  #app.page button,#app.page input,#app.page select,#app.page textarea{font-size:13px!important;}
+  #app.page h1{font-size:22px!important;} #app.page h2{font-size:19px!important;}
+  #app.page h3{font-size:16.5px!important;} #app.page h4{font-size:15px!important;}
+  #app.page .rcard .macros,#app.page .rc-tmp{font-size:12.5px!important;}
+
+  /* Las cifras que mandan no las toca el suelo. */
+  #app .std .tb-ctl>input{font-size:38px!important;}
+  /* el campo se estira; la unidad y las flechas no */
+  #app .std .tb-ctl{gap:4px!important;}
+  /* A 1500 px -el ancho minimo de las cuatro columnas- Criticos baja a
+     215 y la cifra se quedaba corta por 3 px. Se estrechan las flechas y
+     se baja medio punto la letra por debajo de 1600: sigue siendo mas
+     grande que los 26 px que tenia antes de esta tanda. */
+  @media (max-width:1620px){
+    #app .std .tb-ctl>input{font-size:33px!important;}
+    #app .std .tb-flecha{width:27px!important;}
+    #app .std .tb-u{font-size:12px!important;}
+  }
+  #app .std .tb-ctl>input{flex:1 1 auto!important;min-width:0!important;width:auto!important;
+    padding:2px 3px!important;letter-spacing:-0.5px;}
+  #app .std .tb-u{flex:0 0 auto!important;}
+  #app .std .tb-flechas{flex:0 0 auto!important;}
+  #app .std .cost-hero .big{font-size:32px!important;}
+  #app .std .ov-ctl>input{font-size:20px!important;}
+  #app .std .cost-hero .lote-ctl>input{font-size:16px!important;}
+  #app .std .title,#app .cs-top input.title{font-size:17px!important;}
+  #app .std .chev,#app .std .asa,#app .std .tb-flecha{font-size:13px!important;}
+  #app .std .tr-val{font-size:16px!important;}
+  #app .std .pnl>h3,#app #facil .pnl>h3{font-size:16.5px!important;}
+
+
+  /* =====================================================================
+     LOS DOS BOTONES DE CALCULO, CON EL PESO QUE LES TOCA
+     ---------------------------------------------------------------------
+     AUTOFORMULAR es el gesto principal del programa -elijo ingredientes,
+     ajusto parametros, pulso y sale la receta-, asi que se ve de lejos.
+     "Solo los azucares" hace una parte de lo mismo y queda por debajo,
+     en tono secundario: se usa cuando la grasa y los solidos ya estan
+     donde se quieren y no se desea que nadie los toque.
+     ===================================================================== */
+  #app .std .cmp-accion>.formular{padding:13px 14px!important;border-radius:9px!important;
+    font-size:16px!important;font-weight:900!important;letter-spacing:.04em!important;
+    line-height:1.15!important;text-transform:uppercase;
+    border:1px solid var(--blue,#6f8fe8)!important;color:#fff!important;
+    background:linear-gradient(180deg,#7ea2ff,#4f74d8)!important;
+    box-shadow:0 3px 10px rgba(79,116,216,.45)!important;}
+  #app .std .cmp-accion>.formular:hover{filter:brightness(1.1);
+    box-shadow:0 4px 14px rgba(79,116,216,.6)!important;}
+  #app .std .cmp-accion>.formular:active{transform:translateY(1px);}
+  #app .std .cmp-accion>.formular>em{display:block;margin-top:3px;font-style:normal;
+    font-size:11px!important;font-weight:600!important;letter-spacing:0;
+    text-transform:none;color:rgba(255,255,255,.88);}
+  #app .std #facil .slv{margin-top:9px!important;padding:8px 10px!important;
+    border:1px solid var(--s4)!important;border-radius:7px!important;
+    background:var(--s2)!important;color:var(--st2)!important;
+    font-size:13px!important;font-weight:700!important;}
+  #app .std #facil .slv:hover{border-color:var(--blue,#6f8fe8)!important;background:var(--s3)!important;}
+  #app .std #facil .slv em{display:block;margin-top:2px;font-style:normal;
+    font-size:11px!important;font-weight:500!important;color:var(--tx3)!important;}

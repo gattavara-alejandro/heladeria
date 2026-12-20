@@ -1,0 +1,17 @@
+/* jerarquía: módulo 30 · grupo 14 mayúsculas · tarjeta 17/700 · ficha abierta 25/800 · subtítulo 14 mayúsculas acento · texto 18 · listas compactas */
+#app.page .lec-f>button>span:nth-child(2){font-weight:700!important;}
+#app.page .lec-f.on>button>span:nth-child(2){font-size:25px!important;font-weight:800!important;line-height:1.2!important;}
+#app.page .lec-txt{padding:2px 30px 22px 52px!important;column-width:34em;column-gap:56px;}
+#app.page .lec-txt p{font-size:18px!important;line-height:1.62!important;margin:0 0 .75em!important;}
+#app.page .lec-txt h4{font-size:14px!important;line-height:1.3!important;font-weight:800!important;letter-spacing:.08em;text-transform:uppercase;color:var(--btn,#3e5fd6);margin:1.3em 0 .45em!important;break-after:avoid-column;}
+#app.page .lec-txt>h4:first-child{margin-top:.2em!important;}
+#app.page .lec-txt ul{margin:0 0 .85em!important;padding-left:1.15em!important;}
+#app.page .lec-txt li{font-size:18px!important;line-height:1.45!important;margin:0 0 .32em!important;break-inside:avoid-column;}
+#app.page .lec-txt li::marker{color:var(--btn,#3e5fd6);}
+#app.page .lec-txt .cita{font-size:13px!important;}
+#app.page .lec-main,#app.page .lec-grp{grid-auto-flow:row dense;}
+#app.page .lec-sec{break-inside:avoid-column;}
+#app.page .lec-sec.larga{break-inside:auto;}
+#app.page .lec-sec>h4:first-child{margin-top:.2em!important;}
+#app.page .lec-sec+.lec-sec>h4:first-child{margin-top:1.1em!important;}
+#app.page .lec-txt .lec-sec>:last-child{margin-bottom:.6em!important;}

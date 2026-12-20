@@ -1,0 +1,13 @@
+/* Barra de arriba en tres botones rectangulares; el que se toca se abre en sus tres pestañas (12 dic) */
+nav.tabs{display:flex!important;gap:8px!important;align-items:center;overflow:visible!important;margin-left:14px!important;margin-right:12px;}
+nav.tabs .gslot{flex:1 1 0;min-width:0;display:flex;}
+nav.tabs .gbtn{flex:1;height:38px;border:1px solid rgba(128,128,140,.35)!important;border-radius:8px;background:rgba(128,128,140,.14)!important;color:inherit;font:inherit;font-size:13.5px!important;font-weight:800!important;letter-spacing:.02em;cursor:pointer;padding:0 10px!important;white-space:nowrap;}
+body.studio nav.tabs .gbtn{color:var(--st1);}
+nav.tabs .gbtn:hover{background:rgba(128,128,140,.24)!important;}
+nav.tabs .gslot .tgrp{display:none!important;}
+nav.tabs .gslot.abierto .gbtn{display:none;}
+nav.tabs .gslot.abierto .tgrp{display:flex!important;flex:1;gap:4px;margin:0!important;padding:0!important;}
+nav.tabs .gslot .tgrp::before{display:none!important;}
+nav.tabs .gslot .tgrp button{flex:1 1 0;min-width:0;height:38px;padding:0 6px!important;border:1px solid #3e5fd6!important;border-radius:8px;background:rgba(62,95,214,.14)!important;font-size:12.5px!important;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+nav.tabs .gslot .tgrp button.active{background:#3e5fd6!important;color:#fff!important;border-color:#3e5fd6!important;}
+html body nav.tabs .gslot .tgrp button:not(.active){color:inherit;}

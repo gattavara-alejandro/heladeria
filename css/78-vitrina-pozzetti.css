@@ -1,0 +1,4 @@
+#app .op-tub .tx b.vt-nm{font-size:19px!important;font-weight:800!important;line-height:1.2!important;color:var(--ink,#fff)!important;letter-spacing:-.005em;}
+body.light #app .op-tub .tx b.vt-nm{color:#111!important;}
+#app .op-tubs{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important;}
+#app .op-tub .vt-pz{font-size:11px;font-weight:800;color:var(--muted,#b6b6c0);margin-left:6px;white-space:nowrap;}

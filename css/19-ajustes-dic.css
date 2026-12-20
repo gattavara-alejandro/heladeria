@@ -1,0 +1,18 @@
+/* BOTONES: azul pizarra en vez del caramelo (combina con marfil y grises) */
+:root,html body.light{--btn:#3e5fd6;--btn-hi:#4c6de4;--btn-tx:#ffffff;}
+
+/* EL RECUADRO AJUSTES, ORDENADO: una fila por ajuste, el nombre a la
+   izquierda en una columna fija y el desplegable a la derecha, todos del
+   mismo ancho y alto, con una linea fina entre filas. */
+html body #app .std [data-p=ajustes] .ctp-body{display:flex!important;flex-direction:column!important;gap:0!important;
+  grid-template-columns:none!important;margin:0!important;padding:2px 0 4px!important;}
+html body #app .std [data-p=ajustes] .cs-cri{width:100%!important;min-width:0!important;margin:0!important;
+  padding:6px 0!important;border-bottom:1px solid var(--s3);}
+html body #app .std [data-p=ajustes]>.body{padding:0 14px 8px 17px!important;}
+html body #app .std [data-p=ajustes] .cs-cri:last-child{border-bottom:none;}
+html body #app .std [data-p=ajustes] .cs-cri>label{display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;
+  align-items:center!important;gap:10px!important;margin:0!important;}
+html body #app .std [data-p=ajustes] .cs-cri>label>span{font-size:12.5px!important;font-weight:600!important;color:var(--st3)!important;
+  text-transform:none!important;letter-spacing:0!important;white-space:nowrap;margin:0!important;}
+html body #app .std [data-p=ajustes] .cs-cri select{width:100%!important;height:34px!important;box-sizing:border-box;
+  padding:0 10px!important;font-size:13px!important;font-weight:600!important;border-radius:7px!important;margin:0!important;}
