@@ -50,7 +50,8 @@ var APP=[
     "js/81-imprimir-en-visor.js",
     "js/83-etiquetas-formatos.js",
     "js/85-temperatura-vitrina.js",
-    "js/87-escala-pantalla.js"
+    "js/87-escala-pantalla.js",
+    "js/88-fusion.js"
   ];
 /* Columnas de "ingredientes" en el orden que espera K (js/05-ingredientes.js) */
 var COLS_ING=['id','nombre','categoria','rol','mgl','mgc','mgo','gel','cas','ser','pro','lac','azu','pol','cac','sol','agua','pac','pod','kcal','alergenos','precio','fuente'];
@@ -114,7 +115,7 @@ async function arrancar(){
   var cache=leerCache(),datos=null;
   if(C.activa){
     await cargar('vendor/supabase.js');
-    if(!C.uid){await cargar(CUENTAS);return;} /* sin sesión: solo la pantalla de entrada */
+    if(!C.uid){await cargar('js/88-fusion.js');await cargar(CUENTAS);return;} /* sin sesión: solo la pantalla de entrada */
     aviso('Cargando…');
     var sb=window.hcSb=supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:C.k}});
     var s=(await sb.auth.getSession()).data.session;
@@ -123,9 +124,22 @@ async function arrancar(){
       catch(e){console.warn('Sin datos frescos de Supabase; uso la copia local.',e);datos=cache&&cache.datos;}
     }else datos=cache&&cache.datos;
     if(!datos){
-      if(!s){listo();await cargar(CUENTAS);return;} /* sesión vencida: cuentas.js pide entrar de nuevo */
+      if(!s){listo();await cargar('js/88-fusion.js');await cargar(CUENTAS);return;} /* sesión vencida: cuentas.js pide entrar de nuevo */
       throw new Error('No se pudo leer la base de datos');
     }
+  }else if(!C.login){
+    /* inicio de sesión desactivado (js/02-cuentas-puerta.js): ingredientes del archivo local */
+    try{
+      var r=await fetch('datos/ingredientes.json',{cache:'no-cache'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      var ing=await r.json();
+      if(!Array.isArray(ing)||!ing.length)throw new Error('lista vacía');
+      datos={ingredientes:ing,teoria:[],recetas:[],gelatologia:[],lecturas:{}};
+    }catch(e){
+      console.warn('No se pudo leer datos/ingredientes.json; uso la copia local.',e);
+      datos=cache&&cache.datos;
+    }
+    if(!datos){aviso('No se encontraron los ingredientes. Abre la heladería con un servidor (python3 -m http.server 8000) y no como archivo.');return;}
   }else{
     /* abierto como archivo o dentro de otra página: sin Supabase */
     datos=cache&&cache.datos;

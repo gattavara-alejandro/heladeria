@@ -29,8 +29,38 @@ const DEFAULT_SETTINGS={theme:'dark',nombre:'Mi Heladería',moneda:'€',densida
   }};
 let S=loadState();
 function loadState(){
-  try{const raw=localStorage.getItem(LS_KEY);if(raw){const s=JSON.parse(raw);s.settings=Object.assign({},DEFAULT_SETTINGS,s.settings||{});s.settings.obrador=Object.assign({},DEFAULT_SETTINGS.obrador,s.settings.obrador||{});s.ingOverrides=s.ingOverrides||{};s.customIngs=s.customIngs||[];s.recipes=s.recipes||[];s.prod=s.prod||[];s.stock=s.stock||{};s.ventas=s.ventas||[];return s;}}catch(e){console.warn('estado corrupto',e);}
+  try{const raw=localStorage.getItem(LS_KEY);if(raw){const s=JSON.parse(raw);s.settings=Object.assign({},DEFAULT_SETTINGS,s.settings||{});s.settings.obrador=Object.assign({},DEFAULT_SETTINGS.obrador,s.settings.obrador||{});s.ingOverrides=s.ingOverrides||{};s.customIngs=(s.customIngs||[]).map(limpiarIngPropio).filter(ci=>ci.id);s.recipes=s.recipes||[];s.prod=s.prod||[];s.stock=s.stock||{};s.ventas=s.ventas||[];return s;}}catch(e){console.warn('estado corrupto',e);}
   return {settings:Object.assign({},DEFAULT_SETTINGS),ingOverrides:{},customIngs:[],recipes:[],prod:[],stock:{},ventas:[]};
+}
+/* LIMPIEZA DE DATOS QUE ENTRAN DE FUERA (archivos importados, ingredientes propios).
+   Los nombres de ingredientes se pintan en muchos sitios como HTML: se les quitan
+   los caracteres que permitirían inyectar código (<, >, comillas dobles, `).
+   El id se limita a letras, números, _ y -, porque va dentro de atributos. */
+function limpiarIngPropio(ci){
+  const o=Object.assign({},ci||{});
+  o.n=String(o.n==null?'':o.n).replace(/[<>"`]/g,'').trim().slice(0,120);
+  o.id=String(o.id==null?'':o.id).replace(/[^A-Za-z0-9_-]/g,'').slice(0,60);
+  if(o.prov!=null)o.prov=String(o.prov).replace(/[<>"`]/g,'').slice(0,120);
+  return o;
+}
+/* Una receta importada puede venir incompleta (sin targets, sin tipo...):
+   se completa para que se pueda abrir. Devuelve null si no es una receta. */
+function normalizarReceta(r){
+  if(!r||typeof r!=='object'||!Array.isArray(r.items))return null;
+  const o=Object.assign({},r);
+  o.id=o.id?String(o.id):uid();
+  o.name=String(o.name==null||o.name===''?'Receta sin nombre':o.name).slice(0,160);
+  if(typeof TYPES!=='undefined'&&!TYPES[o.type])o.type=Object.keys(TYPES)[0];
+  if(!o.targets||typeof o.targets!=='object'||Array.isArray(o.targets))o.targets={};
+  o.items=o.items.filter(it=>it&&it.id!=null).map(it=>Object.assign({},it,{id:String(it.id).replace(/[^A-Za-z0-9_-]/g,''),g:Number(it.g)||0}));
+  return o;
+}
+/* Antes de reemplazar todo con "Importar copia", se descarga lo actual y se
+   deja además una copia en el navegador (heladeria.respaldo). */
+function respaldoAntesDeImportar(){
+  const nombre='heladeria_respaldo_antes_de_importar_'+fechaLocal(0)+'.json';
+  try{localStorage.setItem('heladeria.respaldo',JSON.stringify({fecha:new Date().toISOString(),datos:S}));}catch(e){console.warn('No cupo el respaldo en el navegador',e);}
+  try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}catch(e){console.warn('No se pudo descargar el respaldo',e);}
 }
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast('No se pudo guardar (almacenamiento lleno o bloqueado).');}}
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);

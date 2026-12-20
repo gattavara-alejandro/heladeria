@@ -320,7 +320,7 @@ function catalogo(caja,ya){
  const op=lista.filter(I=>!ya.has(I.id)&&cajaDe(I.id)===caja)
    .sort((x,y)=>x.n.localeCompare(y.n,'es',{sensitivity:'base',numeric:true}));
  if(!op.length) return '';
- const linea=I=>`<option value="${I.id}">${I.n} · ${meta(I.id).et}</option>`;
+ const linea=I=>`<option value="${esc(I.id)}">${esc(I.n)} · ${esc(meta(I.id).et)}</option>`;
  const grupo=(lab,xs)=>xs.length?`<optgroup label="${lab}">${xs.map(linea).join('')}</optgroup>`:'';
  const fam=(caja==='sabor'&&hayCur())?CAT_FAM[cur.type]:null;
  if(!fam) return grupo(ROT[caja]||'Otros',op);

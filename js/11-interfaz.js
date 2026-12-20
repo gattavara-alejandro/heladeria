@@ -636,7 +636,7 @@ function completarObjetivos(r){
   });
   return puestos;
 }
-function initTargets(r){const T=TYPES[r.type];const c=compute(r.items,r.type);
+function initTargets(r){if(!TYPES[r.type])r.type=Object.keys(TYPES)[0];if(!r.targets||typeof r.targets!=='object')r.targets={};const T=TYPES[r.type];const c=compute(r.items,r.type);
   KNOBS.forEach(kb=>{const rg=rangeFor(r.type,kb.k,r.temp);const lock=T.locks.includes(kb.k);
     const mid=(rg[0]+rg[1])/2;const v=lock?clamp(c[kb.k],rg[0],rg[1]):c[kb.k];
     r.targets[kb.k]={v:Math.round((isFinite(v)?v:mid)*10)/10,lock};});}
@@ -5240,8 +5240,8 @@ document.getElementById('app').addEventListener('click',e=>{
     case 'ing-dup':{const I=ing(id);ui.editIng=Object.assign(JSON.parse(JSON.stringify(I)),{id:null,n:I.n+' (mío)'});render();break;}
     case 'ing-cancel':ui.editIng=null;render();break;
     case 'ing-save':{const e=ui.editIng;document.querySelectorAll('[data-f]').forEach(inp=>{const k=inp.dataset.f;if(k==='algTxt')e.alg=inp.value.split(',').map(s=>s.trim().toUpperCase()).filter(s=>ALG[s]);else if(['n','cat','role'].includes(k))e[k]=inp.value;else e[k]=parseFloat(inp.value)||0;});delete e.algTxt;
-      if(!e.n.trim()){toast('El ingrediente necesita un nombre.');break;}if(!e.id){e.id='u_'+uid();S.customIngs.push(e);}else{const i=S.customIngs.findIndex(x=>x.id===e.id);if(i>=0)S.customIngs[i]=e;else S.customIngs.push(e);}e.src='u';save();invalidateIngs();ui.editIng=null;render();toast('Ingrediente guardado.');break;}
-    case 'ing-del':if(confirm('¿Eliminar este ingrediente propio?')){S.customIngs=S.customIngs.filter(x=>x.id!==id);save();invalidateIngs();render();}break;
+      Object.assign(e,limpiarIngPropio(e));if(!e.n){toast('El ingrediente necesita un nombre.');break;}if(!e.id){e.id='u_'+uid();S.customIngs.push(e);}else{const i=S.customIngs.findIndex(x=>x.id===e.id);if(i>=0)S.customIngs[i]=e;else S.customIngs.push(e);}e.src='u';save();invalidateIngs();ui.editIng=null;render();toast('Ingrediente guardado.');break;}
+    case 'ing-del':{const usan=S.recipes.filter(r=>(r.items||[]).some(it=>it.id===id)).map(r=>'· '+r.name);if(confirm(usan.length?`Este ingrediente se usa en ${usan.length} receta(s):\n${usan.slice(0,8).join('\n')}${usan.length>8?'\n…':''}\n\nSi lo eliminas, esas recetas lo perderán. ¿Eliminar igualmente?`:'¿Eliminar este ingrediente propio?')){S.customIngs=S.customIngs.filter(x=>x.id!==id);save();invalidateIngs();render();}}break;
     case 'prod-add':{const rid=document.getElementById('pRec').value;const q=parseFloat(document.getElementById('pQty').value);const mode=document.getElementById('pMode').value;const date=document.getElementById('pDate').value;
       if(!rid||!(q>0)||!date){toast('Completa receta, cantidad y fecha.');break;}
       const kpl=kgPerLitre();const kg=mode==='kg'?q:mode==='l'?q*kpl:q*S.settings.tinaL*kpl;
@@ -5324,8 +5324,16 @@ document.getElementById('app').addEventListener('change',e=>{const t=e.target;
     save();toast('Obrador guardado.');}
   if(t.dataset.fmt!=null){const f=S.settings.formatos[+t.dataset.fmt];const k=t.dataset.k;f[k]=k==='n'?t.value:(parseFloat(t.value)||0);if(k==='bolas'&&f.bolas)delete f.ml;if(k==='ml'&&f.ml)delete f.bolas;save();render();}
   if(t.id==='impRec'||t.id==='impAll'){const file=t.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);
-      if(t.id==='impAll'){if(!d.settings||!d.recipes)throw new Error('formato');localStorage.setItem(LS_KEY,JSON.stringify(d));S=loadState();save();invalidateIngs();cur=null;render();toast('Copia importada.');}
-      else{const recs=d.recipes||d;if(!Array.isArray(recs))throw new Error('formato');let n=0;recs.forEach(r=>{if(!r.items)return;if(!S.recipes.some(x=>x.id===r.id))S.recipes.push(r);else Object.assign(S.recipes.find(x=>x.id===r.id),r);n++;});(d.customIngs||[]).forEach(ci=>{if(!S.customIngs.some(x=>x.id===ci.id))S.customIngs.push(ci);});save();invalidateIngs();render();toast(`${n} recetas importadas.`);}
+      if(t.id==='impAll'){if(!d.settings||!Array.isArray(d.recipes))throw new Error('formato');
+        /* Reemplaza TODO: se pide confirmación con lo que se pierde y lo
+           que entra, y antes se descarga un respaldo del estado actual. */
+        const cuenta=x=>`${(x.recipes||[]).length} recetas, ${(x.ventas||[]).length} ventas y ${(x.prod||[]).length} producciones`;
+        if(!confirm(`Importar esta copia REEMPLAZA todo lo que tienes ahora.\n\nAhora: ${cuenta(S)}.\nEl archivo trae: ${cuenta(d)}.\n\nAntes de reemplazar se descargará un respaldo de lo actual. ¿Continuar?`))return;
+        respaldoAntesDeImportar();
+        d.recipes=d.recipes.map(normalizarReceta).filter(Boolean);
+        if(Array.isArray(d.customIngs))d.customIngs=d.customIngs.map(limpiarIngPropio);
+        localStorage.setItem(LS_KEY,JSON.stringify(d));S=loadState();save();invalidateIngs();cur=null;render();toast('Copia importada. Se descargó un respaldo de lo anterior.');}
+      else{const recs=d.recipes||d;if(!Array.isArray(recs))throw new Error('formato');let n=0;recs.map(normalizarReceta).filter(Boolean).forEach(r=>{if(!S.recipes.some(x=>x.id===r.id))S.recipes.push(r);else Object.assign(S.recipes.find(x=>x.id===r.id),r);n++;});(d.customIngs||[]).map(limpiarIngPropio).filter(ci=>ci.id).forEach(ci=>{if(!S.customIngs.some(x=>x.id===ci.id))S.customIngs.push(ci);});save();invalidateIngs();render();toast(`${n} recetas importadas.`);}
     }catch(err){toast('El archivo no tiene el formato esperado.');}
     /* Sin esto, el <input type=file> conserva el nombre del archivo y
        volver a elegir EL MISMO no dispara ningun change: el segundo
